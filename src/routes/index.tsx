@@ -44,7 +44,7 @@ function DeckPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "var(--cream)" }}>
+    <div className="h-screen flex flex-col overflow-hidden" style={{ background: "var(--cream)" }}>
       <Header
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
