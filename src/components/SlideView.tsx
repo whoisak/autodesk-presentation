@@ -1,0 +1,415 @@
+import type { Slide } from "@/lib/slides";
+
+export function SlideView({ slide, index, total }: { slide: Slide; index: number; total: number }) {
+  return (
+    <div className="slide-content">
+      <SlideChrome index={index} total={total} />
+      <SlideBody slide={slide} />
+    </div>
+  );
+}
+
+function SlideChrome({ index, total }: { index: number; total: number }) {
+  return (
+    <>
+      <div
+        className="absolute font-mono"
+        style={{
+          top: 56,
+          left: 96,
+          fontSize: 22,
+          color: "var(--wine)",
+          letterSpacing: "0.06em",
+        }}
+      >
+        akf<span style={{ opacity: 0.5 }}>.deck</span>
+      </div>
+      <div
+        className="absolute font-mono"
+        style={{
+          top: 56,
+          right: 96,
+          fontSize: 22,
+          color: "var(--muted-foreground)",
+          letterSpacing: "0.08em",
+        }}
+      >
+        {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+      </div>
+      <div
+        className="absolute"
+        style={{
+          left: 96,
+          right: 96,
+          top: 96,
+          borderTop: "1px solid oklch(0.85 0.02 75)",
+        }}
+      />
+    </>
+  );
+}
+
+function SlideBody({ slide }: { slide: Slide }) {
+  switch (slide.layout) {
+    case "title":
+      return <TitleLayout slide={slide} />;
+    case "thanks":
+      return <ThanksLayout slide={slide} />;
+    case "agenda":
+      return <AgendaLayout slide={slide} />;
+    case "prose":
+      return <ProseLayout slide={slide} />;
+    case "cards":
+      return <CardsLayout slide={slide} />;
+    case "quotes":
+      return <QuotesLayout slide={slide} />;
+    case "twoColumn":
+      return <TwoColumnLayout slide={slide} />;
+    case "stats":
+      return <StatsLayout slide={slide} />;
+    default:
+      return null;
+  }
+}
+
+function Kicker({ text }: { text?: string }) {
+  if (!text) return null;
+  return <div className="slide-kicker">{text}</div>;
+}
+
+function TitleLayout({ slide }: { slide: Slide }) {
+  return (
+    <div
+      className="absolute flex flex-col justify-center"
+      style={{ left: 140, right: 140, top: 200, bottom: 180, gap: 48 }}
+    >
+      <Kicker text={slide.kicker} />
+      <h1 className="slide-title-lg whitespace-pre-line" style={{ maxWidth: 1500 }}>
+        {slide.title}
+      </h1>
+      {slide.subtitle && <div className="slide-subtitle">{slide.subtitle}</div>}
+      {slide.footer && (
+        <div
+          className="font-mono"
+          style={{
+            fontSize: 22,
+            color: "var(--muted-foreground)",
+            marginTop: 24,
+            letterSpacing: "0.05em",
+          }}
+        >
+          {slide.footer}
+        </div>
+      )}
+      <div
+        className="absolute"
+        style={{
+          left: 0,
+          bottom: 0,
+          width: 320,
+          height: 8,
+          background: "var(--wine)",
+        }}
+      />
+    </div>
+  );
+}
+
+function ThanksLayout({ slide }: { slide: Slide }) {
+  return (
+    <div
+      className="absolute flex flex-col items-center justify-center text-center"
+      style={{ left: 140, right: 140, top: 140, bottom: 140, gap: 48 }}
+    >
+      <Kicker text={slide.kicker} />
+      <h1 className="slide-title-lg">{slide.title}</h1>
+      {slide.subtitle && <div className="slide-subtitle">{slide.subtitle}</div>}
+      {slide.footer && (
+        <div
+          className="font-mono"
+          style={{ fontSize: 24, color: "var(--wine)", marginTop: 40 }}
+        >
+          {slide.footer}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AgendaLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 72, maxWidth: 1400 }}>
+        {slide.title}
+      </h2>
+      <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+        {slide.items?.map((item, i) => (
+          <div
+            key={i}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "180px 1fr",
+              alignItems: "baseline",
+              gap: 48,
+              paddingBottom: 32,
+              borderBottom:
+                i === (slide.items?.length ?? 0) - 1
+                  ? "none"
+                  : "1px solid oklch(0.85 0.02 75)",
+            }}
+          >
+            <div
+              className="font-mono"
+              style={{ fontSize: 32, color: "var(--wine)", letterSpacing: "0.02em" }}
+            >
+              {item.label}
+            </div>
+            <div>
+              <div
+                className="slide-body-lg"
+                style={{ fontFamily: "var(--font-serif)", marginBottom: 8, fontWeight: 500 }}
+              >
+                {item.title}
+              </div>
+              <div className="slide-body" style={{ color: "var(--muted-foreground)" }}>
+                {item.body}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProseLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 56, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      {slide.body && (
+        <div
+          className="slide-body-lg whitespace-pre-line"
+          style={{ maxWidth: 1500, color: "var(--ink)" }}
+        >
+          {slide.body}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CardsLayout({ slide }: { slide: Slide }) {
+  const items = slide.items ?? [];
+  const cols = items.length >= 4 ? 4 : 3;
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 72, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(${cols}, 1fr)`,
+          gap: 40,
+        }}
+      >
+        {items.map((item, i) => (
+          <div
+            key={i}
+            style={{
+              background: "oklch(0.99 0.008 85)",
+              border: "1px solid oklch(0.86 0.02 75)",
+              borderRadius: 12,
+              padding: cols === 4 ? 36 : 44,
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
+            }}
+          >
+            <div
+              className="font-mono"
+              style={{
+                fontSize: 20,
+                color: "var(--wine)",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}
+            >
+              {item.label}
+            </div>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: cols === 4 ? 30 : 34,
+                lineHeight: 1.15,
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {item.title}
+            </div>
+            <div
+              style={{
+                fontSize: cols === 4 ? 22 : 24,
+                lineHeight: 1.4,
+                color: "var(--muted-foreground)",
+              }}
+            >
+              {item.body}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function QuotesLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 64, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+        {slide.quotes?.map((q, i) => (
+          <div
+            key={i}
+            style={{
+              borderLeft: "4px solid var(--wine)",
+              paddingLeft: 40,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontStyle: "italic",
+                fontSize: 34,
+                lineHeight: 1.3,
+                color: "var(--ink)",
+                marginBottom: 16,
+              }}
+            >
+              &ldquo;{q.text}&rdquo;
+            </div>
+            <div
+              className="font-mono"
+              style={{
+                fontSize: 20,
+                color: "var(--wine)",
+                letterSpacing: "0.05em",
+              }}
+            >
+              — {q.attribution}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TwoColumnLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 72, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80 }}>
+        {[slide.left, slide.right].map((col, i) =>
+          col ? (
+            <div key={i}>
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: 22,
+                  color: "var(--wine)",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: 20,
+                }}
+              >
+                {col.title}
+              </div>
+              <div className="slide-body" style={{ color: "var(--ink)" }}>
+                {col.body}
+              </div>
+            </div>
+          ) : null,
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatsLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 72, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(${slide.stats?.length ?? 3}, 1fr)`,
+          gap: 48,
+          marginBottom: 60,
+        }}
+      >
+        {slide.stats?.map((s, i) => (
+          <div key={i}>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: 128,
+                lineHeight: 1,
+                color: "var(--wine)",
+                fontWeight: 500,
+                letterSpacing: "-0.04em",
+                marginBottom: 16,
+              }}
+            >
+              {s.value}
+            </div>
+            <div
+              style={{
+                fontSize: 22,
+                lineHeight: 1.3,
+                color: "var(--muted-foreground)",
+                maxWidth: 380,
+              }}
+            >
+              {s.label}
+            </div>
+          </div>
+        ))}
+      </div>
+      {slide.body && (
+        <div
+          className="slide-body whitespace-pre-line"
+          style={{
+            maxWidth: 1500,
+            paddingTop: 32,
+            borderTop: "1px solid oklch(0.85 0.02 75)",
+            color: "var(--ink)",
+          }}
+        >
+          <span
+            className="font-mono"
+            style={{ color: "var(--wine)", marginRight: 12, letterSpacing: "0.05em" }}
+          >
+            what i'd do differently →
+          </span>
+          {slide.body}
+        </div>
+      )}
+    </div>
+  );
+}
