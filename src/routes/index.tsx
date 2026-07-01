@@ -1,24 +1,350 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { slides } from "@/lib/slides";
+import { ScaledSlide } from "@/components/ScaledSlide";
+import { SlideView } from "@/components/SlideView";
+import { useDeckSync } from "@/lib/useDeckSync";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: DeckPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function DeckPage() {
+  const total = slides.length;
+  const { index, setIndex, next, prev } = useDeckSync(total);
+  const [presenting, setPresenting] = useState(false);
+  const [popout, setPopout] = useState<Window | null>(null);
+
+  const current = slides[index];
+  const upcoming = slides[index + 1];
+
+  // Keyboard shortcuts (edit mode)
+  useEffect(() => {
+    if (presenting) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+      else if (e.key.toLowerCase() === "p") openPopout();
+      else if (e.key === "F5" || e.key.toLowerCase() === "f") { e.preventDefault(); setPresenting(true); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [presenting, next, prev]);
+
+  function openPopout() {
+    if (popout && !popout.closed) { popout.focus(); return; }
+    const w = window.open("/present/audience", "akf-audience", "width=1280,height=720");
+    setPopout(w);
+  }
+
+  if (presenting) {
+    return <PresenterMode onExit={() => setPresenting(false)} openPopout={openPopout} popoutOpen={!!popout && !popout.closed} />;
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--cream)" }}>
+      <Header
+        onPresent={() => setPresenting(true)}
+        onOpenPopout={openPopout}
+        popoutOpen={!!popout && !popout.closed}
+      />
+      <div className="flex-1 grid" style={{ gridTemplateColumns: "260px 1fr 420px", minHeight: 0 }}>
+        <Thumbnails index={index} onSelect={setIndex} />
+        <MainStage>
+          <ScaledSlide>
+            <SlideView slide={current} index={index} total={total} />
+          </ScaledSlide>
+          <StageControls index={index} total={total} onPrev={prev} onNext={next} />
+        </MainStage>
+        <NotesPanel slide={current} nextSlide={upcoming} />
+      </div>
+    </div>
+  );
+}
+
+function Header({ onPresent, onOpenPopout, popoutOpen }: {
+  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
+}) {
+  return (
+    <header
+      className="flex items-center justify-between px-6 py-4 border-b"
+      style={{ borderColor: "oklch(0.88 0.02 75)", background: "oklch(0.985 0.008 85)" }}
+    >
+      <div className="flex items-center gap-3">
+        <div
+          style={{
+            fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 600,
+            color: "var(--wine)", letterSpacing: "-0.02em",
+          }}
+        >
+          akf<span style={{ color: "var(--ink)" }}>.deck</span>
+        </div>
+        <span className="font-mono text-xs" style={{ color: "var(--muted-foreground)" }}>
+          ~/interview-panel.deck
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={onOpenPopout}
+          className="font-mono text-sm px-3 py-2 rounded border transition"
+          style={{
+            borderColor: "var(--border)",
+            color: popoutOpen ? "var(--wine)" : "var(--ink)",
+            background: popoutOpen ? "oklch(0.94 0.02 75)" : "transparent",
+          }}
+        >
+          {popoutOpen ? "● audience window open" : "open audience window"}
+        </button>
+        <button
+          onClick={onPresent}
+          className="font-mono text-sm px-4 py-2 rounded"
+          style={{ background: "var(--wine)", color: "var(--cream)" }}
+        >
+          ▶ present
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
+  return (
+    <aside
+      className="overflow-y-auto border-r py-4 px-3 space-y-2"
+      style={{ borderColor: "oklch(0.88 0.02 75)" }}
+    >
+      {slides.map((s, i) => (
+        <button
+          key={s.id}
+          onClick={() => onSelect(i)}
+          className="w-full text-left transition"
+          style={{
+            display: "block",
+            padding: 6,
+            borderRadius: 8,
+            background: i === index ? "oklch(0.94 0.03 20)" : "transparent",
+            border: i === index ? "1px solid var(--wine)" : "1px solid transparent",
+          }}
+        >
+          <div className="flex items-center gap-2 mb-1">
+            <span className="font-mono text-xs" style={{ color: "var(--muted-foreground)" }}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="text-xs truncate" style={{ color: "var(--ink)" }}>
+              {s.title.split("\n")[0]}
+            </span>
+          </div>
+          <div
+            className="relative overflow-hidden rounded"
+            style={{
+              aspectRatio: "16 / 9",
+              background: "var(--cream)",
+              border: "1px solid oklch(0.88 0.02 75)",
+            }}
+          >
+            <ScaledSlide>
+              <SlideView slide={s} index={i} total={slides.length} />
+            </ScaledSlide>
+          </div>
+        </button>
+      ))}
+    </aside>
+  );
+}
+
+function MainStage({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col min-h-0" style={{ background: "oklch(0.93 0.015 75)" }}>
+      <div className="flex-1 relative overflow-hidden" style={{ margin: 24, borderRadius: 8, background: "var(--cream)", boxShadow: "0 12px 48px -20px oklch(0.3 0.05 20 / 0.35)" }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function StageControls({ index, total, onPrev, onNext }: {
+  index: number; total: number; onPrev: () => void; onNext: () => void;
+}) {
   return (
     <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+      className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-full font-mono text-sm"
+      style={{ background: "oklch(0.98 0.008 85 / 0.9)", border: "1px solid oklch(0.88 0.02 75)", backdropFilter: "blur(6px)" }}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+      <button onClick={onPrev} disabled={index === 0} style={{ opacity: index === 0 ? 0.3 : 1 }}>←</button>
+      <span style={{ color: "var(--muted-foreground)" }}>{index + 1} / {total}</span>
+      <button onClick={onNext} disabled={index === total - 1} style={{ opacity: index === total - 1 ? 0.3 : 1 }}>→</button>
+    </div>
+  );
+}
+
+function NotesPanel({ slide, nextSlide }: { slide: (typeof slides)[number]; nextSlide?: (typeof slides)[number] }) {
+  return (
+    <aside
+      className="overflow-y-auto border-l flex flex-col"
+      style={{ borderColor: "oklch(0.88 0.02 75)", background: "oklch(0.985 0.008 85)" }}
+    >
+      <div className="p-5 border-b" style={{ borderColor: "oklch(0.88 0.02 75)" }}>
+        <div className="font-mono text-xs mb-2" style={{ color: "var(--wine)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          $ cat script.md
+        </div>
+        <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 500, letterSpacing: "-0.01em" }}>
+          {slide.title.split("\n")[0]}
+        </h3>
+      </div>
+      <div className="p-5 flex-1 overflow-y-auto">
+        <div style={{ whiteSpace: "pre-wrap", fontSize: 15, lineHeight: 1.65, color: "var(--ink)" }}>
+          {slide.notes}
+        </div>
+      </div>
+      {nextSlide && (
+        <div className="p-4 border-t" style={{ borderColor: "oklch(0.88 0.02 75)", background: "oklch(0.96 0.012 80)" }}>
+          <div className="font-mono text-xs mb-1" style={{ color: "var(--muted-foreground)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            up next
+          </div>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: 16 }}>
+            {nextSlide.title.split("\n")[0]}
+          </div>
+        </div>
+      )}
+    </aside>
+  );
+}
+
+/* ─────────────────────────  PRESENTER MODE  ───────────────────────── */
+
+function PresenterMode({ onExit, openPopout, popoutOpen }: {
+  onExit: () => void; openPopout: () => void; popoutOpen: boolean;
+}) {
+  const total = slides.length;
+  const { index, next, prev } = useDeckSync(total);
+  const current = slides[index];
+  const upcoming = slides[index + 1];
+  const startRef = useRef<number>(Date.now());
+  const [elapsed, setElapsed] = useState("0:00");
+
+  useEffect(() => {
+    startRef.current = Date.now();
+    const t = setInterval(() => {
+      const s = Math.floor((Date.now() - startRef.current) / 1000);
+      const mm = Math.floor(s / 60);
+      const ss = String(s % 60).padStart(2, "0");
+      setElapsed(`${mm}:${ss}`);
+    }, 500);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+      else if (e.key === "Escape") onExit();
+      else if (e.key.toLowerCase() === "p") openPopout();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, onExit, openPopout]);
+
+  const timerColor = useMemo(() => {
+    const s = (Date.now() - startRef.current) / 1000;
+    if (s > 40 * 60) return "var(--destructive)";
+    return "var(--wine)";
+  }, [elapsed]);
+
+  return (
+    <div className="fixed inset-0 flex flex-col" style={{ background: "oklch(0.18 0.02 60)", color: "var(--cream)" }}>
+      <div className="flex items-center justify-between px-6 py-3 border-b" style={{ borderColor: "oklch(0.3 0.02 60)" }}>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-sm" style={{ color: "oklch(0.75 0.05 30)" }}>presenter view</span>
+          <span className="font-mono text-sm" style={{ opacity: 0.5 }}>·</span>
+          <span className="font-mono text-sm">slide {index + 1} of {total}</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-lg" style={{ color: timerColor }}>⏱ {elapsed}</span>
+          <button
+            onClick={openPopout}
+            className="font-mono text-xs px-3 py-1.5 rounded"
+            style={{
+              background: popoutOpen ? "oklch(0.4 0.05 30)" : "transparent",
+              border: "1px solid oklch(0.4 0.03 60)",
+              color: "var(--cream)",
+            }}
+          >
+            {popoutOpen ? "● audience live" : "open audience window"}
+          </button>
+          <button
+            onClick={onExit}
+            className="font-mono text-xs px-3 py-1.5 rounded"
+            style={{ border: "1px solid oklch(0.4 0.03 60)", color: "var(--cream)" }}
+          >
+            exit (esc)
+          </button>
+        </div>
+      </div>
+
+      <div className="flex-1 grid min-h-0" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
+        {/* Left: current + next preview */}
+        <div className="flex flex-col p-6 gap-4 min-h-0">
+          <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+            NOW SHOWING
+          </div>
+          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: "var(--cream)" }}>
+            <ScaledSlide>
+              <SlideView slide={current} index={index} total={total} />
+            </ScaledSlide>
+          </div>
+          <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
+            <div className="flex flex-col justify-between">
+              <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+                UP NEXT
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={prev}
+                  className="font-mono px-4 py-2 rounded"
+                  style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
+                  disabled={index === 0}
+                >← prev</button>
+                <button
+                  onClick={next}
+                  className="font-mono px-4 py-2 rounded"
+                  style={{ background: "var(--wine)", color: "var(--cream)", opacity: index === total - 1 ? 0.4 : 1 }}
+                  disabled={index === total - 1}
+                >next →</button>
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded" style={{ background: "var(--cream)" }}>
+              {upcoming ? (
+                <ScaledSlide>
+                  <SlideView slide={upcoming} index={index + 1} total={total} />
+                </ScaledSlide>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-mono text-sm" style={{ color: "var(--muted-foreground)" }}>
+                  end of deck
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Right: script */}
+        <div className="flex flex-col border-l min-h-0" style={{ borderColor: "oklch(0.3 0.02 60)" }}>
+          <div className="p-6 pb-3">
+            <div className="font-mono text-xs mb-2" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+              SCRIPT
+            </div>
+            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 500, letterSpacing: "-0.01em" }}>
+              {current.title.split("\n")[0]}
+            </h3>
+          </div>
+          <div className="px-6 pb-6 overflow-y-auto flex-1">
+            <div style={{ whiteSpace: "pre-wrap", fontSize: 18, lineHeight: 1.7, color: "oklch(0.92 0.01 80)" }}>
+              {current.notes}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
