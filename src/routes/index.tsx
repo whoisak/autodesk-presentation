@@ -50,7 +50,7 @@ function DeckPage() {
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
       />
-      <div className="flex-1 grid" style={{ gridTemplateColumns: "260px 1fr 420px", minHeight: 0 }}>
+      <div className="flex-1 grid" style={{ gridTemplateColumns: "260px 1fr 420px", gridTemplateRows: "minmax(0, 1fr)", minHeight: 0 }}>
         <Thumbnails index={index} onSelect={setIndex} />
         <MainStage>
           <ScaledSlide>
