@@ -233,20 +233,6 @@ function MainStage({ children }: { children: ReactNode }) {
   );
 }
 
-function StageControls({ index, total, onPrev, onNext }: {
-  index: number; total: number; onPrev: () => void; onNext: () => void;
-}) {
-  return (
-    <div
-      className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-full font-mono text-sm"
-      style={{ background: "oklch(0.98 0.008 85 / 0.9)", border: "1px solid oklch(0.88 0.02 75)", backdropFilter: "blur(6px)" }}
-    >
-      <button onClick={onPrev} disabled={index === 0} style={{ opacity: index === 0 ? 0.3 : 1 }}>←</button>
-      <span style={{ color: "var(--muted-foreground)" }}>{index + 1} / {total}</span>
-      <button onClick={onNext} disabled={index === total - 1} style={{ opacity: index === total - 1 ? 0.3 : 1 }}>→</button>
-    </div>
-  );
-}
 
 function NotesPanel({ slide, nextSlide }: { slide: (typeof slides)[number]; nextSlide?: (typeof slides)[number] }) {
   return (
