@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
-import { SlideStage } from "@/components/SlideStage";
 import { useDeckSync } from "@/lib/useDeckSync";
 
 function isTextEntryTarget(target: EventTarget | null) {
@@ -239,9 +238,12 @@ function FocusOverlay({ slide, index, total, onClose, onNext, onPrev }: {
       <div className="flex-1 p-6 min-h-0">
         <div
           className="relative w-full h-full overflow-hidden rounded-lg"
+          style={{ background: "var(--cream)" }}
           onClick={(e) => e.stopPropagation()}
         >
-          <SlideStage index={index} />
+          <ScaledSlide>
+            <SlideView slide={slide} index={index} total={total} />
+          </ScaledSlide>
         </div>
       </div>
     </div>
@@ -405,8 +407,10 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
           <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
             NOW SHOWING
           </div>
-          <div className="relative overflow-hidden rounded-lg flex-1">
-            <SlideStage index={index} />
+          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: "var(--cream)" }}>
+            <ScaledSlide>
+              <SlideView slide={current} index={index} total={total} />
+            </ScaledSlide>
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
             <div className="flex flex-col justify-between">
