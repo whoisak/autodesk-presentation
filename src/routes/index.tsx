@@ -28,7 +28,7 @@ function DeckPage() {
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       else if (e.key.toLowerCase() === "p") openPopout();
-      else if (e.key === "F5" || e.key.toLowerCase() === "f") { e.preventDefault(); setPresenting(true); }
+      else if (e.key === "F5" || (e.shiftKey && e.key.toLowerCase() === "f")) { e.preventDefault(); setPresenting(true); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
