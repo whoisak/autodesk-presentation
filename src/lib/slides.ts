@@ -54,7 +54,6 @@ export const slides: Slide[] = [
     id: "story",
     section: "My story",
     layout: "prose",
-    kicker: "01 · my story",
     title: "I came to design leadership through repair, not ambition.",
     body:
       "My first design job was cleaning up a checkout flow that was losing the company a million dollars a quarter. I wasn't senior. I wasn't supposed to lead it. But the team was stuck, so I started running the working sessions, and I noticed something: the design wasn't the problem. The disagreement was the problem.\n\nThat's the thread through everything since. I lead because I like the work of getting a room aligned enough that great craft becomes possible — and because I think that job is under-served in most product orgs. My teams would tell you I'm calm in ambiguity, direct in one-on-ones, and stubborn about the things that don't compromise: research contact with real users, and time protected for craft.",
