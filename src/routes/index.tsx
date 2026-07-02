@@ -14,6 +14,7 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
+  const [focusMode, setFocusMode] = useState(false);
 
   const current = slides[index];
   const upcoming = slides[index + 1];
