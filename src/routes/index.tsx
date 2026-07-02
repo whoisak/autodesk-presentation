@@ -24,6 +24,7 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
+  const [focusView, setFocusView] = useState(false);
 
   const current = slides[index];
   const upcoming = slides[index + 1];
@@ -38,6 +39,7 @@ function DeckPage() {
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       else if (e.key.toLowerCase() === "p") openPopout();
       else if (e.key === "F5" || (e.shiftKey && e.key.toLowerCase() === "f")) { e.preventDefault(); setPresenting(true); }
+      else if (e.key.toLowerCase() === "v") { e.preventDefault(); setFocusView(v => !v); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -70,6 +72,8 @@ function DeckPage() {
       <Header
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
+        onToggleFocus={() => setFocusView(v => !v)}
+        focusView={focusView}
         popoutOpen={!!popout && !popout.closed}
         index={index}
         total={total}
@@ -87,6 +91,16 @@ function DeckPage() {
         <Thumbnails index={index} onSelect={setIndex} />
         <NotesPanel slide={current} nextSlide={upcoming} />
       </div>
+      {focusView && (
+        <FocusOverlay
+          slide={current}
+          index={index}
+          total={total}
+          onClose={() => setFocusView(false)}
+          onNext={next}
+          onPrev={prev}
+        />
+      )}
     </div>
   );
 }
