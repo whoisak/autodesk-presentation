@@ -22,7 +22,7 @@ function SlideChrome({ index, total }: { index: number; total: number }) {
           letterSpacing: "0.06em",
         }}
       >
-        Intro<span style={{ opacity: 0.5 }}>.deck</span>
+        Intro
       </div>
       <div
         className="absolute font-mono"
