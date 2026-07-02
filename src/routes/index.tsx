@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
@@ -12,7 +12,7 @@ function isTextEntryTarget(target: EventTarget | null) {
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
 }
 
-function blurAfterMouseClick(e: import("react").MouseEvent<HTMLButtonElement>) {
+function blurAfterClick(e: MouseEvent<HTMLButtonElement>) {
   e.currentTarget.blur();
 }
 
@@ -114,7 +114,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
       </div>
       <div className="flex items-center gap-2">
         <button
-          onClick={(e) => { onToggleFocus(); blurAfterMouseClick(e); }}
+          type="button"
+          onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -125,7 +126,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {focusMode ? "⊕ show panels" : "⊖ focus mode"}
         </button>
         <button
-          onClick={(e) => { onOpenPopout(); blurAfterMouseClick(e); }}
+          type="button"
+          onClick={(e) => { onOpenPopout(); blurAfterClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -136,7 +138,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {popoutOpen ? "● audience window open" : "open audience window"}
         </button>
         <button
-          onClick={(e) => { onPresent(); blurAfterMouseClick(e); }}
+          type="button"
+          onClick={(e) => { onPresent(); blurAfterClick(e); }}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
@@ -192,7 +195,7 @@ function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) 
   );
 }
 
-function MainStage({ children }: { children: React.ReactNode }) {
+function MainStage({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col min-h-0" style={{ background: "oklch(0.93 0.015 75)" }}>
       <div className="flex-1 relative overflow-hidden" style={{ margin: 24, borderRadius: 8, background: "var(--cream)", boxShadow: "0 12px 48px -20px oklch(0.3 0.05 20 / 0.35)" }}>
