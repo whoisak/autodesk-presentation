@@ -74,8 +74,8 @@ function DeckPage() {
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen }: {
-  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
+function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus }: {
+  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean; focusMode: boolean; onToggleFocus: () => void;
 }) {
   return (
     <header
@@ -96,6 +96,17 @@ function Header({ onPresent, onOpenPopout, popoutOpen }: {
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <button
+          onClick={onToggleFocus}
+          className="font-mono text-sm px-3 py-2 rounded border transition"
+          style={{
+            borderColor: "var(--border)",
+            color: focusMode ? "var(--wine)" : "var(--ink)",
+            background: focusMode ? "oklch(0.94 0.02 75)" : "transparent",
+          }}
+        >
+          {focusMode ? "⊕ show panels" : "⊖ focus mode"}
+        </button>
         <button
           onClick={onOpenPopout}
           className="font-mono text-sm px-3 py-2 rounded border transition"
