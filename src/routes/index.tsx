@@ -54,8 +54,6 @@ function DeckPage() {
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
-        focusMode={isFocusMode}
-        onToggleFocus={() => setFocusMode((f) => !(f ?? false))}
         index={index}
         total={total}
         onPrev={prev}
@@ -72,13 +70,12 @@ function DeckPage() {
         <Thumbnails index={index} onSelect={setIndex} />
         <NotesPanel slide={current} nextSlide={upcoming} />
       </div>
-
     </div>
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus, index, total, onPrev, onNext }: {
-  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean; focusMode: boolean; onToggleFocus: () => void;
+function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onNext }: {
+  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
   index: number; total: number; onPrev: () => void; onNext: () => void;
 }) {
   return (
@@ -106,7 +103,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
         >
           <button
             type="button"
-            onClick={(e) => { onPrev(); blurAfterClick(e); }}
+            onClick={onPrev}
             disabled={index === 0}
             style={{ opacity: index === 0 ? 0.3 : 1 }}
             aria-label="previous slide"
@@ -114,7 +111,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
           <span style={{ color: "var(--muted-foreground)" }}>{index + 1} / {total}</span>
           <button
             type="button"
-            onClick={(e) => { onNext(); blurAfterClick(e); }}
+            onClick={onNext}
             disabled={index === total - 1}
             style={{ opacity: index === total - 1 ? 0.3 : 1 }}
             aria-label="next slide"
@@ -123,19 +120,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
 
         <button
           type="button"
-          onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
-          className="font-mono text-sm px-3 py-2 rounded border transition"
-          style={{
-            borderColor: "var(--border)",
-            color: focusMode ? "var(--wine)" : "var(--ink)",
-            background: focusMode ? "oklch(0.94 0.02 75)" : "transparent",
-          }}
-        >
-          {focusMode ? "⊕ show panels" : "⊖ focus mode"}
-        </button>
-        <button
-          type="button"
-          onClick={(e) => { onOpenPopout(); blurAfterClick(e); }}
+          onClick={onOpenPopout}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -147,7 +132,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
         </button>
         <button
           type="button"
-          onClick={(e) => { onPresent(); blurAfterClick(e); }}
+          onClick={onPresent}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
