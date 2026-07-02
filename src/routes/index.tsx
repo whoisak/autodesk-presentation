@@ -1,11 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { useDeckSync } from "@/lib/useDeckSync";
 
 const FOCUS_MODE_KEY = "akf-deck-focus-mode";
+
+function isTextEntryTarget(target: EventTarget | null) {
+  const el = target as HTMLElement | null;
+  return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+}
+
+function blurAfterClick(e: MouseEvent<HTMLButtonElement>) {
+  e.currentTarget.blur();
+}
 
 export const Route = createFileRoute("/")({
   component: DeckPage,
@@ -32,8 +41,7 @@ function DeckPage() {
   useEffect(() => {
     if (presenting) return;
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (isTextEntryTarget(e.target)) return;
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       else if (e.key.toLowerCase() === "p") openPopout();
@@ -106,7 +114,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
       </div>
       <div className="flex items-center gap-2">
         <button
-          onClick={onToggleFocus}
+          type="button"
+          onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -117,7 +126,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {focusMode ? "⊕ show panels" : "⊖ focus mode"}
         </button>
         <button
-          onClick={onOpenPopout}
+          type="button"
+          onClick={(e) => { onOpenPopout(); blurAfterClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -128,7 +138,8 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {popoutOpen ? "● audience window open" : "open audience window"}
         </button>
         <button
-          onClick={onPresent}
+          type="button"
+          onClick={(e) => { onPresent(); blurAfterClick(e); }}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
@@ -184,7 +195,7 @@ function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) 
   );
 }
 
-function MainStage({ children }: { children: React.ReactNode }) {
+function MainStage({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col min-h-0" style={{ background: "oklch(0.93 0.015 75)" }}>
       <div className="flex-1 relative overflow-hidden" style={{ margin: 24, borderRadius: 8, background: "var(--cream)", boxShadow: "0 12px 48px -20px oklch(0.3 0.05 20 / 0.35)" }}>
