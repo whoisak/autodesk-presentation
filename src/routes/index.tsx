@@ -120,6 +120,27 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <div
+          className="flex items-center gap-2 mr-2 px-3 py-1.5 rounded-full font-mono text-sm"
+          style={{ border: "1px solid var(--border)", background: "oklch(0.98 0.008 85)" }}
+        >
+          <button
+            type="button"
+            onClick={(e) => { onPrev(); blurAfterClick(e); }}
+            disabled={index === 0}
+            style={{ opacity: index === 0 ? 0.3 : 1 }}
+            aria-label="previous slide"
+          >←</button>
+          <span style={{ color: "var(--muted-foreground)" }}>{index + 1} / {total}</span>
+          <button
+            type="button"
+            onClick={(e) => { onNext(); blurAfterClick(e); }}
+            disabled={index === total - 1}
+            style={{ opacity: index === total - 1 ? 0.3 : 1 }}
+            aria-label="next slide"
+          >→</button>
+        </div>
+
         <button
           type="button"
           onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
