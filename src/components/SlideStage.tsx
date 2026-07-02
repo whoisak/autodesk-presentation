@@ -64,31 +64,36 @@ export function SlideStage({ index, parallax = true, className, background }: Pr
         <motion.div
           key={index}
           custom={direction}
-          initial={(d: number) => ({
-            opacity: 0,
-            x: d * 80,
-            scale: 0.94,
-            filter: "blur(24px)",
-          })}
-          animate={{
-            opacity: 1,
-            x: 0,
-            scale: 1,
-            filter: "blur(0px)",
-            transition: {
-              duration: 0.75,
-              ease: [0.22, 1, 0.36, 1],
-              opacity: { duration: 0.5 },
-              filter: { duration: 0.6 },
+          variants={{
+            enter: (d: number) => ({
+              opacity: 0,
+              x: d * 80,
+              scale: 0.94,
+              filter: "blur(24px)",
+            }),
+            center: {
+              opacity: 1,
+              x: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              transition: {
+                duration: 0.75,
+                ease: [0.22, 1, 0.36, 1],
+                opacity: { duration: 0.5 },
+                filter: { duration: 0.6 },
+              },
             },
+            exit: (d: number) => ({
+              opacity: 0,
+              x: -d * 60,
+              scale: 1.04,
+              filter: "blur(20px)",
+              transition: { duration: 0.55, ease: [0.7, 0, 0.84, 0] },
+            }),
           }}
-          exit={(d: number) => ({
-            opacity: 0,
-            x: -d * 60,
-            scale: 1.04,
-            filter: "blur(20px)",
-            transition: { duration: 0.55, ease: [0.7, 0, 0.84, 0] },
-          })}
+          initial="enter"
+          animate="center"
+          exit="exit"
           className="absolute inset-0"
           style={{
             transformStyle: "preserve-3d",
