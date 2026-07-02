@@ -262,8 +262,9 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
   onExit: () => void; openPopout: () => void; popoutOpen: boolean;
 }) {
   const total = slides.length;
-  const { index, setIndex, next, prev } = useDeckSync(total);
+  const { index, next, prev } = useDeckSync(total);
   const current = slides[index];
+  const upcoming = slides[index + 1];
   const startRef = useRef<number>(Date.now());
   const [elapsed, setElapsed] = useState("0:00");
 
@@ -326,11 +327,8 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
         </div>
       </div>
 
-      <div className="flex-1 grid min-h-0" style={{ gridTemplateColumns: "260px 1fr 420px" }}>
-        {/* Left: thumbnails */}
-        <PresenterThumbnails index={index} onSelect={setIndex} />
-
-        {/* Center: current slide */}
+      <div className="flex-1 grid min-h-0" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
+        {/* Left: current + next preview */}
         <div className="flex flex-col p-6 gap-4 min-h-0">
           <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
             NOW SHOWING
@@ -340,19 +338,37 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
               <SlideView slide={current} index={index} total={total} />
             </ScaledSlide>
           </div>
-          <div className="flex gap-2">
-            <button
-              onClick={prev}
-              className="font-mono px-4 py-2 rounded"
-              style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
-              disabled={index === 0}
-            >← prev</button>
-            <button
-              onClick={next}
-              className="font-mono px-4 py-2 rounded"
-              style={{ background: "var(--wine)", color: "var(--cream)", opacity: index === total - 1 ? 0.4 : 1 }}
-              disabled={index === total - 1}
-            >next →</button>
+          <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
+            <div className="flex flex-col justify-between">
+              <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+                UP NEXT
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={prev}
+                  className="font-mono px-4 py-2 rounded"
+                  style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
+                  disabled={index === 0}
+                >← prev</button>
+                <button
+                  onClick={next}
+                  className="font-mono px-4 py-2 rounded"
+                  style={{ background: "var(--wine)", color: "var(--cream)", opacity: index === total - 1 ? 0.4 : 1 }}
+                  disabled={index === total - 1}
+                >next →</button>
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded" style={{ background: "var(--cream)" }}>
+              {upcoming ? (
+                <ScaledSlide>
+                  <SlideView slide={upcoming} index={index + 1} total={total} />
+                </ScaledSlide>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-mono text-sm" style={{ color: "var(--muted-foreground)" }}>
+                  end of deck
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -374,50 +390,5 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
         </div>
       </div>
     </div>
-  );
-}
-
-function PresenterThumbnails({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
-  return (
-    <aside
-      className="overflow-y-auto border-r py-4 px-3 space-y-2"
-      style={{ borderColor: "oklch(0.3 0.02 60)", background: "oklch(0.22 0.02 60)" }}
-    >
-      {slides.map((s, i) => (
-        <button
-          key={s.id}
-          onClick={() => onSelect(i)}
-          className="w-full text-left transition"
-          style={{
-            display: "block",
-            padding: 6,
-            borderRadius: 8,
-            background: i === index ? "oklch(0.35 0.03 20)" : "transparent",
-            border: i === index ? "1px solid var(--wine)" : "1px solid transparent",
-          }}
-        >
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)" }}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="text-xs truncate" style={{ color: "oklch(0.92 0.01 80)" }}>
-              {s.title.split("\n")[0]}
-            </span>
-          </div>
-          <div
-            className="relative overflow-hidden rounded"
-            style={{
-              aspectRatio: "16 / 9",
-              background: "var(--cream)",
-              border: "1px solid oklch(0.3 0.02 60)",
-            }}
-          >
-            <ScaledSlide>
-              <SlideView slide={s} index={i} total={slides.length} />
-            </ScaledSlide>
-          </div>
-        </button>
-      ))}
-    </aside>
   );
 }
