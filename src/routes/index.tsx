@@ -72,6 +72,10 @@ function DeckPage() {
         popoutOpen={!!popout && !popout.closed}
         focusMode={isFocusMode}
         onToggleFocus={() => setFocusMode((f) => !(f ?? false))}
+        index={index}
+        total={total}
+        onPrev={prev}
+        onNext={next}
       />
       <div
         className="flex-1 grid"
@@ -86,7 +90,6 @@ function DeckPage() {
           <ScaledSlide>
             <SlideView slide={current} index={index} total={total} />
           </ScaledSlide>
-          <StageControls index={index} total={total} onPrev={prev} onNext={next} />
         </MainStage>
         {!isFocusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
       </div>
@@ -94,8 +97,9 @@ function DeckPage() {
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus }: {
+function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus, index, total, onPrev, onNext }: {
   onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean; focusMode: boolean; onToggleFocus: () => void;
+  index: number; total: number; onPrev: () => void; onNext: () => void;
 }) {
   return (
     <header
