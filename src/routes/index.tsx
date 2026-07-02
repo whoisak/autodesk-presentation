@@ -34,16 +34,17 @@ function DeckPage() {
   useEffect(() => {
     if (presenting) return;
     const onKey = (e: KeyboardEvent) => {
+      if (focusView) return; // overlay handles its own keys
       if (isTextEntryTarget(e.target)) return;
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       else if (e.key.toLowerCase() === "p") openPopout();
       else if (e.key === "F5" || (e.shiftKey && e.key.toLowerCase() === "f")) { e.preventDefault(); setPresenting(true); }
-      else if (e.key.toLowerCase() === "v") { e.preventDefault(); setFocusView(v => !v); }
+      else if (e.key.toLowerCase() === "v") { e.preventDefault(); setFocusView(true); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [presenting, next, prev]);
+  }, [presenting, focusView, next, prev]);
 
   function openPopout() {
     if (popout && !popout.closed) { popout.focus(); return; }
