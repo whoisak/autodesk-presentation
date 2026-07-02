@@ -108,11 +108,10 @@ export const slides: Slide[] = [
     notes:
       "Optional slide — cut this if you're running long. But if you have time, it lands.\n\nQuick framing: \"These are from 360s in my last two roles. I picked them because they don't agree with each other, and I think that's honest.\"\n\nThe engineering quote is the one that matters for this panel — most design leaders don't have engineers advocating for them. Don't oversell it. Just let it sit.\n\nTransition: \"Okay — let me get into the work. First case study is the one I'm proudest of and also the one I'd do most differently.\"\n\nTime check: leaving here around 5:00.",
   },
-  {
+    {
     id: "cs1-title",
     section: "Case study 01",
     layout: "title",
-    kicker: "Reframing the design process for AI",
     title: "Reframing the design process\nfor AI",
     subtitle: "How a simple prototype of a prototyping tool changed our entire design stack.",
     footer: "Optro  ·  H1 2026",
