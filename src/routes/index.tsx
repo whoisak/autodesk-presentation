@@ -14,6 +14,7 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
+  const [focusMode, setFocusMode] = useState(false);
 
   const current = slides[index];
   const upcoming = slides[index + 1];
@@ -49,23 +50,32 @@ function DeckPage() {
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
+        focusMode={focusMode}
+        onToggleFocus={() => setFocusMode((f) => !f)}
       />
-      <div className="flex-1 grid" style={{ gridTemplateColumns: "260px 1fr 420px", gridTemplateRows: "minmax(0, 1fr)", minHeight: 0 }}>
-        <Thumbnails index={index} onSelect={setIndex} />
+      <div
+        className="flex-1 grid"
+        style={{
+          gridTemplateColumns: focusMode ? "1fr" : "260px 1fr 420px",
+          gridTemplateRows: "minmax(0, 1fr)",
+          minHeight: 0,
+        }}
+      >
+        {!focusMode && <Thumbnails index={index} onSelect={setIndex} />}
         <MainStage>
           <ScaledSlide>
             <SlideView slide={current} index={index} total={total} />
           </ScaledSlide>
           <StageControls index={index} total={total} onPrev={prev} onNext={next} />
         </MainStage>
-        <NotesPanel slide={current} nextSlide={upcoming} />
+        {!focusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
       </div>
     </div>
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen }: {
-  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
+function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus }: {
+  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean; focusMode: boolean; onToggleFocus: () => void;
 }) {
   return (
     <header
@@ -86,6 +96,17 @@ function Header({ onPresent, onOpenPopout, popoutOpen }: {
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <button
+          onClick={onToggleFocus}
+          className="font-mono text-sm px-3 py-2 rounded border transition"
+          style={{
+            borderColor: "var(--border)",
+            color: focusMode ? "var(--wine)" : "var(--ink)",
+            background: focusMode ? "oklch(0.94 0.02 75)" : "transparent",
+          }}
+        >
+          {focusMode ? "⊕ show panels" : "⊖ focus mode"}
+        </button>
         <button
           onClick={onOpenPopout}
           className="font-mono text-sm px-3 py-2 rounded border transition"
