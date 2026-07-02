@@ -7,6 +7,15 @@ import { useDeckSync } from "@/lib/useDeckSync";
 
 const FOCUS_MODE_KEY = "akf-deck-focus-mode";
 
+function isTextEntryTarget(target: EventTarget | null) {
+  const el = target as HTMLElement | null;
+  return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+}
+
+function blurAfterMouseClick(e: React.MouseEvent<HTMLButtonElement>) {
+  e.currentTarget.blur();
+}
+
 export const Route = createFileRoute("/")({
   component: DeckPage,
 });
@@ -32,8 +41,7 @@ function DeckPage() {
   useEffect(() => {
     if (presenting) return;
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (isTextEntryTarget(e.target)) return;
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       else if (e.key.toLowerCase() === "p") openPopout();
@@ -106,7 +114,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
       </div>
       <div className="flex items-center gap-2">
         <button
-          onClick={onToggleFocus}
+          onClick={(e) => { onToggleFocus(); blurAfterMouseClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -117,7 +125,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {focusMode ? "⊕ show panels" : "⊖ focus mode"}
         </button>
         <button
-          onClick={onOpenPopout}
+          onClick={(e) => { onOpenPopout(); blurAfterMouseClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -128,7 +136,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus 
           {popoutOpen ? "● audience window open" : "open audience window"}
         </button>
         <button
-          onClick={onPresent}
+          onClick={(e) => { onPresent(); blurAfterMouseClick(e); }}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
