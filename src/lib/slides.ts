@@ -86,7 +86,7 @@ export const slides: Slide[] = [
     notes:
       "Don't read the cards. The panel can read. Your job here is to say the thing behind each card.\n\nCard 1 — \"Clarity before craft\" — tell the story of the roadmap you cut in half at [previous company] because two teams were shipping conflicting mental models. That's what this looks like in practice.\n\nCard 2 — \"Autonomy with a spine\" — mention your weekly design review format. One-on-ones for feedback, group review for craft, never mixed. This is the piece of your leadership that people are most surprised by.\n\nCard 3 — \"Evidence over opinion\" — the moment you killed your own favorite direction after three usability sessions. Naming that keeps the panel from thinking you're just performing humility.",
   },
-  {
+    {
     id: "team-view",
     section: "Team view",
     layout: "quotes",
@@ -107,5 +107,16 @@ export const slides: Slide[] = [
     ],
     notes:
       "Optional slide — cut this if you're running long. But if you have time, it lands.\n\nQuick framing: \"These are from 360s in my last two roles. I picked them because they don't agree with each other, and I think that's honest.\"\n\nThe engineering quote is the one that matters for this panel — most design leaders don't have engineers advocating for them. Don't oversell it. Just let it sit.\n\nTransition: \"Okay — let me get into the work. First case study is the one I'm proudest of and also the one I'd do most differently.\"\n\nTime check: leaving here around 5:00.",
+  },
+  {
+    id: "cs1-title",
+    section: "Case study 01",
+    layout: "title",
+    kicker: "Reframing the design process for AI",
+    title: "Reframing the design process\nfor AI",
+    subtitle: "How a simple prototype of a prototyping tool changed our entire design stack.",
+    footer: "Optro  ·  H1 2026",
+    notes:
+      "This work took place during the first half of 2026 as part of my role as Senior Product Design Manager at Optro.\n\nAI was rapidly changing how products were conceived and built. Engineering teams were accelerating through coding agents like Claude, while platforms like Replit were making it possible for almost anyone to create convincing product concepts and prototypes.\n\nMy customer in this project was the Optro design team. They were highly capable designers, but the tools and processes around them were no longer keeping pace. Traditional design workflows were becoming a bottleneck, and designers were getting further away from the code, components, and implementation decisions that ultimately shaped the product.\n\nThe team faced a difficult tradeoff. Lightweight AI tools supported fast exploration, but their outputs often ignored our design system and technical constraints. Working directly in the engineering environment gave designers greater accuracy and influence, but Git, local setup, and repository complexity made early ideation too slow.\n\nThe problem I set out to solve was how to close that gap. Designers needed a way to move at the speed AI was enabling while staying connected to the real product, preserving design quality, and continuing to influence what engineering delivered.",
   },
 ];
