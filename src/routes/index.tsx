@@ -50,16 +50,25 @@ function DeckPage() {
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
+        focusMode={focusMode}
+        onToggleFocus={() => setFocusMode((f) => !f)}
       />
-      <div className="flex-1 grid" style={{ gridTemplateColumns: "260px 1fr 420px", gridTemplateRows: "minmax(0, 1fr)", minHeight: 0 }}>
-        <Thumbnails index={index} onSelect={setIndex} />
+      <div
+        className="flex-1 grid"
+        style={{
+          gridTemplateColumns: focusMode ? "1fr" : "260px 1fr 420px",
+          gridTemplateRows: "minmax(0, 1fr)",
+          minHeight: 0,
+        }}
+      >
+        {!focusMode && <Thumbnails index={index} onSelect={setIndex} />}
         <MainStage>
           <ScaledSlide>
             <SlideView slide={current} index={index} total={total} />
           </ScaledSlide>
           <StageControls index={index} total={total} onPrev={prev} onNext={next} />
         </MainStage>
-        <NotesPanel slide={current} nextSlide={upcoming} />
+        {!focusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
       </div>
     </div>
   );
