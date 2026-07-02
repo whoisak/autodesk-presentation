@@ -49,7 +49,7 @@ export const slides: Slide[] = [
       { label: "20 min", title: "Q&A", body: "Where I'd love to go wide — pressure-test anything you saw." },
     ],
     notes:
-      "Keep this short — 45 seconds max. The agenda isn't the content, it's the contract.\n\n\"I've built this around what you asked for in the brief: how I think, how I lead through ambiguity, how I partner cross-functionally, and how I drive impact. If at any point you want me to go deeper on a decision or skip ahead, please say so — this is your hour more than mine.\"\n\nTransition line to the next slide: \"Let me start with how I got here — because it shapes everything that comes after.\"",
+      "Keep this short — 45 seconds max. The agenda isn't the content, it's the contract.\n\n\"I've structured the hour around two recent cases where design leadership was the decisive factor. First, how a tiny AI-prototyping experiment reframed our entire design stack — and what I learned about letting the work lead the org. Second, how a scenario-planning process for an enterprise-risk launch either survives or collapses on design-management discipline. We still have plenty of room for questions, so interrupt anytime.\"\n\nTransition line to the next slide: \"Let me start with how I got here — because it shapes the way I approach both cases.\"",
   },
   {
     id: "story",
