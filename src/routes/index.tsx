@@ -10,6 +10,11 @@ function isTextEntryTarget(target: EventTarget | null) {
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
 }
 
+function blurAfterClick(e: React.MouseEvent<HTMLButtonElement>) {
+  e.currentTarget.blur();
+}
+
+
 export const Route = createFileRoute("/")({
   component: DeckPage,
 });
