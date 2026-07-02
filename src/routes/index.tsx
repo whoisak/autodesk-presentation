@@ -105,9 +105,9 @@ function DeckPage() {
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onNext }: {
-  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
-  index: number; total: number; onPrev: () => void; onNext: () => void;
+function Header({ onPresent, onOpenPopout, onToggleFocus, focusView, popoutOpen, index, total, onPrev, onNext }: {
+  onPresent: () => void; onOpenPopout: () => void; onToggleFocus: () => void; focusView: boolean;
+  popoutOpen: boolean; index: number; total: number; onPrev: () => void; onNext: () => void;
 }) {
   return (
     <header
@@ -151,7 +151,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onN
 
         <button
           type="button"
-          onClick={onOpenPopout}
+          onClick={(e) => { onOpenPopout(); blurAfterClick(e); }}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -163,7 +163,19 @@ function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onN
         </button>
         <button
           type="button"
-          onClick={onPresent}
+          onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
+          className="font-mono text-sm px-3 py-2 rounded border transition"
+          style={{
+            borderColor: "var(--border)",
+            color: focusView ? "var(--wine)" : "var(--ink)",
+            background: focusView ? "oklch(0.94 0.02 75)" : "transparent",
+          }}
+        >
+          {focusView ? "● focus view" : "focus view"}
+        </button>
+        <button
+          type="button"
+          onClick={(e) => { onPresent(); blurAfterClick(e); }}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
@@ -171,6 +183,69 @@ function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onN
         </button>
       </div>
     </header>
+  );
+}
+
+function FocusOverlay({ slide, index, total, onClose, onNext, onPrev }: {
+  slide: (typeof slides)[number]; index: number; total: number;
+  onClose: () => void; onNext: () => void; onPrev: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); onNext(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); onPrev(); }
+      else if (e.key === "Escape") onClose();
+      else if (e.key.toLowerCase() === "v") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext, onPrev, onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col"
+      style={{ background: "oklch(0.18 0.02 60)" }}
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between px-6 py-3">
+        <span className="font-mono text-sm" style={{ color: "oklch(0.75 0.05 30)" }}>
+          focus view · slide {index + 1} of {total}
+        </span>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={(e) => { onPrev(); blurAfterClick(e); }}
+            disabled={index === 0}
+            className="font-mono text-sm px-3 py-1.5 rounded"
+            style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
+          >← prev</button>
+          <button
+            type="button"
+            onClick={(e) => { onNext(); blurAfterClick(e); }}
+            disabled={index === total - 1}
+            className="font-mono text-sm px-3 py-1.5 rounded"
+            style={{ background: "var(--wine)", color: "var(--cream)", opacity: index === total - 1 ? 0.4 : 1 }}
+          >next →</button>
+          <button
+            type="button"
+            onClick={(e) => { onClose(); blurAfterClick(e); }}
+            className="font-mono text-sm px-3 py-1.5 rounded"
+            style={{ border: "1px solid oklch(0.4 0.03 60)", color: "var(--cream)" }}
+          >close (esc)</button>
+        </div>
+      </div>
+      <div className="flex-1 p-6 min-h-0">
+        <div
+          className="relative w-full h-full overflow-hidden rounded-lg"
+          style={{ background: "var(--cream)" }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <ScaledSlide>
+            <SlideView slide={slide} index={index} total={total} />
+          </ScaledSlide>
+        </div>
+      </div>
+    </div>
   );
 }
 
