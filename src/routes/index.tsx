@@ -239,12 +239,9 @@ function FocusOverlay({ slide, index, total, onClose, onNext, onPrev }: {
       <div className="flex-1 p-6 min-h-0">
         <div
           className="relative w-full h-full overflow-hidden rounded-lg"
-          style={{ background: "var(--cream)" }}
           onClick={(e) => e.stopPropagation()}
         >
-          <ScaledSlide>
-            <SlideView slide={slide} index={index} total={total} />
-          </ScaledSlide>
+          <SlideStage index={index} />
         </div>
       </div>
     </div>
