@@ -25,15 +25,18 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
-  const [focusMode, setFocusMode] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(FOCUS_MODE_KEY) === "true";
-  });
+  const [focusMode, setFocusMode] = useState<boolean | null>(null);
+  const isFocusMode = focusMode === true;
 
   const current = slides[index];
   const upcoming = slides[index + 1];
 
   useEffect(() => {
+    setFocusMode(localStorage.getItem(FOCUS_MODE_KEY) === "true");
+  }, []);
+
+  useEffect(() => {
+    if (focusMode === null) return;
     localStorage.setItem(FOCUS_MODE_KEY, focusMode ? "true" : "false");
   }, [focusMode]);
 
@@ -67,25 +70,25 @@ function DeckPage() {
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
-        focusMode={focusMode}
-        onToggleFocus={() => setFocusMode((f) => !f)}
+        focusMode={isFocusMode}
+        onToggleFocus={() => setFocusMode((f) => !(f ?? false))}
       />
       <div
         className="flex-1 grid"
         style={{
-          gridTemplateColumns: focusMode ? "1fr" : "260px 1fr 420px",
+          gridTemplateColumns: isFocusMode ? "1fr" : "260px 1fr 420px",
           gridTemplateRows: "minmax(0, 1fr)",
           minHeight: 0,
         }}
       >
-        {!focusMode && <Thumbnails index={index} onSelect={setIndex} />}
+        {!isFocusMode && <Thumbnails index={index} onSelect={setIndex} />}
         <MainStage>
           <ScaledSlide>
             <SlideView slide={current} index={index} total={total} />
           </ScaledSlide>
           <StageControls index={index} total={total} onPrev={prev} onNext={next} />
         </MainStage>
-        {!focusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
+        {!isFocusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
       </div>
     </div>
   );
