@@ -1,19 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { useDeckSync } from "@/lib/useDeckSync";
 
-const FOCUS_MODE_KEY = "akf-deck-focus-mode";
-
 function isTextEntryTarget(target: EventTarget | null) {
   const el = target as HTMLElement | null;
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
-}
-
-function blurAfterClick(e: MouseEvent<HTMLButtonElement>) {
-  e.currentTarget.blur();
 }
 
 export const Route = createFileRoute("/")({
@@ -25,20 +19,10 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
-  const [focusMode, setFocusMode] = useState<boolean | null>(null);
-  const isFocusMode = focusMode === true;
 
   const current = slides[index];
   const upcoming = slides[index + 1];
 
-  useEffect(() => {
-    setFocusMode(localStorage.getItem(FOCUS_MODE_KEY) === "true");
-  }, []);
-
-  useEffect(() => {
-    if (focusMode === null) return;
-    localStorage.setItem(FOCUS_MODE_KEY, focusMode ? "true" : "false");
-  }, [focusMode]);
 
   // Keyboard shortcuts (edit mode)
   useEffect(() => {
