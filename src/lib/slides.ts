@@ -41,7 +41,6 @@ export const slides: Slide[] = [
     id: "agenda",
     section: "Agenda",
     layout: "agenda",
-    kicker: "$ cat agenda.md",
     title: "How I'll use the hour",
     items: [
       { label: "05 min", title: "My story", body: "Path into design leadership, and the values underneath it." },
