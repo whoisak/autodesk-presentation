@@ -11,6 +11,7 @@ export type SlideLayout =
 export type Slide = {
   id: string;
   layout: SlideLayout;
+  section?: string;
   kicker?: string;
   title: string;
   subtitle?: string;
@@ -27,6 +28,7 @@ export type Slide = {
 export const slides: Slide[] = [
   {
     id: "title",
+    section: "Introduction",
     layout: "title",
     kicker: "$ for autodesk",
     title: "Design leadership\n",
@@ -37,6 +39,7 @@ export const slides: Slide[] = [
   },
   {
     id: "agenda",
+    section: "Agenda",
     layout: "agenda",
     kicker: "$ cat agenda.md",
     title: "How I'll use the hour",
@@ -50,6 +53,7 @@ export const slides: Slide[] = [
   },
   {
     id: "story",
+    section: "My story",
     layout: "prose",
     kicker: "01 · my story",
     title: "I came to design leadership through repair, not ambition.",
@@ -60,6 +64,7 @@ export const slides: Slide[] = [
   },
   {
     id: "values",
+    section: "How I lead",
     layout: "cards",
     kicker: "02 · how i lead",
     title: "Three commitments I make to every team.",
@@ -85,6 +90,7 @@ export const slides: Slide[] = [
   },
   {
     id: "team-view",
+    section: "Team view",
     layout: "quotes",
     kicker: "03 · how teams describe me",
     title: "What my last three teams said, unprompted.",
@@ -107,6 +113,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs1-opportunity",
+    section: "Case study 01",
     layout: "twoColumn",
     kicker: "case study 01 · the opportunity",
     title: "A platform bet that nobody wanted to make.",
@@ -123,6 +130,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs1-role",
+    section: "Case study 01",
     layout: "twoColumn",
     kicker: "case study 01 · my role",
     title: "Six designers, one very unclear mandate.",
@@ -139,6 +147,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs1-approach",
+    section: "Case study 01",
     layout: "cards",
     kicker: "case study 01 · approach",
     title: "How we held four forces in tension.",
@@ -169,6 +178,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs1-decisions",
+    section: "Case study 01",
     layout: "prose",
     kicker: "case study 01 · decisions & tradeoffs",
     title: "The three calls that mattered.",
@@ -179,6 +189,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs1-outcome",
+    section: "Case study 01",
     layout: "stats",
     kicker: "case study 01 · outcome",
     title: "What shipped, and what I got wrong.",
@@ -194,6 +205,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs2-opportunity",
+    section: "Case study 02",
     layout: "twoColumn",
     kicker: "case study 02 · faster read",
     title: "Turning around a team that had stopped shipping.",
@@ -210,6 +222,7 @@ export const slides: Slide[] = [
   },
   {
     id: "cs2-outcome",
+    section: "Case study 02",
     layout: "twoColumn",
     kicker: "case study 02 · what changed",
     title: "Six months of small, visible wins.",
@@ -226,6 +239,7 @@ export const slides: Slide[] = [
   },
   {
     id: "takeaways",
+    section: "Takeaways",
     layout: "cards",
     kicker: "what these taught me",
     title: "Three things I lead by now.",
@@ -251,6 +265,7 @@ export const slides: Slide[] = [
   },
   {
     id: "thanks",
+    section: "Q&A",
     layout: "thanks",
     kicker: "$ end presentation",
     title: "Thank you.",

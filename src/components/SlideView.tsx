@@ -3,13 +3,13 @@ import type { Slide } from "@/lib/slides";
 export function SlideView({ slide, index, total }: { slide: Slide; index: number; total: number }) {
   return (
     <div className="slide-content">
-      <SlideChrome index={index} total={total} />
+      <SlideChrome index={index} total={total} section={slide.section} />
       <SlideBody slide={slide} />
     </div>
   );
 }
 
-function SlideChrome({ index, total }: { index: number; total: number }) {
+function SlideChrome({ index, total, section }: { index: number; total: number; section?: string }) {
   return (
     <>
       <div
@@ -22,7 +22,7 @@ function SlideChrome({ index, total }: { index: number; total: number }) {
           letterSpacing: "0.06em",
         }}
       >
-        Introduction
+        {section ?? ""}
       </div>
       <div
         className="absolute font-mono"
