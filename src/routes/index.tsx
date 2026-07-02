@@ -25,15 +25,19 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
-  const [focusMode, setFocusMode] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(FOCUS_MODE_KEY) === "true";
-  });
+  const [focusMode, setFocusMode] = useState(false);
+  const focusModeLoadedRef = useRef(false);
 
   const current = slides[index];
   const upcoming = slides[index + 1];
 
   useEffect(() => {
+    focusModeLoadedRef.current = true;
+    setFocusMode(localStorage.getItem(FOCUS_MODE_KEY) === "true");
+  }, []);
+
+  useEffect(() => {
+    if (!focusModeLoadedRef.current) return;
     localStorage.setItem(FOCUS_MODE_KEY, focusMode ? "true" : "false");
   }, [focusMode]);
 
