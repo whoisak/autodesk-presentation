@@ -1,19 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { useDeckSync } from "@/lib/useDeckSync";
 
-const FOCUS_MODE_KEY = "akf-deck-focus-mode";
-
 function isTextEntryTarget(target: EventTarget | null) {
   const el = target as HTMLElement | null;
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
-}
-
-function blurAfterClick(e: MouseEvent<HTMLButtonElement>) {
-  e.currentTarget.blur();
 }
 
 export const Route = createFileRoute("/")({
@@ -25,20 +19,10 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
-  const [focusMode, setFocusMode] = useState<boolean | null>(null);
-  const isFocusMode = focusMode === true;
 
   const current = slides[index];
   const upcoming = slides[index + 1];
 
-  useEffect(() => {
-    setFocusMode(localStorage.getItem(FOCUS_MODE_KEY) === "true");
-  }, []);
-
-  useEffect(() => {
-    if (focusMode === null) return;
-    localStorage.setItem(FOCUS_MODE_KEY, focusMode ? "true" : "false");
-  }, [focusMode]);
 
   // Keyboard shortcuts (edit mode)
   useEffect(() => {
@@ -70,8 +54,6 @@ function DeckPage() {
         onPresent={() => setPresenting(true)}
         onOpenPopout={openPopout}
         popoutOpen={!!popout && !popout.closed}
-        focusMode={isFocusMode}
-        onToggleFocus={() => setFocusMode((f) => !(f ?? false))}
         index={index}
         total={total}
         onPrev={prev}
@@ -80,25 +62,20 @@ function DeckPage() {
       <div
         className="flex-1 grid"
         style={{
-          gridTemplateColumns: isFocusMode ? "1fr" : "260px 1fr 420px",
+          gridTemplateColumns: "260px 1fr",
           gridTemplateRows: "minmax(0, 1fr)",
           minHeight: 0,
         }}
       >
-        {!isFocusMode && <Thumbnails index={index} onSelect={setIndex} />}
-        <MainStage>
-          <ScaledSlide>
-            <SlideView slide={current} index={index} total={total} />
-          </ScaledSlide>
-        </MainStage>
-        {!isFocusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
+        <Thumbnails index={index} onSelect={setIndex} />
+        <NotesPanel slide={current} nextSlide={upcoming} />
       </div>
     </div>
   );
 }
 
-function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus, index, total, onPrev, onNext }: {
-  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean; focusMode: boolean; onToggleFocus: () => void;
+function Header({ onPresent, onOpenPopout, popoutOpen, index, total, onPrev, onNext }: {
+  onPresent: () => void; onOpenPopout: () => void; popoutOpen: boolean;
   index: number; total: number; onPrev: () => void; onNext: () => void;
 }) {
   return (
@@ -126,7 +103,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
         >
           <button
             type="button"
-            onClick={(e) => { onPrev(); blurAfterClick(e); }}
+            onClick={onPrev}
             disabled={index === 0}
             style={{ opacity: index === 0 ? 0.3 : 1 }}
             aria-label="previous slide"
@@ -134,7 +111,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
           <span style={{ color: "var(--muted-foreground)" }}>{index + 1} / {total}</span>
           <button
             type="button"
-            onClick={(e) => { onNext(); blurAfterClick(e); }}
+            onClick={onNext}
             disabled={index === total - 1}
             style={{ opacity: index === total - 1 ? 0.3 : 1 }}
             aria-label="next slide"
@@ -143,19 +120,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
 
         <button
           type="button"
-          onClick={(e) => { onToggleFocus(); blurAfterClick(e); }}
-          className="font-mono text-sm px-3 py-2 rounded border transition"
-          style={{
-            borderColor: "var(--border)",
-            color: focusMode ? "var(--wine)" : "var(--ink)",
-            background: focusMode ? "oklch(0.94 0.02 75)" : "transparent",
-          }}
-        >
-          {focusMode ? "⊕ show panels" : "⊖ focus mode"}
-        </button>
-        <button
-          type="button"
-          onClick={(e) => { onOpenPopout(); blurAfterClick(e); }}
+          onClick={onOpenPopout}
           className="font-mono text-sm px-3 py-2 rounded border transition"
           style={{
             borderColor: "var(--border)",
@@ -167,7 +132,7 @@ function Header({ onPresent, onOpenPopout, popoutOpen, focusMode, onToggleFocus,
         </button>
         <button
           type="button"
-          onClick={(e) => { onPresent(); blurAfterClick(e); }}
+          onClick={onPresent}
           className="font-mono text-sm px-4 py-2 rounded"
           style={{ background: "var(--wine)", color: "var(--cream)" }}
         >
@@ -223,15 +188,6 @@ function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) 
   );
 }
 
-function MainStage({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-col min-h-0" style={{ background: "oklch(0.93 0.015 75)" }}>
-      <div className="flex-1 relative overflow-hidden" style={{ margin: 24, borderRadius: 8, background: "var(--cream)", boxShadow: "0 12px 48px -20px oklch(0.3 0.05 20 / 0.35)" }}>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 
 function NotesPanel({ slide, nextSlide }: { slide: (typeof slides)[number]; nextSlide?: (typeof slides)[number] }) {
