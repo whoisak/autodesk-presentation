@@ -44,7 +44,8 @@ export const slides: Slide[] = [
     title: "How I'll use the hour",
     items: [
       { label: "05 min", title: "My story", body: "Path into design leadership, and the values underneath it." },
-      { label: "35 min", title: "Two case studies", body: "One deep-dive on a zero-to-one platform bet. One shorter on turning around a struggling team." },
+      { label: "20 min", title: "Reframing the design process for AI", body: "How a simple prototype of a prototyping tool changed our entire design stack." },
+      { label: "15 min", title: "Scenario Planning for Enterprise Risk", body: "How design management makes or breaks a new product launch." },
       { label: "20 min", title: "Q&A", body: "Where I'd love to go wide — pressure-test anything you saw." },
     ],
     notes:
