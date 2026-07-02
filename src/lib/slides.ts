@@ -11,6 +11,7 @@ export type SlideLayout =
 export type Slide = {
   id: string;
   layout: SlideLayout;
+  section?: string;
   kicker?: string;
   title: string;
   subtitle?: string;
