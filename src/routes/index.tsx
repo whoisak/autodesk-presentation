@@ -188,15 +188,6 @@ function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) 
   );
 }
 
-function MainStage({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex flex-col min-h-0" style={{ background: "oklch(0.93 0.015 75)" }}>
-      <div className="flex-1 relative overflow-hidden" style={{ margin: 24, borderRadius: 8, background: "var(--cream)", boxShadow: "0 12px 48px -20px oklch(0.3 0.05 20 / 0.35)" }}>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 
 function NotesPanel({ slide, nextSlide }: { slide: (typeof slides)[number]; nextSlide?: (typeof slides)[number] }) {
