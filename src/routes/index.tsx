@@ -80,19 +80,15 @@ function DeckPage() {
       <div
         className="flex-1 grid"
         style={{
-          gridTemplateColumns: isFocusMode ? "1fr" : "260px 1fr 420px",
+          gridTemplateColumns: "260px 1fr",
           gridTemplateRows: "minmax(0, 1fr)",
           minHeight: 0,
         }}
       >
-        {!isFocusMode && <Thumbnails index={index} onSelect={setIndex} />}
-        <MainStage>
-          <ScaledSlide>
-            <SlideView slide={current} index={index} total={total} />
-          </ScaledSlide>
-        </MainStage>
-        {!isFocusMode && <NotesPanel slide={current} nextSlide={upcoming} />}
+        <Thumbnails index={index} onSelect={setIndex} />
+        <NotesPanel slide={current} nextSlide={upcoming} />
       </div>
+
     </div>
   );
 }
