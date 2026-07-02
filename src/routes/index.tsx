@@ -12,7 +12,7 @@ function isTextEntryTarget(target: EventTarget | null) {
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
 }
 
-function blurAfterMouseClick(e: React.MouseEvent<HTMLButtonElement>) {
+function blurAfterMouseClick(e: import("react").MouseEvent<HTMLButtonElement>) {
   e.currentTarget.blur();
 }
 
