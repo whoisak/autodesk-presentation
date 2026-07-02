@@ -21,6 +21,7 @@ export function ScaledSlide({ children, className }: Props) {
 
     const compute = () => {
       const rect = parent.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
       const sx = rect.width / 1920;
       const sy = rect.height / 1080;
       setScale(Math.min(sx, sy));
@@ -28,8 +29,21 @@ export function ScaledSlide({ children, className }: Props) {
     compute();
     const ro = new ResizeObserver(compute);
     ro.observe(parent);
-    return () => ro.disconnect();
+    window.addEventListener("resize", compute);
+    window.addEventListener("load", compute);
+    // Popout windows often report stale dimensions on first paint;
+    // recompute a few times as the window settles.
+    const timers = [50, 150, 400, 1000].map((ms) => window.setTimeout(compute, ms));
+    const raf = requestAnimationFrame(compute);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", compute);
+      window.removeEventListener("load", compute);
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(raf);
+    };
   }, []);
+
 
   return (
     <div
