@@ -405,10 +405,8 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
           <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
             NOW SHOWING
           </div>
-          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: "var(--cream)" }}>
-            <ScaledSlide>
-              <SlideView slide={current} index={index} total={total} />
-            </ScaledSlide>
+          <div className="relative overflow-hidden rounded-lg flex-1">
+            <SlideStage index={index} />
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
             <div className="flex flex-col justify-between">
