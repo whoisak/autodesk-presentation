@@ -89,7 +89,6 @@ export const slides: Slide[] = [
     id: "team-view",
     section: "Team view",
     layout: "quotes",
-    kicker: "03 · how teams describe me",
     title: "What my last three teams said, unprompted.",
     quotes: [
       {
@@ -112,7 +111,6 @@ export const slides: Slide[] = [
     id: "cs1-opportunity",
     section: "Case study 01",
     layout: "twoColumn",
-    kicker: "case study 01 · the opportunity",
     title: "A platform bet that nobody wanted to make.",
     left: {
       title: "The problem",
@@ -129,7 +127,6 @@ export const slides: Slide[] = [
     id: "cs1-role",
     section: "Case study 01",
     layout: "twoColumn",
-    kicker: "case study 01 · my role",
     title: "Six designers, one very unclear mandate.",
     left: {
       title: "How I shaped the team",
@@ -146,7 +143,6 @@ export const slides: Slide[] = [
     id: "cs1-approach",
     section: "Case study 01",
     layout: "cards",
-    kicker: "case study 01 · approach",
     title: "How we held four forces in tension.",
     items: [
       {
@@ -177,7 +173,6 @@ export const slides: Slide[] = [
     id: "cs1-decisions",
     section: "Case study 01",
     layout: "prose",
-    kicker: "case study 01 · decisions & tradeoffs",
     title: "The three calls that mattered.",
     body:
       "One — we killed the guided tour in month three. It tested well and it was our biggest asset. But it was solving for a stakeholder anxiety, not a user problem. Cutting it freed the team to ship the empty-state work that actually moved activation.\n\nTwo — we shipped ugly on purpose. The first version of the new setup flow was under-designed on purpose, so we could learn where craft mattered before we spent it. My design team hated this for about six weeks. Then they didn't.\n\nThree — I said no to internationalization for the pilot. It cost us goodwill with the EMEA lead. It was the right call. We couldn't learn from a flow that was compromised in four languages before we knew if it worked in one.",
@@ -188,7 +183,6 @@ export const slides: Slide[] = [
     id: "cs1-outcome",
     section: "Case study 01",
     layout: "stats",
-    kicker: "case study 01 · outcome",
     title: "What shipped, and what I got wrong.",
     stats: [
       { value: "2.4×", label: "Day-7 activation lift, SMB cohort" },
@@ -204,7 +198,6 @@ export const slides: Slide[] = [
     id: "cs2-opportunity",
     section: "Case study 02",
     layout: "twoColumn",
-    kicker: "case study 02 · faster read",
     title: "Turning around a team that had stopped shipping.",
     left: {
       title: "The situation I inherited",
@@ -221,7 +214,6 @@ export const slides: Slide[] = [
     id: "cs2-outcome",
     section: "Case study 02",
     layout: "twoColumn",
-    kicker: "case study 02 · what changed",
     title: "Six months of small, visible wins.",
     left: {
       title: "What I actually did",
@@ -238,7 +230,6 @@ export const slides: Slide[] = [
     id: "takeaways",
     section: "Takeaways",
     layout: "cards",
-    kicker: "what these taught me",
     title: "Three things I lead by now.",
     items: [
       {
@@ -264,7 +255,6 @@ export const slides: Slide[] = [
     id: "thanks",
     section: "Q&A",
     layout: "thanks",
-    kicker: "$ end presentation",
     title: "Thank you.",
     subtitle: "Questions welcome — pull on anything.",
     footer: "ashley@akennedyfoster.com  ·  akennedyfoster.com",
