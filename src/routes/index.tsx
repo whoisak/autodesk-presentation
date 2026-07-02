@@ -5,6 +5,8 @@ import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { useDeckSync } from "@/lib/useDeckSync";
 
+const FOCUS_MODE_KEY = "akf-deck-focus-mode";
+
 export const Route = createFileRoute("/")({
   component: DeckPage,
 });
@@ -14,10 +16,17 @@ function DeckPage() {
   const { index, setIndex, next, prev } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
-  const [focusMode, setFocusMode] = useState(false);
+  const [focusMode, setFocusMode] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem(FOCUS_MODE_KEY) === "true";
+  });
 
   const current = slides[index];
   const upcoming = slides[index + 1];
+
+  useEffect(() => {
+    localStorage.setItem(FOCUS_MODE_KEY, focusMode ? "true" : "false");
+  }, [focusMode]);
 
   // Keyboard shortcuts (edit mode)
   useEffect(() => {
