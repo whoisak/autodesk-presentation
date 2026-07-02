@@ -64,7 +64,6 @@ export const slides: Slide[] = [
     id: "values",
     section: "How I lead",
     layout: "cards",
-    kicker: "02 · how i lead",
     title: "Three commitments I make to every team.",
     items: [
       {
