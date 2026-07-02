@@ -22,7 +22,7 @@ function SlideChrome({ index, total }: { index: number; total: number }) {
           letterSpacing: "0.06em",
         }}
       >
-        Intro
+        Introduction
       </div>
       <div
         className="absolute font-mono"
