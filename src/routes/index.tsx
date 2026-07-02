@@ -40,7 +40,19 @@ function DeckPage() {
 
   function openPopout() {
     if (popout && !popout.closed) { popout.focus(); return; }
-    const w = window.open("/present/audience", "akf-audience", "width=1280,height=720");
+    const maxW = Math.min(window.screen.availWidth, 1920);
+    const maxH = Math.min(window.screen.availHeight, 1080);
+    // keep the window at a 16:9 ratio so the slide fills it without distortion
+    const scale = Math.min(maxW / 1920, maxH / 1080);
+    const width = Math.round(1920 * scale);
+    const height = Math.round(1080 * scale);
+    const left = Math.round((window.screen.availWidth - width) / 2);
+    const top = Math.round((window.screen.availHeight - height) / 2);
+    const w = window.open(
+      "/present/audience",
+      "akf-audience",
+      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=no,status=no,toolbar=no,menubar=no,location=no`
+    );
     setPopout(w);
   }
 
