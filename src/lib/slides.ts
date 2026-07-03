@@ -43,10 +43,10 @@ export const slides: Slide[] = [
     layout: "agenda",
     title: "How I'll use the hour",
     items: [
-      { label: "05 min", title: "My story", body: "Path into design leadership, and the values underneath it." },
-      { label: "20 min", title: "Reframing the design process for AI", body: "How a simple prototype of a prototyping tool changed our entire design stack." },
-      { label: "15 min", title: "Scenario Planning for Enterprise Risk", body: "How design management makes or breaks a new product launch." },
-      { label: "20 min", title: "Q&A", body: "Where I'd love to go wide — pressure-test anything you saw." },
+      { label: "01", title: "My story", body: "Path into design leadership, and the values underneath it." },
+      { label: "02", title: "Reframing the design process for AI", body: "How a simple prototype of a prototyping tool changed our entire design stack." },
+      { label: "03", title: "Scenario Planning for Enterprise Risk", body: "How design management makes or breaks a new product launch." },
+      { label: "04", title: "Q&A", body: "Where I'd love to go wide — pressure-test anything you saw." },
     ],
     notes:
       "Keep this short — 45 seconds max. The agenda isn't the content, it's the contract.\n\n\"I've structured the hour around two recent cases where design leadership was the decisive factor. First, how a tiny AI-prototyping experiment reframed our entire design stack — and what I learned about letting the work lead the org. Second, how a scenario-planning process for an enterprise-risk launch either survives or collapses on design-management discipline. We still have plenty of room for questions, so interrupt anytime.\"\n\nTransition line to the next slide: \"Let me start with how I got here — because it shapes the way I approach both cases.\"",
