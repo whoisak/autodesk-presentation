@@ -79,10 +79,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AKF Deck — Design leadership interview presentation" },
       { name: "description", content: "A live presentation deck with Google Slides-style presenter view and a Zoom-shareable audience popout." },
+      { name: "robots", content: "noindex, nofollow, noarchive" },
       { property: "og:title", content: "AKF Deck" },
       { property: "og:description", content: "Design leadership interview deck with presenter view + audience popout." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+
     ],
     links: [
       {
