@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AKF Deck — Design leadership interview presentation" },
-      { name: "description", content: "A live presentation deck with Google Slides-style presenter view and a Zoom-shareable audience popout." },
+      { title: "Design leadership interview presentation" },
+      { name: "description", content: "Dynamic Presenter creates engaging, interactive slideshows with a presenter mode for seamless Zoom sharing." },
       { name: "robots", content: "noindex, nofollow, noarchive" },
-      { property: "og:title", content: "AKF Deck" },
-      { property: "og:description", content: "Design leadership interview deck with presenter view + audience popout." },
+      { property: "og:title", content: "Design leadership interview presentation" },
+      { property: "og:description", content: "Dynamic Presenter creates engaging, interactive slideshows with a presenter mode for seamless Zoom sharing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
+      { name: "twitter:title", content: "Design leadership interview presentation" },
+      { name: "twitter:description", content: "Dynamic Presenter creates engaging, interactive slideshows with a presenter mode for seamless Zoom sharing." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/57183ddb-6e9c-4d80-8b0e-f9ebd6053179/id-preview-e1f4e8b8--83cd9f07-85a6-422b-a49b-d33279dcc6ba.lovable.app-1783038886010.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/57183ddb-6e9c-4d80-8b0e-f9ebd6053179/id-preview-e1f4e8b8--83cd9f07-85a6-422b-a49b-d33279dcc6ba.lovable.app-1783038886010.png" },
     ],
     links: [
       {
