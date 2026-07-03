@@ -213,24 +213,24 @@ function FocusOverlay({ slide, index, total, onClose, onNext, onPrev }: {
         <span className="font-mono text-sm" style={{ color: "oklch(0.75 0.05 30)" }}>
           focus view · slide {index + 1} of {total}
         </span>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
-            onClick={(e) => { onPrev(); blurAfterClick(e); }}
+            onClick={(e) => { e.stopPropagation(); onPrev(); blurAfterClick(e); }}
             disabled={index === 0}
             className="font-mono text-sm px-3 py-1.5 rounded"
             style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
           >← prev</button>
           <button
             type="button"
-            onClick={(e) => { onNext(); blurAfterClick(e); }}
+            onClick={(e) => { e.stopPropagation(); onNext(); blurAfterClick(e); }}
             disabled={index === total - 1}
             className="font-mono text-sm px-3 py-1.5 rounded"
             style={{ background: "var(--wine)", color: "var(--cream)", opacity: index === total - 1 ? 0.4 : 1 }}
           >next →</button>
           <button
             type="button"
-            onClick={(e) => { onClose(); blurAfterClick(e); }}
+            onClick={(e) => { e.stopPropagation(); onClose(); blurAfterClick(e); }}
             className="font-mono text-sm px-3 py-1.5 rounded"
             style={{ border: "1px solid oklch(0.4 0.03 60)", color: "var(--cream)" }}
           >close (esc)</button>
