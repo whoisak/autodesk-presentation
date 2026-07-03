@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { slides } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
+import { SlideTransition } from "@/components/SlideTransition";
 import { useDeckSync } from "@/lib/useDeckSync";
 
 function isTextEntryTarget(target: EventTarget | null) {
