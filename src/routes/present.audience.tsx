@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { slides } from "@/lib/slides";
-import { ScaledSlide } from "@/components/ScaledSlide";
-import { SlideView } from "@/components/SlideView";
+import { SlideTransition } from "@/components/SlideTransition";
 import { useDeckSync } from "@/lib/useDeckSync";
 
 export const Route = createFileRoute("/present/audience")({
@@ -24,10 +23,9 @@ function AudienceView() {
       style={{ background: "var(--cream)", overflow: "hidden" }}
     >
       <div className="w-full h-full relative overflow-hidden">
-        <ScaledSlide>
-          <SlideView slide={current} index={index} total={total} />
-        </ScaledSlide>
+        <SlideTransition slide={current} index={index} total={total} />
       </div>
     </div>
   );
 }
+
