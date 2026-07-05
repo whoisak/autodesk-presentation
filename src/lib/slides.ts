@@ -43,7 +43,7 @@ export type Slide = {
   mirrored?: boolean;
   lines?: string[];
   notes: string;
-
+  anchor?: number;
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
