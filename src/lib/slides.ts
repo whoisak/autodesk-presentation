@@ -158,11 +158,41 @@ export const slides: Slide[] = [
   },
 
   {
-    id: "hard-things",
+    id: "hard-things-mountain",
     section: "What Draws Me to Design",
-    layout: "prose",
-    title: "I'm drawn to hard things",
-    notes: "",
+    layout: "editorialPhoto",
+    kicker: "HIKING",
+    title: "I'm drawn to difficult things",
+    images: [
+      { src: mountainAsset.url, alt: "Standing on a rocky mountain summit with the Adirondack High Peaks in the background", caption: "ONE OF THE 46 HIGH PEAKS IN NEW YORK" },
+    ],
+    notes:
+      "I'm also drawn to difficult things. When I was still in NY, I was working toward climbing the 46 tallest peaks; this was one of them. I was tired at the end of the day.",
+  },
+  {
+    id: "hard-things-kitchen",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    mirrored: true,
+    kicker: "REMODELING",
+    title: "More than I could chew",
+    images: [
+      { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY TILE AND COUNTERTOP DONE BY HAND" },
+    ],
+    notes:
+      "I bit off more than I could chew with a full remodel of our kitchen, but I loved it even more because I placed every backsplash tile and finished the butcher block countertops myself.",
+  },
+  {
+    id: "hard-things-race",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    kicker: "RUNNING",
+    title: "Pushing to the edge",
+    images: [
+      { src: raceAsset.url, alt: "At the finish area of a road race wearing a bib numbered 816", caption: "ONE MORE RACE, ONE MORE EDGE" },
+    ],
+    notes:
+      "This is a picture from a 5 or 10k I ran. I like pushing myself to the edge of what I know I can do. I legitimately love these activities because they are hard, and not everyone bothers to do them. I like the kind of work where progress is earned slowly, where you have to keep going after it stops being easy.\n\nTenacity is a core element of design leadership because most meaningful product work is like that. The problems are messy, the constraints seem limiting, and success is incremental. I have found that if there is no satisfaction in the hard work itself, there's no reason to make it to the end.",
   },
   {
     id: "meaning",
