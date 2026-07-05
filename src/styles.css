@@ -106,6 +106,17 @@
   --slide-caption: 22px;
   --slide-kicker: 22px;
 }
+
+/* Reversed-out slide: dark wine background, cream typography.
+   Remap the scoped tokens so all descendants using var(--wine)/var(--ink)/etc. flip automatically. */
+.slide-content.slide-reversed {
+  background: var(--wine);
+  color: var(--cream);
+  --ink: var(--cream);
+  --wine: var(--cream);
+  --wine-soft: color-mix(in oklch, var(--cream) 75%, transparent);
+  --muted-foreground: color-mix(in oklch, var(--cream) 65%, transparent);
+}
 .slide-title-lg { font-family: var(--font-serif); font-size: var(--slide-title-lg); line-height: 1; letter-spacing: -0.035em; font-weight: 500; }
 .slide-title    { font-family: var(--font-serif); font-size: var(--slide-title); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
 .slide-subtitle { font-family: var(--font-serif); font-size: var(--slide-subtitle); line-height: 1.15; letter-spacing: -0.02em; font-weight: 400; font-style: italic; color: var(--wine); }

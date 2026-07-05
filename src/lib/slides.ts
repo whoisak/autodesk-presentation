@@ -29,6 +29,7 @@ export type Slide = {
   stats?: { value: string; label: string }[];
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
+  reversed?: boolean;
   notes: string;
 };
 
@@ -63,6 +64,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "title",
     title: "What Draws Me to Design",
+    reversed: true,
     notes: "",
   },
   {
