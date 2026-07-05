@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { slides } from "@/lib/slides";
+import { slides, slideBg } from "@/lib/slides";
 import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { SlideTransition } from "@/components/SlideTransition";
@@ -13,10 +13,6 @@ function isTextEntryTarget(target: EventTarget | null) {
 
 function blurAfterClick(e: React.MouseEvent<HTMLButtonElement>) {
   e.currentTarget.blur();
-}
-
-function slideBg(slide: { reversed?: boolean }) {
-  return slide.reversed ? "var(--slide-bg-wine)" : "var(--slide-bg-cream)";
 }
 
 
