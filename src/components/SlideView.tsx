@@ -513,7 +513,7 @@ function SectionProgress({ segment }: { segment: number }) {
             flex: 1,
             height: "100%",
             background: "var(--wine)",
-            opacity: i <= segment ? 1 : 0.15,
+            opacity: i === segment ? 1 : i < segment ? 0.4 : 0.15,
           }}
         />
       ))}
