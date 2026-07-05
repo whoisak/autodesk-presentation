@@ -65,8 +65,6 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "threePhotos",
     title: "I like to make things",
-    body:
-      "Leatherwork taught me to love the iterations — 10 or 15 attempts to get to something I'm proud of.\n\nBreadmaking is art and science; temperature, humidity, and timing matter as much as the ingredients.\n\nGardening rewards patience — summer tomatoes and Tennessee hot peppers only happen if I show up consistently.",
     images: [
       { alt: "Leatherwork" },
       { alt: "Breadmaking" },
