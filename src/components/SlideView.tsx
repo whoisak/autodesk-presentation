@@ -261,16 +261,21 @@ function SummationLayout({ slide }: { slide: Slide }) {
         </div>
       </div>
 
-      <div
-        className="absolute"
-        style={{
-          left: 140,
-          right: 140,
-          bottom: 0,
-          height: 4,
-          background: "var(--wine)",
-        }}
-      />
+      {/* Bottom accent line / section progress */}
+      {segment ? (
+        <SectionProgress segment={segment} />
+      ) : (
+        <div
+          className="absolute"
+          style={{
+            left: 140,
+            right: 140,
+            bottom: 0,
+            height: 4,
+            background: "var(--wine)",
+          }}
+        />
+      )}
     </div>
   );
 }
