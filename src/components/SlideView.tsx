@@ -424,7 +424,7 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 140, bottom: 80 }}>
       <div
-        className={`w-full h-full flex items-stretch gap-16 px-16${slide.reversed ? " flex-row-reverse" : ""}`}
+        className="w-full h-full flex items-stretch gap-16 px-16"
         style={{ padding: "60px 140px" }}
       >
         {/* Left typography column */}
