@@ -30,7 +30,9 @@ export type Slide = {
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   reversed?: boolean;
+  mirrored?: boolean;
   notes: string;
+
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
