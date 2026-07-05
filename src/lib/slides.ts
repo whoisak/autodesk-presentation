@@ -114,10 +114,17 @@ export const slides: Slide[] = [
   {
     id: "no-problems",
     section: "What Draws Me to Design",
-    layout: "prose",
+    layout: "cards",
     title: "I don't like living with problems",
-    notes: "",
+    items: [
+      { label: "Ramekins", title: "No more wobble", body: "They used to stack poorly and wobble. Mine don't anymore." },
+      { label: "Faucet", title: "Water to the center", body: "A small printout redirects the stream so hands aren't crammed to the back of the sink." },
+      { label: "Water filter", title: "Hands-free fill", body: "A two-minute fill now happens without me standing there." },
+    ],
+    notes:
+      "I'm also wired to solve problems. And Fusion360 and my 3d printer are my tools of choice. I had these ramekins that stacked poorly and wobbled. There are probably millions of wobbly ramekins in the world, but mine don't wobble anymore. Why do all bathroom faucets cram your hands to the back of the sink? I simply can not live that way. This printout sends water to the center of the sink; problem solved. And finally, we have a standing water filter that takes about 2 minutes to fill. Now I can do it hands-free. I love capturing measurements and thinking through the best way to build out a model, and then peeling off a tangible solution from the printer bed. It's addictive enough that I sometimes go looking for problems to solve around the house.\n\nI've been a UX manager for quite some time, and I'm still surprised by the friction our customers live with. I think even small problems are worth solving. I love recognizing a problem, working through a solution, and then living in a world where the problem is gone.",
   },
+
   {
     id: "hard-things",
     section: "What Draws Me to Design",
