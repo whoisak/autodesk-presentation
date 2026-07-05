@@ -6,7 +6,8 @@ export type SlideLayout =
   | "quotes"
   | "twoColumn"
   | "stats"
-  | "thanks";
+  | "thanks"
+  | "threePhotos";
 
 export type Slide = {
   id: string;
@@ -21,6 +22,7 @@ export type Slide = {
   left?: { title: string; body: string };
   right?: { title: string; body: string };
   stats?: { value: string; label: string }[];
+  images?: { src?: string; alt: string; caption?: string }[];
   footer?: string;
   notes: string;
 };
