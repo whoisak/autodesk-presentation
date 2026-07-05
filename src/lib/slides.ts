@@ -26,7 +26,7 @@ export type Slide = {
   left?: { title: string; body: string };
   right?: { title: string; body: string };
   stats?: { value: string; label: string }[];
-  images?: { src?: string; alt: string; caption?: string }[];
+  images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   notes: string;
 };

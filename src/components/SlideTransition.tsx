@@ -25,7 +25,7 @@ type Layer = {
  * Direction-aware slide transitions with blur + parallax.
  * Renders the outgoing slide on top of the incoming one for the transition window.
  */
-export function SlideTransition({ slide, index, total, duration = 550 }: Props) {
+export function SlideTransition({ slide, index, total, duration = 650 }: Props) {
   const [layers, setLayers] = useState<Layer[]>(() => [
     { key: 0, slide, index, phase: "enter", direction: 1 },
   ]);
@@ -85,20 +85,26 @@ function TransitionLayer({
   const OFFSET = 160;
 
   let translateX = 0;
+  let translateY = 0;
   let blur = 0;
   let opacity = 1;
+  let scale = 1;
 
   if (phase === "enter") {
-    // start off-screen in the direction of travel; end at 0
+    // start off-screen in the direction of travel with a slight downward drift; end at 0
     if (!active) {
       translateX = direction === 1 ? OFFSET : -OFFSET;
+      translateY = 20;
+      scale = 0.96;
       blur = 14;
       opacity = 0;
     }
   } else {
-    // exit: start at 0, move opposite to travel direction
+    // exit: start at 0, move opposite to travel direction with a slight lift
     if (active) {
       translateX = direction === 1 ? -OFFSET : OFFSET;
+      translateY = -16;
+      scale = 1.03;
       blur = 14;
       opacity = 0;
     }
@@ -108,10 +114,10 @@ function TransitionLayer({
     <div
       className="absolute inset-0"
       style={{
-        transform: `translate3d(${translateX}px, 0, 0)`,
+        transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`,
         filter: `blur(${blur}px)`,
         opacity,
-        transition: `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), filter ${duration}ms ease, opacity ${duration}ms ease`,
+        transition: `transform ${duration}ms cubic-bezier(0.2, 0.8, 0.2, 1), filter ${duration}ms ease, opacity ${duration}ms ease`,
         willChange: "transform, filter, opacity",
         pointerEvents: phase === "enter" ? "auto" : "none",
       }}
