@@ -43,7 +43,7 @@ export type Slide = {
   mirrored?: boolean;
   lines?: string[];
   notes: string;
-
+  anchor?: number;
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
@@ -90,6 +90,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "Leatherwork",
     title: "I like to make things",
+    anchor: 1,
     images: [
       { src: leatherworkAsset.url, alt: "Leatherwork knife sheath with red stitching", caption: "ONE OF THE MOST COMPLEX PIECES I'VE BUILT" },
     ],
@@ -129,6 +130,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "3D PRINTING",
     title: "I don't like living with problems",
+    anchor: 2,
     images: [
       { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
     ],
@@ -167,6 +169,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "HIKING",
     title: "I'm drawn to difficult things",
+    anchor: 3,
     images: [
       { src: mountainAsset.url, alt: "Standing on a rocky mountain summit with the Adirondack High Peaks in the background", caption: "ONE OF THE 46 HIGH PEAKS IN NEW YORK" },
     ],

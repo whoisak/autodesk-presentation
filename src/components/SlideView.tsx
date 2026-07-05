@@ -486,9 +486,41 @@ function StatsLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function ThroughLine({ anchor }: { anchor: number }) {
+  return (
+    <div
+      className="absolute photo-reveal-1"
+      style={{
+        left: 100,
+        top: 200,
+        width: 2,
+        height: 320,
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        opacity: 0,
+      }}
+    >
+      {[1, 2, 3].map((i) => (
+        <div
+          key={i}
+          style={{
+            flex: 1,
+            width: "100%",
+            background: i === anchor ? "var(--wine)" : "var(--wine)",
+            opacity: i === anchor ? 1 : 0.12,
+            borderRadius: 1,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function EditorialPhotoLayout({ slide }: { slide: Slide }) {
   const img = slide.images?.[0];
   const titleParts = slide.title.split("make things");
+  const anchor = slide.anchor;
 
   const typographyColumn = (
     <div className="flex flex-col justify-between w-5/12 py-8">
@@ -610,6 +642,9 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
           </>
         )}
       </div>
+
+      {/* Through-line accent for anchor slides */}
+      {anchor && <ThroughLine anchor={anchor} />}
 
       {/* Bottom accent line */}
       <div
