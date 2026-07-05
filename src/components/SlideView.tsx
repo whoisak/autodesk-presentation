@@ -560,6 +560,7 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const images = slide.images ?? [];
   const gap = 40;
   const marginX = 140;
