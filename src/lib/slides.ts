@@ -41,6 +41,7 @@ export type Slide = {
   footer?: string;
   reversed?: boolean;
   mirrored?: boolean;
+  lines?: string[];
   notes: string;
 
 };
