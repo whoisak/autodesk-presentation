@@ -52,7 +52,7 @@ export function slideBg(slide?: { reversed?: boolean } | null) {
 export const slides: Slide[] = [
   {
     id: "title",
-    section: "Introduction",
+    section: "ART",
     layout: "title",
     kicker: "$ for autodesk",
     title: "Design leadership\n",
