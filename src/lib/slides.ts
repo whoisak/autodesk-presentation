@@ -63,9 +63,17 @@ export const slides: Slide[] = [
   {
     id: "make-things",
     section: "What Draws Me to Design",
-    layout: "prose",
+    layout: "threePhotos",
     title: "I like to make things",
-    notes: "",
+    body:
+      "Leatherwork taught me to love the iterations — 10 or 15 attempts to get to something I'm proud of.\n\nBreadmaking is art and science; temperature, humidity, and timing matter as much as the ingredients.\n\nGardening rewards patience — summer tomatoes and Tennessee hot peppers only happen if I show up consistently.",
+    images: [
+      { alt: "Leatherwork" },
+      { alt: "Breadmaking" },
+      { alt: "Gardening" },
+    ],
+    notes:
+      "I've always liked making things. Not just having ideas, but doing the work until there's something real in front of me. Leatherwork is one of my newer hobbies. This is one of the first items I sold, and when I was commissioned, I didn't know how I was going to make it, and that was what was so satisfying - the 10 or 15 iterations that continually improved to get to something I am incredibly proud of. I am very into breadmaking, and baking croissants is just as much an art as it is a science. The ingredients alone don't make good croissants; the process and the nuances of temperature, humidity, and timing will dictate the quality of the final product. I've always had something growing, whether a single tomato plant potted on the patio or raised beds I now maintain. Growing vegetables takes a frustrating amount of patience, but if you consistently take care of your plants, the payoff is amazing. I only eat summer tomatoes, and Tennessee can grow ridiculously hot peppers. I have an ever-expanding list of hobbies, but they all have something in common: something didn't exist, and now it does because I cared enough to learn, practice, and follow through.",
   },
   {
     id: "no-problems",
