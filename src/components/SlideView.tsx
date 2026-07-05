@@ -482,7 +482,7 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
                 color: "var(--muted-foreground)",
               }}
             >
-              {img?.alt ?? "Photo"}
+              {img?.caption ?? img?.alt ?? "Photo"}
             </div>
           </div>
         </div>
