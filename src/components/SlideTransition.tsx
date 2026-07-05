@@ -83,16 +83,19 @@ function TransitionLayer({
 
   // Incoming slide sweeps in over the stationary outgoing slide.
   // Each layer carries its own background so the sweep visibly reveals the
-  // new slide's color.
+  // new slide's color. The outgoing slide gets a soft blur that fades in
+  // as it is covered.
   const sweepDistance = 100; // % of the layer width
+  const exitBlur = 10; // px — blur fades in on the outgoing slide
   let translateX = 0;
   let blur = 0;
 
   if (phase === "enter" && !active) {
     translateX = direction * sweepDistance;
-    blur = 22;
+  } else if (phase === "exit" && active) {
+    blur = exitBlur;
   }
-  // Exit phase: stay put — the incoming layer covers it as it sweeps in.
+
 
   return (
     <div
