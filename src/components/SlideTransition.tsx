@@ -114,10 +114,10 @@ function TransitionLayer({
     <div
       className="absolute inset-0"
       style={{
-        transform: `translate3d(${translateX}px, 0, 0)`,
+        transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`,
         filter: `blur(${blur}px)`,
         opacity,
-        transition: `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), filter ${duration}ms ease, opacity ${duration}ms ease`,
+        transition: `transform ${duration}ms cubic-bezier(0.2, 0.8, 0.2, 1), filter ${duration}ms ease, opacity ${duration}ms ease`,
         willChange: "transform, filter, opacity",
         pointerEvents: phase === "enter" ? "auto" : "none",
       }}
