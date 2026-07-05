@@ -163,6 +163,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "3D PRINTING",
     title: "Problem Solved",
+    segment: 2,
     images: [
       { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
     ],
