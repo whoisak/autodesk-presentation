@@ -158,7 +158,7 @@ export const slides: Slide[] = [
       { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
     ],
     notes:
-      "Our standing water filter takes about two minutes to fill. Now I can do it hands-free with a small clip that holds the sprayer in place.\n\nIt's addictive enough that I sometimes go looking for problems to solve around the house. I've been a UX manager for quite some time, and I'm still surprised by the friction our customers live with. I think even small problems are worth solving — I love recognizing a problem, working through a solution, and then living in a world where the problem is gone.",
+      "And finally, we have a standing water filter that takes about 2 minutes to fill. Now I can do it hands-free. I love capturing measurements and thinking through the best way to build out a model, and then peeling off a tangible solution from the printer bed. It's addictive enough that I sometimes go looking for problems to solve around the house.\n\nI've been a UX manager for quite some time, and I'm still surprised by the friction our customers live with. I think even small problems are worth solving. I love recognizing a problem, working through a solution, and then living in a world where the problem is gone.",
   },
 
   {
