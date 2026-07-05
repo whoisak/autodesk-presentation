@@ -44,6 +44,7 @@ export type Slide = {
   lines?: string[];
   notes: string;
   anchor?: number;
+  segment?: number;
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
@@ -82,6 +83,7 @@ export const slides: Slide[] = [
     layout: "title",
     title: "What Draws Me to Design",
     reversed: true,
+    segment: 1,
     notes: "Let's start with a bit of a deep dive into who I am, and what drives me, and led me to design.",
   },
   {
@@ -91,6 +93,7 @@ export const slides: Slide[] = [
     kicker: "Leatherwork",
     title: "I like to make things",
     anchor: 1,
+    segment: 1,
     images: [
       { src: leatherworkAsset.url, alt: "Leatherwork knife sheath with red stitching", caption: "ONE OF THE MOST COMPLEX PIECES I'VE BUILT" },
     ],
@@ -104,6 +107,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "The art of bread",
     title: "I like to bake things",
+    segment: 1,
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "A BATCH THAT TOOK THREE DAYS TO LAMINATE" },
     ],
@@ -117,6 +121,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "HORTICULTURE",
     title: "I like to grow things",
+    segment: 1,
     images: [
       { src: gardenAsset.url, alt: "Vegetables growing in raised garden beds", caption: "SUMMER HARVEST FROM THE RAISED BEDS" },
     ],
@@ -131,6 +136,7 @@ export const slides: Slide[] = [
     kicker: "3D PRINTING",
     title: "I don't like living with problems",
     anchor: 2,
+    segment: 2,
     images: [
       { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
     ],
@@ -144,6 +150,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "3D PRINTING",
     title: "Especially When They Can Be Fixed",
+    segment: 2,
     images: [
       { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
     ],
@@ -156,6 +163,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "3D PRINTING",
     title: "Problem Solved",
+    segment: 2,
     images: [
       { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
     ],
@@ -170,6 +178,7 @@ export const slides: Slide[] = [
     kicker: "HIKING",
     title: "I'm drawn to difficult things",
     anchor: 3,
+    segment: 3,
     images: [
       { src: mountainAsset.url, alt: "Standing on a rocky mountain summit with the Adirondack High Peaks in the background", caption: "ONE OF THE 46 HIGH PEAKS IN NEW YORK" },
     ],
@@ -183,6 +192,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "CONSTRUCTION",
     title: "More than I could chew",
+    segment: 3,
     images: [
       { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY DETAIL DONE BY MY HANDS" },
     ],
@@ -195,6 +205,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "RUNNING",
     title: "Pushing to the edge",
+    segment: 3,
     images: [
       { src: raceAsset.url, alt: "At the finish area of a road race wearing a bib numbered 816", caption: "PROGRESS EARNED IN MILES" },
     ],
@@ -207,6 +218,7 @@ export const slides: Slide[] = [
     kicker: "ART",
     layout: "editorialPhoto",
     title: "It's All Experience",
+    segment: 3,
     images: [
       { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
     ],
@@ -220,6 +232,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     mirrored: true,
     title: "Whether Accidental",
+    segment: 3,
     images: [
       { src: sunriseRoadAsset.url, alt: "Sunrise over a misty valley with a lone tree, seen from a quiet farm road", caption: "A QUIET ROAD IN PITTSFORD, NY" },
     ],
@@ -232,6 +245,7 @@ export const slides: Slide[] = [
     kicker: "HUMAN CONNECTION",
     layout: "editorialPhoto",
     title: "Or intentionally placed",
+    segment: 3,
     images: [
       { src: charcuterieAsset.url, alt: "Charcuterie board with champagne in front of a fireplace on Christmas Eve", caption: "A CHRISTMAS EVE, CRAFTED WITH CARE" },
     ],
@@ -244,6 +258,7 @@ export const slides: Slide[] = [
     layout: "summation",
     kicker: "THE THROUGH LINE",
     title: "This is where it all comes together",
+    segment: 3,
     lines: [
       "I like making things.",
       "I like solving problems.",

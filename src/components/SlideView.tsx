@@ -211,6 +211,7 @@ function ProseLayout({ slide }: { slide: Slide }) {
 function SummationLayout({ slide }: { slide: Slide }) {
   const lines = slide.lines ?? [];
   const lastIndex = lines.length - 1;
+  const segment = slide.segment;
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 140, bottom: 80 }}>
@@ -260,16 +261,21 @@ function SummationLayout({ slide }: { slide: Slide }) {
         </div>
       </div>
 
-      <div
-        className="absolute"
-        style={{
-          left: 140,
-          right: 140,
-          bottom: 0,
-          height: 4,
-          background: "var(--wine)",
-        }}
-      />
+      {/* Bottom accent line / section progress */}
+      {segment ? (
+        <SectionProgress segment={segment} />
+      ) : (
+        <div
+          className="absolute"
+          style={{
+            left: 140,
+            right: 140,
+            bottom: 0,
+            height: 4,
+            background: "var(--wine)",
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -486,30 +492,28 @@ function StatsLayout({ slide }: { slide: Slide }) {
   );
 }
 
-function ThroughLine({ anchor }: { anchor: number }) {
+function SectionProgress({ segment }: { segment: number }) {
   return (
     <div
-      className="absolute photo-reveal-1"
+      className="absolute"
       style={{
-        left: 100,
-        top: 200,
-        width: 2,
-        height: 320,
+        left: 140,
+        right: 140,
+        bottom: 0,
+        height: 4,
         display: "flex",
-        flexDirection: "column",
-        gap: 8,
-        opacity: 0,
+        gap: 3,
       }}
     >
       {[1, 2, 3].map((i) => (
         <div
           key={i}
+          className="photo-reveal-2"
           style={{
             flex: 1,
-            width: "100%",
-            background: i === anchor ? "var(--wine)" : "var(--wine)",
-            opacity: i === anchor ? 1 : 0.12,
-            borderRadius: 1,
+            height: "100%",
+            background: "var(--wine)",
+            opacity: i <= segment ? 1 : 0.15,
           }}
         />
       ))}
@@ -520,7 +524,8 @@ function ThroughLine({ anchor }: { anchor: number }) {
 function EditorialPhotoLayout({ slide }: { slide: Slide }) {
   const img = slide.images?.[0];
   const titleParts = slide.title.split("make things");
-  const anchor = slide.anchor;
+  const isAboutMeSection = slide.section === "What Draws Me to Design";
+  const segment = slide.segment;
 
   const typographyColumn = (
     <div className="flex flex-col justify-between w-5/12 py-8">
@@ -643,20 +648,22 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
         )}
       </div>
 
-      {/* Through-line accent for anchor slides */}
-      {anchor && <ThroughLine anchor={anchor} />}
 
-      {/* Bottom accent line */}
-      <div
-        className="absolute"
-        style={{
-          left: 140,
-          right: 140,
-          bottom: 0,
-          height: 4,
-          background: "var(--wine)",
-        }}
-      />
+      {/* Bottom accent line / section progress */}
+      {isAboutMeSection && segment ? (
+        <SectionProgress segment={segment} />
+      ) : (
+        <div
+          className="absolute"
+          style={{
+            left: 140,
+            right: 140,
+            bottom: 0,
+            height: 4,
+            background: "var(--wine)",
+          }}
+        />
+      )}
     </div>
   );
 }
