@@ -111,7 +111,7 @@ export const slides: Slide[] = [
 
   {
     id: "grow-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "HORTICULTURE",
     title: "I like to grow things",
