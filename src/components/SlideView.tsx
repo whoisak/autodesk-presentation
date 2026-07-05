@@ -71,6 +71,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <ThreePhotosLayout slide={slide} />;
     case "editorialPhoto":
       return <EditorialPhotoLayout slide={slide} />;
+    case "summation":
+      return <SummationLayout slide={slide} />;
     default:
       return null;
   }
