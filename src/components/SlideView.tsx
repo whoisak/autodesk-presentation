@@ -69,6 +69,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <StatsLayout slide={slide} />;
     case "threePhotos":
       return <ThreePhotosLayout slide={slide} />;
+    case "editorialPhoto":
+      return <EditorialPhotoLayout slide={slide} />;
     default:
       return null;
   }
@@ -412,6 +414,148 @@ function StatsLayout({ slide }: { slide: Slide }) {
           {slide.body}
         </div>
       )}
+    </div>
+  );
+}
+
+function EditorialPhotoLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+  const titleParts = slide.title.split("make things");
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 140, bottom: 80 }}>
+      <div
+        className="w-full h-full flex items-stretch gap-16 px-16"
+        style={{ padding: "60px 140px" }}
+      >
+        {/* Left typography column */}
+        <div className="flex flex-col justify-between w-5/12 py-8">
+          <div>
+            <div
+              className="font-mono uppercase"
+              style={{
+                fontSize: 20,
+                letterSpacing: "0.18em",
+                color: "var(--wine-soft)",
+                marginBottom: 40,
+              }}
+            >
+              {slide.section} / 01
+            </div>
+            <h1
+              className="photo-reveal-1"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: 96,
+                lineHeight: 0.95,
+                letterSpacing: "-0.035em",
+                fontWeight: 500,
+                color: "var(--ink)",
+                opacity: 0,
+              }}
+            >
+              {titleParts.length === 2 ? (
+                <>
+                  {titleParts[0]}
+                  <span style={{ fontStyle: "italic", color: "var(--wine)" }}>make things</span>
+                  {titleParts[1]}
+                </>
+              ) : (
+                slide.title
+              )}
+            </h1>
+          </div>
+          <div className="photo-reveal-2" style={{ opacity: 0 }}>
+            <div
+              style={{
+                width: 64,
+                height: 3,
+                background: "var(--wine)",
+                marginBottom: 32,
+              }}
+            />
+            <div
+              className="font-mono uppercase"
+              style={{
+                fontSize: 18,
+                letterSpacing: "0.12em",
+                lineHeight: 1.5,
+                color: "var(--muted-foreground)",
+              }}
+            >
+              {img?.alt ?? "Photo"}
+            </div>
+          </div>
+        </div>
+
+        {/* Right image column */}
+        <div className="w-7/12 relative flex items-center justify-center">
+          <div
+            className="photo-frame photo-reveal-3"
+            style={{
+              position: "relative",
+              width: "85%",
+              height: "85%",
+              opacity: 0,
+            }}
+          >
+            {img?.src ? (
+              <img
+                src={img.src}
+                alt={img.alt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 4 }}
+              />
+            ) : (
+              <div
+                className="font-mono"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 20,
+                  color: "var(--wine-soft)",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  background: "var(--cream-deep)",
+                  borderRadius: 4,
+                }}
+              >
+                {img?.alt ?? "Image"} — placeholder
+              </div>
+            )}
+          </div>
+
+          {/* Vertical metadata */}
+          <div
+            className="absolute font-mono uppercase"
+            style={{
+              right: 48,
+              top: "50%",
+              transform: "translateY(-50%) rotate(90deg)",
+              transformOrigin: "center center",
+              fontSize: 16,
+              letterSpacing: "0.3em",
+              color: "var(--border)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {slide.section} / {img?.alt}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom accent line */}
+      <div
+        className="absolute"
+        style={{
+          left: 140,
+          right: 140,
+          bottom: 0,
+          height: 4,
+          background: "var(--wine)",
+        }}
+      />
     </div>
   );
 }
