@@ -508,7 +508,6 @@ function SectionProgress({ segment }: { segment: number }) {
       {[1, 2, 3].map((i) => (
         <div
           key={i}
-          className="photo-reveal-2"
           style={{
             flex: 1,
             height: "100%",
