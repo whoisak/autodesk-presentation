@@ -97,7 +97,7 @@
   position: relative;
   font-family: var(--font-sans);
   color: var(--ink);
-  background: var(--cream);
+  background: transparent;
   --slide-title-lg: 112px;
   --slide-title: 88px;
   --slide-subtitle: 48px;
@@ -107,8 +107,6 @@
   --slide-kicker: 22px;
 }
 
-/* Reversed-out slide: dark wine background, cream typography.
-   Remap the scoped tokens so all descendants using var(--wine)/var(--ink)/etc. flip automatically. */
 /* Slide background presets — reused by container frames so letterbox
    space matches the slide when aspect ratios differ. */
 :root {
@@ -120,7 +118,7 @@
 
 /* Reversed-out slide: dark wine gradient, cream typography. */
 .slide-content.slide-reversed {
-  background: var(--slide-bg-wine);
+  background: transparent;
   color: var(--cream);
   --ink: var(--cream);
   --wine: var(--cream);
