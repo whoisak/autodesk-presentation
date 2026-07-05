@@ -418,49 +418,55 @@ function StatsLayout({ slide }: { slide: Slide }) {
 
 function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const images = slide.images ?? [];
+  const gap = 32;
+  const marginX = 60;
+  const marginTop = 140;
+  const marginBottom = 60;
+  const availableW = 1920 - marginX * 2;
+  const availableH = 1080 - marginTop - marginBottom;
+  const size = Math.min((availableW - gap * 2) / 3, availableH);
   return (
-    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
-      <h2 className="slide-title" style={{ marginBottom: 64, maxWidth: 1500 }}>
-        {slide.title}
-      </h2>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
-        <div>
-          {slide.body && (
-            <div className="slide-body whitespace-pre-line" style={{ color: "var(--ink)" }}>
-              {slide.body}
-            </div>
-          )}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          {images.map((img, i) => (
+    <div
+      className="absolute flex items-center justify-center"
+      style={{ left: 0, right: 0, top: marginTop, bottom: marginBottom }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          gap,
+          height: size,
+        }}
+      >
+        {images.map((img, i) => (
+          <div
+            key={i}
+            style={{
+              width: size,
+              height: size,
+              background: "var(--cream-deep)",
+              border: "1px solid oklch(0.85 0.02 75)",
+              borderRadius: 12,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
+              flexShrink: 0,
+            }}
+          >
             <div
-              key={i}
+              className="font-mono"
               style={{
-                position: "relative",
-                height: 208,
-                background: "var(--cream-deep)",
-                border: "1px solid oklch(0.85 0.02 75)",
-                borderRadius: 12,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
+                fontSize: 20,
+                color: "var(--wine-soft)",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
               }}
             >
-              <div
-                className="font-mono"
-                style={{
-                  fontSize: 18,
-                  color: "var(--wine-soft)",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {img.alt} — placeholder
-              </div>
+              {img.alt} — placeholder
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </div>
   );
