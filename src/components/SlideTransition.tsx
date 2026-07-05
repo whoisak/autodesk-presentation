@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ScaledSlide } from "./ScaledSlide";
 import { SlideView } from "./SlideView";
-import type { slides as SlidesArr } from "@/lib/slides";
+import { slideBg, type slides as SlidesArr } from "@/lib/slides";
 
 type Slide = (typeof SlidesArr)[number];
 
@@ -110,6 +110,7 @@ function TransitionLayer({
     <div
       className="absolute inset-0"
       style={{
+        background: slideBg(layer.slide),
         transform: `translate3d(${translateX}%, 0, 0) scale(${scale})`,
         filter: `blur(${blur}px)`,
         opacity,
