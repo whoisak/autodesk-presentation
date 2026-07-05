@@ -107,6 +107,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "The art of bread",
     title: "I like to bake things",
+    segment: 1,
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "A BATCH THAT TOOK THREE DAYS TO LAMINATE" },
     ],
