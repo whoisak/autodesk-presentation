@@ -242,13 +242,12 @@ function SummationLayout({ slide }: { slide: Slide }) {
               className={`photo-reveal-${Math.min(i + 1, 3)}`}
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: i === lastIndex ? 80 : 62,
-                lineHeight: 1.12,
-                letterSpacing: "-0.035em",
-                fontWeight: i === lastIndex ? 500 : 400,
-                fontStyle: i === lastIndex ? "italic" : "normal",
-                color: i === lastIndex ? "var(--wine)" : "var(--ink)",
-                marginBottom: i === lastIndex ? 0 : 28,
+                fontSize: 64,
+                lineHeight: 1.15,
+                letterSpacing: "-0.03em",
+                fontWeight: 400,
+                color: "var(--ink)",
+                marginBottom: i === lastIndex ? 0 : 24,
                 opacity: 0,
               }}
             >
