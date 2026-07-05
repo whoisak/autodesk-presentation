@@ -177,7 +177,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     mirrored: true,
-    kicker: "REMODELING",
+    kicker: "CONSTRUCTION",
     title: "More than I could chew",
     images: [
       { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY DETAIL DONE BY MY HANDS" },
