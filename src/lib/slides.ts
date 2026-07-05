@@ -169,6 +169,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "HIKING",
     title: "I'm drawn to difficult things",
+    anchor: 3,
     images: [
       { src: mountainAsset.url, alt: "Standing on a rocky mountain summit with the Adirondack High Peaks in the background", caption: "ONE OF THE 46 HIGH PEAKS IN NEW YORK" },
     ],
