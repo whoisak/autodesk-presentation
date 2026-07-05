@@ -121,6 +121,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "HORTICULTURE",
     title: "I like to grow things",
+    segment: 1,
     images: [
       { src: gardenAsset.url, alt: "Vegetables growing in raised garden beds", caption: "SUMMER HARVEST FROM THE RAISED BEDS" },
     ],
