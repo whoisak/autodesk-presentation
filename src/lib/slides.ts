@@ -212,6 +212,7 @@ export const slides: Slide[] = [
   {
     id: "meaning-sunrise",
     section: "What Draws Me to Design",
+    kicker: "THE GREAT WIDE OPEN",
     layout: "editorialPhoto",
     mirrored: true,
     title: "The world can feel architected",
