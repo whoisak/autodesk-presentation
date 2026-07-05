@@ -77,9 +77,9 @@ export const slides: Slide[] = [
   },
   {
     id: "draws-title",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "title",
-    title: "What Draws Me to Design",
+    title: "ART",
     reversed: true,
     notes: "",
   },
