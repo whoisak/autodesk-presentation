@@ -505,7 +505,7 @@ function SectionProgress({ segment }: { segment: number }) {
         gap: 3,
       }}
     >
-      {[1, 2, 3].map((i) => (
+      {[1, 2, 3, 4].map((i) => (
         <div
           key={i}
           style={{
