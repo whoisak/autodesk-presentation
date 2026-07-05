@@ -143,7 +143,7 @@ export const slides: Slide[] = [
     id: "no-problems-waterfilter",
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
-    title: "Hands-free by design",
+    title: "Problem Solved",
     images: [
       { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
     ],
