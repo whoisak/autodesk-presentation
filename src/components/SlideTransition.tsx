@@ -81,32 +81,28 @@ function TransitionLayer({
 
   const { phase, direction } = layer;
 
-  // Parallax offset in px (applied to a wrapper around the scaled slide)
-  const OFFSET = 160;
-
+  // Sharp geometric sweep with incoming blur.
+  // The incoming slide sweeps in from the direction of travel while the
+  // outgoing slide is pushed out in the same direction, creating a confident,
+  // editorial "scene change" rather than a soft dissolve.
+  const sweepDistance = 100; // % of the layer width
   let translateX = 0;
-  let translateY = 0;
   let blur = 0;
   let opacity = 1;
   let scale = 1;
 
   if (phase === "enter") {
-    // start off-screen in the direction of travel with a slight downward drift; end at 0
     if (!active) {
-      translateX = direction === 1 ? OFFSET : -OFFSET;
-      translateY = 20;
-      scale = 0.96;
-      blur = 14;
+      translateX = direction * sweepDistance;
+      blur = 22;
       opacity = 0;
+      scale = 1;
     }
   } else {
-    // exit: start at 0, move opposite to travel direction with a slight lift
     if (active) {
-      translateX = direction === 1 ? -OFFSET : OFFSET;
-      translateY = -16;
-      scale = 1.03;
-      blur = 14;
+      translateX = direction * -sweepDistance;
       opacity = 0;
+      scale = 1.02;
     }
   }
 
@@ -114,10 +110,10 @@ function TransitionLayer({
     <div
       className="absolute inset-0"
       style={{
-        transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`,
+        transform: `translate3d(${translateX}%, 0, 0) scale(${scale})`,
         filter: `blur(${blur}px)`,
         opacity,
-        transition: `transform ${duration}ms cubic-bezier(0.2, 0.8, 0.2, 1), filter ${duration}ms ease, opacity ${duration}ms ease`,
+        transition: `transform ${duration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94), filter ${duration}ms cubic-bezier(0.4, 0, 0.2, 1), opacity ${duration}ms ease`,
         willChange: "transform, filter, opacity",
         pointerEvents: phase === "enter" ? "auto" : "none",
       }}
@@ -128,3 +124,4 @@ function TransitionLayer({
     </div>
   );
 }
+
