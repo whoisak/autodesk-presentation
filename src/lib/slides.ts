@@ -94,6 +94,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     mirrored: true,
+    kicker: "The art of bread",
     title: "I like to bake things",
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "THE ART OF BREAD" },
