@@ -419,9 +419,9 @@ function StatsLayout({ slide }: { slide: Slide }) {
 function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const images = slide.images ?? [];
   const gap = 32;
-  const marginX = 80;
+  const marginX = 60;
   const marginTop = 140;
-  const marginBottom = 80;
+  const marginBottom = 60;
   const availableW = 1920 - marginX * 2;
   const availableH = 1080 - marginTop - marginBottom;
   const size = Math.min((availableW - gap * 2) / 3, availableH);
