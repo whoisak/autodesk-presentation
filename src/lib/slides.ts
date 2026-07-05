@@ -89,12 +89,14 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     title: "I like to bake things",
+    reversed: true,
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "A BATCH THAT TOOK THREE DAYS TO LAMINATE" },
     ],
     notes:
       "I am very into breadmaking, and baking croissants is just as much an art as it is a science. The ingredients alone don't make good croissants; the process and the nuances of temperature, humidity, and timing will dictate the quality of the final product.",
   },
+
   {
     id: "grow-things",
     section: "What Draws Me to Design",
