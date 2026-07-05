@@ -7,6 +7,9 @@ import waterfilterAsset from "@/assets/waterfilter.jpg.asset.json";
 import mountainAsset from "@/assets/mountain.jpg.asset.json";
 import kitchenAsset from "@/assets/kitchen.jpg.asset.json";
 import raceAsset from "@/assets/race.jpg.asset.json";
+import wingedVictoryAsset from "@/assets/winged-victory.jpg.asset.json";
+import sunriseRoadAsset from "@/assets/sunrise-road.jpg.asset.json";
+import charcuterieAsset from "@/assets/charcuterie.jpg.asset.json";
 
 export type SlideLayout =
   | "title"
@@ -195,11 +198,38 @@ export const slides: Slide[] = [
       "This is a picture from a 5 or 10k I ran. I like pushing myself to the edge of what I know I can do. I legitimately love these activities because they are hard, and not everyone bothers to do them. I like the kind of work where progress is earned slowly, where you have to keep going after it stops being easy.\n\nTenacity is a core element of design leadership because most meaningful product work is like that. The problems are messy, the constraints seem limiting, and success is incremental. I have found that if there is no satisfaction in the hard work itself, there's no reason to make it to the end.",
   },
   {
-    id: "meaning",
+    id: "meaning-sculpture",
     section: "What Draws Me to Design",
-    layout: "prose",
+    layout: "editorialPhoto",
     title: "I notice the meaning in experience",
-    notes: "",
+    images: [
+      { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
+    ],
+    notes:
+      "I'm also very aware of how experiences affect me. Designers think about sequence, proportion, contrast, flow, and hierarchy. I notice those things constantly in my own life.\n\nThis is the Winged Victory of Samothrace at the Louvre. It is by far my absolute favorite sculpture I have ever experienced. I walked past many sculptures that day, but this one held me for twenty minutes. I could not fully explain why, but I could feel the wind that swept the fabric, and I could see the body taking the next step. It's amazing that an artist created this experience out of stone.",
+  },
+  {
+    id: "meaning-sunrise",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    mirrored: true,
+    title: "The world can feel architected",
+    images: [
+      { src: sunriseRoadAsset.url, alt: "Sunrise over a misty valley with a lone tree, seen from a quiet farm road", caption: "A QUIET ROAD IN PITTSFORD, NY" },
+    ],
+    notes:
+      "This sunrise stopped me on a quiet farm road in Pittsford, NY. I paused my ride just to take it in. The light peaking through the hills, the mist collecting in the valleys, a singular tree breaking into the sky. The world can feel beautifully architected when you are paying attention.",
+  },
+  {
+    id: "meaning-charcuterie",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    title: "Every detail, intentionally placed",
+    images: [
+      { src: charcuterieAsset.url, alt: "Charcuterie board with champagne in front of a fireplace on Christmas Eve", caption: "A CHRISTMAS EVE, CRAFTED WITH CARE" },
+    ],
+    notes:
+      "Here is a wonderful experience crafted by my husband. A charcuterie board, with some champagne on a cold Christmas Eve, with a makeshift TV fire in the background. Every detail was intentionally placed to create something I will always remember.\n\nMeaningful experiences are everywhere. I find it deeply satisfying to notice why some moments feel more consequential than others. That awareness is a big part of how I think about design.",
   },
   {
     id: "intersection",
