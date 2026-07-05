@@ -81,41 +81,29 @@ function TransitionLayer({
 
   const { phase, direction } = layer;
 
-  // Sharp geometric sweep with incoming blur.
-  // The incoming slide sweeps in from the direction of travel while the
-  // outgoing slide is pushed out in the same direction, creating a confident,
-  // editorial "scene change" rather than a soft dissolve.
+  // Incoming slide sweeps in over the stationary outgoing slide.
+  // Each layer carries its own background so the sweep visibly reveals the
+  // new slide's color.
   const sweepDistance = 100; // % of the layer width
   let translateX = 0;
   let blur = 0;
-  let opacity = 1;
-  let scale = 1;
 
-  if (phase === "enter") {
-    if (!active) {
-      translateX = direction * sweepDistance;
-      blur = 22;
-      opacity = 0;
-      scale = 1;
-    }
-  } else {
-    if (active) {
-      translateX = direction * -sweepDistance;
-      opacity = 0;
-      scale = 1.02;
-    }
+  if (phase === "enter" && !active) {
+    translateX = direction * sweepDistance;
+    blur = 22;
   }
+  // Exit phase: stay put — the incoming layer covers it as it sweeps in.
 
   return (
     <div
       className="absolute inset-0"
       style={{
         background: slideBg(layer.slide),
-        transform: `translate3d(${translateX}%, 0, 0) scale(${scale})`,
-        filter: `blur(${blur}px)`,
-        opacity,
-        transition: `transform ${duration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94), filter ${duration}ms cubic-bezier(0.4, 0, 0.2, 1), opacity ${duration}ms ease`,
-        willChange: "transform, filter, opacity",
+        transform: `translate3d(${translateX}%, 0, 0)`,
+        filter: blur ? `blur(${blur}px)` : undefined,
+        transition: `transform ${duration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94), filter ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`,
+        willChange: "transform, filter",
+        zIndex: phase === "enter" ? 1 : 0,
         pointerEvents: phase === "enter" ? "auto" : "none",
       }}
     >
