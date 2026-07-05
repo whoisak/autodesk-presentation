@@ -82,7 +82,7 @@ export const slides: Slide[] = [
     layout: "title",
     title: "What Draws Me to Design",
     reversed: true,
-    notes: "",
+    notes: "Let's start with a bit of a deep dive into who I am, and what drives me, and led me to design.",
   },
   {
     id: "make-things",
