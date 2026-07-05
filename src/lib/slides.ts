@@ -225,6 +225,7 @@ export const slides: Slide[] = [
   {
     id: "meaning-charcuterie",
     section: "What Draws Me to Design",
+    kicker: "HUMAN CONNECTION",
     layout: "editorialPhoto",
     title: "Or intentionally placed",
     images: [
