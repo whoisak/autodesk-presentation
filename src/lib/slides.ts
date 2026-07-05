@@ -63,7 +63,7 @@ export const slides: Slide[] = [
   },
   {
     id: "agenda",
-    section: "Agenda",
+    section: "ART",
     layout: "agenda",
     title: "How I'll use the hour",
     items: [
