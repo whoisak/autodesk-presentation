@@ -67,6 +67,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <TwoColumnLayout slide={slide} />;
     case "stats":
       return <StatsLayout slide={slide} />;
+    case "threePhotos":
+      return <ThreePhotosLayout slide={slide} />;
     default:
       return null;
   }
@@ -413,3 +415,54 @@ function StatsLayout({ slide }: { slide: Slide }) {
     </div>
   );
 }
+
+function ThreePhotosLayout({ slide }: { slide: Slide }) {
+  const images = slide.images ?? [];
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <h2 className="slide-title" style={{ marginBottom: 64, maxWidth: 1500 }}>
+        {slide.title}
+      </h2>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
+        <div>
+          {slide.body && (
+            <div className="slide-body whitespace-pre-line" style={{ color: "var(--ink)" }}>
+              {slide.body}
+            </div>
+          )}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          {images.map((img, i) => (
+            <div
+              key={i}
+              style={{
+                position: "relative",
+                height: 208,
+                background: "var(--cream-deep)",
+                border: "1px solid oklch(0.85 0.02 75)",
+                borderRadius: 12,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: 18,
+                  color: "var(--wine-soft)",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {img.alt} — placeholder
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
