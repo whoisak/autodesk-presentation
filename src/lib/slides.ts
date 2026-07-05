@@ -7,6 +7,9 @@ import waterfilterAsset from "@/assets/waterfilter.jpg.asset.json";
 import mountainAsset from "@/assets/mountain.jpg.asset.json";
 import kitchenAsset from "@/assets/kitchen.jpg.asset.json";
 import raceAsset from "@/assets/race.jpg.asset.json";
+import wingedVictoryAsset from "@/assets/winged-victory.jpg.asset.json";
+import sunriseRoadAsset from "@/assets/sunrise-road.jpg.asset.json";
+import charcuterieAsset from "@/assets/charcuterie.jpg.asset.json";
 
 export type SlideLayout =
   | "title"
