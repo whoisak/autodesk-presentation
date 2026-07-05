@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { slides } from "@/lib/slides";
+import { slides, slideBg } from "@/lib/slides";
 import { SlideTransition } from "@/components/SlideTransition";
 import { useDeckSync } from "@/lib/useDeckSync";
 
@@ -20,7 +20,7 @@ function AudienceView() {
   return (
     <div
       className="fixed inset-0 flex items-center justify-center"
-      style={{ background: "var(--cream)", overflow: "hidden" }}
+      style={{ background: slideBg(current), overflow: "hidden" }}
     >
       <div className="w-full h-full relative overflow-hidden">
         <SlideTransition slide={current} index={index} total={total} />
@@ -28,4 +28,5 @@ function AudienceView() {
     </div>
   );
 }
+
 

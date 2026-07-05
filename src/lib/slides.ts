@@ -33,6 +33,11 @@ export type Slide = {
   notes: string;
 };
 
+export function slideBg(slide?: { reversed?: boolean } | null) {
+  if (!slide) return "var(--slide-bg-cream)";
+  return slide.reversed ? "var(--slide-bg-wine)" : "var(--slide-bg-cream)";
+}
+
 export const slides: Slide[] = [
   {
     id: "title",
