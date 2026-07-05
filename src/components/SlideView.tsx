@@ -486,9 +486,40 @@ function StatsLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function SectionProgress({ segment }: { segment: number }) {
+  return (
+    <div
+      className="absolute"
+      style={{
+        left: 140,
+        right: 140,
+        bottom: 0,
+        height: 4,
+        display: "flex",
+        gap: 3,
+      }}
+    >
+      {[1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="photo-reveal-2"
+          style={{
+            flex: 1,
+            height: "100%",
+            background: "var(--wine)",
+            opacity: i <= segment ? 1 : 0.15,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function EditorialPhotoLayout({ slide }: { slide: Slide }) {
   const img = slide.images?.[0];
   const titleParts = slide.title.split("make things");
+  const isAboutMeSection = slide.section === "What Draws Me to Design";
+  const segment = slide.segment;
 
   const typographyColumn = (
     <div className="flex flex-col justify-between w-5/12 py-8">
