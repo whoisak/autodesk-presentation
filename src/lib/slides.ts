@@ -200,6 +200,7 @@ export const slides: Slide[] = [
   {
     id: "meaning-sculpture",
     section: "What Draws Me to Design",
+    kicker: "ART",
     layout: "editorialPhoto",
     title: "It's All Experience",
     images: [
