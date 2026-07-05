@@ -44,6 +44,7 @@ export type Slide = {
   lines?: string[];
   notes: string;
   anchor?: number;
+  segment?: number;
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
