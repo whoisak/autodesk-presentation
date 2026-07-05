@@ -94,7 +94,7 @@ export const slides: Slide[] = [
       { src: leatherworkAsset.url, alt: "Leatherwork knife sheath with red stitching", caption: "ONE OF THE MOST COMPLEX PIECES I'VE BUILT" },
     ],
     notes:
-      "I've always liked making things. Not just having ideas, but doing the work until there's something real in front of me. Leatherwork is one of my newer hobbies. This is one of the first items I sold, and when I was commissioned, I didn't know how I was going to make it, and that was what was so satisfying — the 10 or 15 iterations that continually improved to get to something I am incredibly proud of.",
+      "I've always liked making things. Not just having ideas, but doing the work until there's something real in front of me. Leatherwork is one of my newer hobbies. This is one of the first items I sold, and when I was commissioned, I didn't know how I was going to make it, and that was what was so satisfying - the 10 or 15 iterations that continually improved to get to something I am incredibly proud of. ",
   },
   {
     id: "bake-things",
