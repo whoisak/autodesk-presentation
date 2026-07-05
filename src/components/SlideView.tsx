@@ -643,17 +643,21 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
       </div>
 
 
-      {/* Bottom accent line */}
-      <div
-        className="absolute"
-        style={{
-          left: 140,
-          right: 140,
-          bottom: 0,
-          height: 4,
-          background: "var(--wine)",
-        }}
-      />
+      {/* Bottom accent line / section progress */}
+      {isAboutMeSection && segment ? (
+        <SectionProgress segment={segment} />
+      ) : (
+        <div
+          className="absolute"
+          style={{
+            left: 140,
+            right: 140,
+            bottom: 0,
+            height: 4,
+            background: "var(--wine)",
+          }}
+        />
+      )}
     </div>
   );
 }
