@@ -97,7 +97,7 @@ export const slides: Slide[] = [
   },
   {
     id: "bake-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "The art of bread",
