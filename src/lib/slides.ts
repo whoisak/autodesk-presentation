@@ -240,7 +240,7 @@ export const slides: Slide[] = [
     id: "summation",
     section: "What Draws Me to Design",
     layout: "summation",
-    kicker: "Why design",
+    kicker: "THE THROUGH LINE",
     title: "This is where it all comes together",
     lines: [
       "I like making things.",
