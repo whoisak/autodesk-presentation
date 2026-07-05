@@ -90,6 +90,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     kicker: "Leatherwork",
     title: "I like to make things",
+    anchor: 1,
     images: [
       { src: leatherworkAsset.url, alt: "Leatherwork knife sheath with red stitching", caption: "ONE OF THE MOST COMPLEX PIECES I'VE BUILT" },
     ],
