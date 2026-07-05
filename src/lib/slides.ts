@@ -177,7 +177,7 @@ export const slides: Slide[] = [
     kicker: "REMODELING",
     title: "More than I could chew",
     images: [
-      { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY TILE AND COUNTERTOP DONE BY HAND" },
+      { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY DETAIL DONE BY MY HANDS" },
     ],
     notes:
       "I bit off more than I could chew with a full remodel of our kitchen, but I loved it even more because I placed every backsplash tile and finished the butcher block countertops myself.",
