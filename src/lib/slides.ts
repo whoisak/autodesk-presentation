@@ -60,8 +60,7 @@ export const slides: Slide[] = [
     title: "Design leadership\n",
     subtitle: "Building and mentoring high-performing design teams with servant leadership, autonomy, and accountability.",
     footer: "Ashley Kennedy-Foster  ·  July 2026",
-    notes:
-      "Take a breath. Smile. Wait for everyone's video to settle before you start.\n\nOpen: \"Thanks for making the time today. I'm going to spend about five minutes on my story, then walk you through two case studies that I think show how I actually lead — not just what I've shipped. I'll leave plenty of room for questions at the end, and please jump in if something sparks a follow-up.\"\n\nShare screen check: confirm the panel can see the slide clearly, and that you're on the audience popout window — the presenter view stays on your laptop.",
+    notes: "Thanks for having me today, my name is Ashley Kennedy-Foster, and I'm excited to talk to you all about my experience and what I could contribute to AutoDesk.",
   },
   {
     id: "agenda",
