@@ -226,7 +226,7 @@ export const slides: Slide[] = [
     id: "meaning-charcuterie",
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
-    title: "Every detail, intentionally placed",
+    title: "Or intentionally placed",
     images: [
       { src: charcuterieAsset.url, alt: "Charcuterie board with champagne in front of a fireplace on Christmas Eve", caption: "A CHRISTMAS EVE, CRAFTED WITH CARE" },
     ],
