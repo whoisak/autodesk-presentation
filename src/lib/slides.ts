@@ -136,6 +136,7 @@ export const slides: Slide[] = [
     kicker: "3D PRINTING",
     title: "I don't like living with problems",
     anchor: 2,
+    segment: 2,
     images: [
       { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
     ],
