@@ -525,23 +525,6 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
               </div>
             )}
           </div>
-
-          {/* Vertical metadata */}
-          <div
-            className="absolute font-mono uppercase"
-            style={{
-              right: 48,
-              top: "50%",
-              transform: "translateY(-50%) rotate(90deg)",
-              transformOrigin: "center center",
-              fontSize: 16,
-              letterSpacing: "0.3em",
-              color: "var(--border)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {slide.section} / {img?.alt}
-          </div>
         </div>
       </div>
 
