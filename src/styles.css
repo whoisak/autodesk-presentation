@@ -110,7 +110,9 @@
 /* Reversed-out slide: dark wine background, cream typography.
    Remap the scoped tokens so all descendants using var(--wine)/var(--ink)/etc. flip automatically. */
 .slide-content.slide-reversed {
-  background: var(--wine);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 40%, oklch(0.42 0.11 8) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 100%, oklch(0.24 0.07 8) 0%, oklch(0.32 0.09 8) 100%);
   color: var(--cream);
   --ink: var(--cream);
   --wine: var(--cream);
