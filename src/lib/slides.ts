@@ -218,7 +218,7 @@ export const slides: Slide[] = [
     kicker: "ART",
     layout: "editorialPhoto",
     title: "It's All Experience",
-    segment: 3,
+    segment: 4,
     images: [
       { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
     ],
@@ -232,7 +232,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     mirrored: true,
     title: "Whether Accidental",
-    segment: 3,
+    segment: 4,
     images: [
       { src: sunriseRoadAsset.url, alt: "Sunrise over a misty valley with a lone tree, seen from a quiet farm road", caption: "A QUIET ROAD IN PITTSFORD, NY" },
     ],
@@ -245,7 +245,7 @@ export const slides: Slide[] = [
     kicker: "HUMAN CONNECTION",
     layout: "editorialPhoto",
     title: "Or intentionally placed",
-    segment: 3,
+    segment: 4,
     images: [
       { src: charcuterieAsset.url, alt: "Charcuterie board with champagne in front of a fireplace on Christmas Eve", caption: "A CHRISTMAS EVE, CRAFTED WITH CARE" },
     ],
@@ -258,7 +258,7 @@ export const slides: Slide[] = [
     layout: "summation",
     kicker: "THE THROUGH LINE",
     title: "This is where it all comes together",
-    segment: 3,
+    segment: 4,
     lines: [
       "I like making things.",
       "I like solving problems.",
