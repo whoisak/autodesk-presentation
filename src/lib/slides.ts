@@ -4,6 +4,9 @@ import gardenAsset from "@/assets/garden.jpg.asset.json";
 import ramekinsAsset from "@/assets/ramekins.jpg.asset.json";
 import faucetAsset from "@/assets/faucet.jpg.asset.json";
 import waterfilterAsset from "@/assets/waterfilter.jpg.asset.json";
+import mountainAsset from "@/assets/mountain.jpg.asset.json";
+import kitchenAsset from "@/assets/kitchen.jpg.asset.json";
+import raceAsset from "@/assets/race.jpg.asset.json";
 
 export type SlideLayout =
   | "title"
