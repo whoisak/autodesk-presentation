@@ -611,8 +611,6 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
         )}
       </div>
 
-      {/* Through-line accent for anchor slides */}
-      {anchor && <ThroughLine anchor={anchor} />}
 
       {/* Bottom accent line */}
       <div
