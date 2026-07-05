@@ -15,6 +15,10 @@ function blurAfterClick(e: React.MouseEvent<HTMLButtonElement>) {
   e.currentTarget.blur();
 }
 
+function slideBg(slide: { reversed?: boolean }) {
+  return slide.reversed ? "var(--slide-bg-wine)" : "var(--slide-bg-cream)";
+}
+
 
 export const Route = createFileRoute("/")({
   component: DeckPage,
