@@ -418,13 +418,14 @@ function StatsLayout({ slide }: { slide: Slide }) {
 
 function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const images = slide.images ?? [];
-  const gap = 32;
-  const marginX = 60;
-  const marginTop = 140;
-  const marginBottom = 60;
+  const gap = 40;
+  const marginX = 140;
+  const marginTop = 200;
+  const marginBottom = 140;
   const availableW = 1920 - marginX * 2;
   const availableH = 1080 - marginTop - marginBottom;
   const size = Math.min((availableW - gap * 2) / 3, availableH);
+  const revealClass = ["photo-reveal-1", "photo-reveal-2", "photo-reveal-3"];
   return (
     <div
       className="absolute flex items-center justify-center"
@@ -441,33 +442,36 @@ function ThreePhotosLayout({ slide }: { slide: Slide }) {
         {images.map((img, i) => (
           <div
             key={i}
+            className={`photo-frame ${revealClass[i] ?? ""}`}
             style={{
               width: size,
               height: size,
-              background: "var(--cream-deep)",
-              border: "1px solid oklch(0.85 0.02 75)",
-              borderRadius: 12,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
               flexShrink: 0,
+              overflow: "hidden",
+              opacity: 0,
             }}
           >
             {img.src ? (
               <img
                 src={img.src}
                 alt={img.alt}
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 4 }}
               />
             ) : (
               <div
                 className="font-mono"
                 style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   fontSize: 20,
                   color: "var(--wine-soft)",
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
+                  background: "var(--cream-deep)",
+                  borderRadius: 4,
                 }}
               >
                 {img.alt} — placeholder
