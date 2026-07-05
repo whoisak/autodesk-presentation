@@ -414,6 +414,8 @@ function StatsLayout({ slide }: { slide: Slide }) {
       )}
     </div>
   );
+}
+
 function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const images = slide.images ?? [];
   return (
