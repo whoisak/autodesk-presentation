@@ -215,7 +215,7 @@ export const slides: Slide[] = [
     kicker: "THE GREAT WIDE OPEN",
     layout: "editorialPhoto",
     mirrored: true,
-    title: "The details make it",
+    title: "Whether Accidental",
     images: [
       { src: sunriseRoadAsset.url, alt: "Sunrise over a misty valley with a lone tree, seen from a quiet farm road", caption: "A QUIET ROAD IN PITTSFORD, NY" },
     ],
