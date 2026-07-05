@@ -201,7 +201,7 @@ export const slides: Slide[] = [
     id: "meaning-sculpture",
     section: "ART",
     layout: "editorialPhoto",
-    title: "I notice the meaning in experience",
+    title: "It's All Experience",
     images: [
       { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
     ],
