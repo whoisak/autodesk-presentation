@@ -211,6 +211,7 @@ function ProseLayout({ slide }: { slide: Slide }) {
 function SummationLayout({ slide }: { slide: Slide }) {
   const lines = slide.lines ?? [];
   const lastIndex = lines.length - 1;
+  const segment = slide.segment;
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 140, bottom: 80 }}>
