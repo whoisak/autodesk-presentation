@@ -81,99 +81,62 @@ function SlideBody({ slide }: { slide: Slide }) {
 }
 
 function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
+  const roles: {
+    role: string;
+    tool: string;
+    repo: "connected" | "blocked" | "gap";
+    note: string;
+  }[] = [
+    { role: "Product", tool: "Lovable · Replit", repo: "blocked", note: "prototypes outside the design system" },
+    { role: "Design",  tool: "Figma",           repo: "gap",     note: "static mocks, no code, losing leverage" },
+    { role: "Engineering", tool: "Claude Code", repo: "connected", note: "the only tool cleared for the repo" },
+  ];
+
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
       <Kicker text={slide.kicker} />
-      <h2
-        className="slide-title"
-        style={{ marginTop: 20, marginBottom: 44, maxWidth: 1500, fontSize: 68, lineHeight: 1.05 }}
-      >
-        {slide.title}
-      </h2>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "start" }}>
-        {/* Left: Claude-style prompt card */}
-        <div
-          style={{
-            borderRadius: 22,
-            background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
-            border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
-            padding: 0,
-            overflow: "hidden",
-            boxShadow: "0 20px 60px -30px color-mix(in oklch, var(--wine) 40%, transparent)",
-          }}
-        >
-          {/* window chrome */}
+      <div style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 96, marginTop: 24, alignItems: "start" }}>
+        {/* Left: thesis */}
+        <div>
+          <h2
+            className="slide-title"
+            style={{ fontSize: 76, lineHeight: 1.02, marginBottom: 36, maxWidth: 780 }}
+          >
+            {slide.title}
+          </h2>
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-              padding: "18px 26px",
-              borderBottom: "1px solid color-mix(in oklch, var(--wine) 12%, transparent)",
+              fontFamily: "var(--font-serif)",
+              fontStyle: "italic",
+              fontSize: 30,
+              lineHeight: 1.35,
+              color: "var(--wine)",
+              maxWidth: 720,
+              borderLeft: "3px solid var(--wine)",
+              paddingLeft: 28,
             }}
           >
-            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#e26d5c" }} />
-            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#e8b96b" }} />
-            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#7fae6f" }} />
-            <div
-              className="font-mono"
-              style={{
-                marginLeft: 22,
-                fontSize: 20,
-                letterSpacing: "0.14em",
-                color: "var(--wine)",
-              }}
-            >
-              CLAUDE · NEW PROTOTYPE
-            </div>
+            The double diamond compressed. The trio collapsed. AI prototyping got democratized —
+            and design was the role most at risk of getting written out of its own delivery step.
           </div>
-          {/* prompt body */}
-          <div style={{ padding: "36px 40px 44px", display: "flex", gap: 22 }}>
-            <div
-              style={{
-                flex: "0 0 auto",
-                width: 60,
-                height: 60,
-                borderRadius: 16,
-                background: "color-mix(in oklch, var(--wine) 10%, var(--cream))",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 30,
-                color: "var(--wine)",
-              }}
-            >
-              ✦
-            </div>
-            <div style={{ flex: 1 }}>
-              <div
-                className="font-mono"
-                style={{
-                  fontSize: 18,
-                  letterSpacing: "0.14em",
-                  color: "var(--muted-foreground)",
-                  marginBottom: 14,
-                }}
-              >
-                DESCRIBE YOUR GOAL
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontStyle: "italic",
-                  fontSize: 34,
-                  lineHeight: 1.25,
-                  color: "var(--wine)",
-                }}
-              >
-                “I want to see the relationship between strategic objectives and their associated risks.”
-              </div>
-            </div>
+          <div
+            className="font-mono"
+            style={{
+              marginTop: 40,
+              fontSize: 20,
+              letterSpacing: "0.14em",
+              color: "var(--muted-foreground)",
+              maxWidth: 680,
+              lineHeight: 1.5,
+            }}
+          >
+            OPTRO · ENTERPRISE RISK &amp; COMPLIANCE ·
+            <br />6 DESIGNERS, 2 ADJACENT TEAMS, 1 SHRINKING WINDOW
           </div>
         </div>
 
-        {/* Right: By the Numbers */}
+        {/* Right: who ships prototypes landscape */}
         <div>
           <div
             className="font-mono"
@@ -181,77 +144,87 @@ function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
               fontSize: 20,
               letterSpacing: "0.18em",
               color: "var(--wine)",
-              textAlign: "center",
               marginBottom: 22,
             }}
           >
-            BY THE NUMBERS
+            WHO SHIPS THE PROTOTYPE
           </div>
+
           <div
             style={{
-              position: "relative",
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
+              border: "1px solid color-mix(in oklch, var(--wine) 16%, transparent)",
               borderRadius: 22,
-              overflow: "hidden",
-              border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
+              padding: "10px 0",
+              background: "color-mix(in oklch, var(--wine) 3%, var(--cream))",
             }}
           >
-            {/* Before */}
-            <MetricCell
-              label="BEFORE"
-              title="Engineering Environment"
-              value="40+ hrs"
-              friction="High"
-              curve="Extreme"
-              danger
-              background="color-mix(in oklch, var(--wine) 3%, var(--cream))"
-            />
-            {/* After */}
-            <MetricCell
-              label="AFTER"
-              title="Claude Design Tool"
-              value="~1 hr"
-              friction="Low"
-              curve="Low"
-              background="color-mix(in oklch, var(--wine) 10%, var(--cream))"
-            />
-
-            {/* vs badge */}
-            <div
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "50%",
-                transform: "translate(-50%, -50%)",
-                width: 62,
-                height: 62,
-                borderRadius: 99,
-                background: "var(--cream)",
-                border: "1px solid color-mix(in oklch, var(--wine) 30%, transparent)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: "var(--font-serif)",
-                fontStyle: "italic",
-                fontSize: 22,
-                color: "var(--wine)",
-              }}
-            >
-              vs
-            </div>
+            {roles.map((r, i) => (
+              <div
+                key={r.role}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "170px 1fr 170px",
+                  alignItems: "center",
+                  gap: 24,
+                  padding: "22px 32px",
+                  borderTop: i === 0 ? "none" : "1px solid color-mix(in oklch, var(--wine) 12%, transparent)",
+                  opacity: r.repo === "gap" ? 1 : 1,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: 28,
+                    fontWeight: 500,
+                    color: "var(--wine)",
+                  }}
+                >
+                  {r.role}
+                </div>
+                <div>
+                  <div
+                    className="font-mono"
+                    style={{
+                      fontSize: 20,
+                      letterSpacing: "0.06em",
+                      color: "var(--wine)",
+                      textDecoration: r.repo === "gap" ? "line-through" : "none",
+                      textDecorationColor: "color-mix(in oklch, var(--wine) 55%, transparent)",
+                      textDecorationThickness: "2px",
+                      marginBottom: 4,
+                    }}
+                  >
+                    {r.tool}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontStyle: "italic",
+                      fontSize: 18,
+                      color: "var(--muted-foreground)",
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {r.note}
+                  </div>
+                </div>
+                <RepoBadge state={r.repo} />
+              </div>
+            ))}
           </div>
+
           <div
             style={{
-              marginTop: 20,
-              textAlign: "center",
+              marginTop: 22,
               fontFamily: "var(--font-serif)",
               fontStyle: "italic",
-              fontSize: 24,
+              fontSize: 22,
               color: "var(--muted-foreground)",
+              lineHeight: 1.4,
             }}
           >
-            ~40× faster from idea to working prototype
+            Only Claude was cleared to touch the repo — so every prototype worth shipping
+            routed around design.
           </div>
         </div>
       </div>
@@ -259,118 +232,39 @@ function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
   );
 }
 
-function MetricCell({
-  label,
-  title,
-  value,
-  friction,
-  curve,
-  danger,
-  background,
-}: {
-  label: string;
-  title: string;
-  value: string;
-  friction: string;
-  curve: string;
-  danger?: boolean;
-  background: string;
-}) {
-  const dot = danger ? "#e26d5c" : "var(--wine)";
+function RepoBadge({ state }: { state: "connected" | "blocked" | "gap" }) {
+  const label =
+    state === "connected" ? "REPO ACCESS" : state === "blocked" ? "NO REPO ACCESS" : "NO CODE PATH";
+  const dot =
+    state === "connected"
+      ? "var(--wine)"
+      : state === "blocked"
+        ? "#e26d5c"
+        : "color-mix(in oklch, var(--wine) 40%, transparent)";
   return (
-    <div style={{ padding: "28px 32px 32px", background }}>
-      <div
-        className="font-mono"
-        style={{
-          fontSize: 16,
-          letterSpacing: "0.18em",
-          color: "var(--wine)",
-          marginBottom: 10,
-        }}
-      >
-        {label}
-      </div>
-      <div
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontSize: 30,
-          lineHeight: 1.1,
-          color: "var(--wine)",
-          marginBottom: 22,
-          fontWeight: 500,
-        }}
-      >
-        {title}
-      </div>
-      <div
-        className="font-mono"
-        style={{
-          fontSize: 14,
-          letterSpacing: "0.18em",
-          color: "var(--muted-foreground)",
-          marginBottom: 6,
-        }}
-      >
-        TIME TO FIRST PROTOTYPE
-      </div>
-      <div
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontSize: 60,
-          lineHeight: 1,
-          color: "var(--wine)",
-          marginBottom: 22,
-          fontWeight: 500,
-        }}
-      >
-        {value}
-      </div>
-      <div
-        style={{
-          borderTop: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
-          paddingTop: 16,
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 12,
-        }}
-      >
-        <MetricStat label="FRICTION" value={friction} dot={dot} />
-        <MetricStat label="LEARNING CURVE" value={curve} dot={dot} />
-      </div>
+    <div
+      className="font-mono"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 10,
+        justifySelf: "end",
+        fontSize: 14,
+        letterSpacing: "0.16em",
+        color: "var(--wine)",
+        border: "1px solid color-mix(in oklch, var(--wine) 22%, transparent)",
+        borderRadius: 99,
+        padding: "8px 14px",
+        whiteSpace: "nowrap",
+        background: "var(--cream)",
+      }}
+    >
+      <span style={{ width: 9, height: 9, borderRadius: 99, background: dot }} />
+      {label}
     </div>
   );
 }
 
-function MetricStat({ label, value, dot }: { label: string; value: string; dot: string }) {
-  return (
-    <div>
-      <div
-        className="font-mono"
-        style={{
-          fontSize: 13,
-          letterSpacing: "0.18em",
-          color: "var(--muted-foreground)",
-          marginBottom: 6,
-        }}
-      >
-        {label}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          fontSize: 22,
-          color: "var(--wine)",
-          fontWeight: 500,
-        }}
-      >
-        <span style={{ width: 10, height: 10, borderRadius: 99, background: dot }} />
-        {value}
-      </div>
-    </div>
-  );
-}
 
 function Kicker({ text }: { text?: string }) {
   if (!text) return null;
