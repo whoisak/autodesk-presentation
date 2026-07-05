@@ -110,6 +110,7 @@ function TransitionLayer({
     <div
       className="absolute inset-0"
       style={{
+        background: slideBg(layer.slide),
         transform: `translate3d(${translateX}%, 0, 0) scale(${scale})`,
         filter: `blur(${blur}px)`,
         opacity,
