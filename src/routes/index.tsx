@@ -243,7 +243,7 @@ function FocusOverlay({ slide, index, total, onClose, onNext, onPrev }: {
       <div className="flex-1 p-6 min-h-0">
         <div
           className="relative w-full h-full overflow-hidden rounded-lg"
-          style={{ background: "var(--cream)" }}
+          style={{ background: slideBg(slide) }}
           onClick={(e) => e.stopPropagation()}
         >
           <SlideTransition slide={slide} index={index} total={total} />
@@ -284,7 +284,7 @@ function Thumbnails({ index, onSelect }: { index: number; onSelect: (i: number) 
             className="relative overflow-hidden rounded"
             style={{
               aspectRatio: "16 / 9",
-              background: "var(--cream)",
+              background: slideBg(s),
               border: "1px solid oklch(0.88 0.02 75)",
             }}
           >
@@ -410,7 +410,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
           <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
             NOW SHOWING
           </div>
-          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: "var(--cream)" }}>
+          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: slideBg(current) }}>
             <ScaledSlide>
               <SlideView slide={current} index={index} total={total} />
             </ScaledSlide>
@@ -435,7 +435,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
                 >next →</button>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded" style={{ background: "var(--cream)" }}>
+            <div className="relative overflow-hidden rounded" style={{ background: upcoming ? slideBg(upcoming) : "var(--cream)" }}>
               {upcoming ? (
                 <ScaledSlide>
                   <SlideView slide={upcoming} index={index + 1} total={total} />
