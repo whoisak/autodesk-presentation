@@ -51,4 +51,46 @@ export const slides: Slide[] = [
     notes:
       "Keep this short — 45 seconds max. The agenda isn't the content, it's the contract.\n\n\"I've structured the hour around two recent cases where design leadership was the decisive factor. First, how a tiny AI-prototyping experiment reframed our entire design stack — and what I learned about letting the work lead the org. Second, how a scenario-planning process for an enterprise-risk launch either survives or collapses on design-management discipline. We still have plenty of room for questions, so interrupt anytime.\"\n\nTransition line to the next slide: \"Let me start with how I got here — because it shapes the way I approach both cases.\"",
   },
+  {
+    id: "draws-title",
+    section: "What Draws Me to Design",
+    layout: "title",
+    title: "What Draws Me to Design",
+    notes: "",
+  },
+  {
+    id: "make-things",
+    section: "What Draws Me to Design",
+    layout: "prose",
+    title: "I like to make things",
+    notes: "",
+  },
+  {
+    id: "no-problems",
+    section: "What Draws Me to Design",
+    layout: "prose",
+    title: "I don't like living with problems",
+    notes: "",
+  },
+  {
+    id: "hard-things",
+    section: "What Draws Me to Design",
+    layout: "prose",
+    title: "I'm drawn to hard things",
+    notes: "",
+  },
+  {
+    id: "meaning",
+    section: "What Draws Me to Design",
+    layout: "prose",
+    title: "I notice the meaning in experience",
+    notes: "",
+  },
+  {
+    id: "intersection",
+    section: "What Draws Me to Design",
+    layout: "prose",
+    title: "Design sits at the intersection",
+    notes: "",
+  },
 ];
