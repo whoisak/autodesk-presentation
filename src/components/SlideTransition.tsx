@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ScaledSlide } from "./ScaledSlide";
 import { SlideView } from "./SlideView";
-import type { slides as SlidesArr } from "@/lib/slides";
+import { slideBg, type slides as SlidesArr } from "@/lib/slides";
 
 type Slide = (typeof SlidesArr)[number];
 
