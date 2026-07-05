@@ -439,7 +439,7 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
                 marginBottom: 40,
               }}
             >
-              {slide.section} / 01
+              {slide.kicker ?? slide.section}
             </div>
             <h1
               className="photo-reveal-1"
@@ -482,7 +482,7 @@ function EditorialPhotoLayout({ slide }: { slide: Slide }) {
                 color: "var(--muted-foreground)",
               }}
             >
-              {img?.alt ?? "Photo"}
+              {img?.caption ?? img?.alt ?? "Photo"}
             </div>
           </div>
         </div>
