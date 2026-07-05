@@ -120,6 +120,7 @@ export const slides: Slide[] = [
     id: "no-problems-ramekins",
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
+    kicker: "3D PRINTING",
     title: "I don't like living with problems",
     images: [
       { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
@@ -132,6 +133,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     mirrored: true,
+    kicker: "3D PRINTING",
     title: "Especially When They Can Be Fixed",
     images: [
       { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
@@ -143,6 +145,7 @@ export const slides: Slide[] = [
     id: "no-problems-waterfilter",
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
+    kicker: "3D PRINTING",
     title: "Problem Solved",
     images: [
       { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
