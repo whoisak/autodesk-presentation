@@ -73,9 +73,303 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <EditorialPhotoLayout slide={slide} />;
     case "summation":
       return <SummationLayout slide={slide} />;
+    case "caseStudyIntro":
+      return <CaseStudyIntroLayout slide={slide} />;
     default:
       return null;
   }
+}
+
+function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <h2
+        className="slide-title"
+        style={{ marginTop: 20, marginBottom: 44, maxWidth: 1500, fontSize: 68, lineHeight: 1.05 }}
+      >
+        {slide.title}
+      </h2>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "start" }}>
+        {/* Left: Claude-style prompt card */}
+        <div
+          style={{
+            borderRadius: 22,
+            background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
+            border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
+            padding: 0,
+            overflow: "hidden",
+            boxShadow: "0 20px 60px -30px color-mix(in oklch, var(--wine) 40%, transparent)",
+          }}
+        >
+          {/* window chrome */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              padding: "18px 26px",
+              borderBottom: "1px solid color-mix(in oklch, var(--wine) 12%, transparent)",
+            }}
+          >
+            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#e26d5c" }} />
+            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#e8b96b" }} />
+            <span style={{ width: 14, height: 14, borderRadius: 99, background: "#7fae6f" }} />
+            <div
+              className="font-mono"
+              style={{
+                marginLeft: 22,
+                fontSize: 20,
+                letterSpacing: "0.14em",
+                color: "var(--wine)",
+              }}
+            >
+              CLAUDE · NEW PROTOTYPE
+            </div>
+          </div>
+          {/* prompt body */}
+          <div style={{ padding: "36px 40px 44px", display: "flex", gap: 22 }}>
+            <div
+              style={{
+                flex: "0 0 auto",
+                width: 60,
+                height: 60,
+                borderRadius: 16,
+                background: "color-mix(in oklch, var(--wine) 10%, var(--cream))",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 30,
+                color: "var(--wine)",
+              }}
+            >
+              ✦
+            </div>
+            <div style={{ flex: 1 }}>
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: 18,
+                  letterSpacing: "0.14em",
+                  color: "var(--muted-foreground)",
+                  marginBottom: 14,
+                }}
+              >
+                DESCRIBE YOUR GOAL
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontStyle: "italic",
+                  fontSize: 34,
+                  lineHeight: 1.25,
+                  color: "var(--wine)",
+                }}
+              >
+                “I want to see the relationship between strategic objectives and their associated risks.”
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: By the Numbers */}
+        <div>
+          <div
+            className="font-mono"
+            style={{
+              fontSize: 20,
+              letterSpacing: "0.18em",
+              color: "var(--wine)",
+              textAlign: "center",
+              marginBottom: 22,
+            }}
+          >
+            BY THE NUMBERS
+          </div>
+          <div
+            style={{
+              position: "relative",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              borderRadius: 22,
+              overflow: "hidden",
+              border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
+            }}
+          >
+            {/* Before */}
+            <MetricCell
+              label="BEFORE"
+              title="Engineering Environment"
+              value="40+ hrs"
+              friction="High"
+              curve="Extreme"
+              danger
+              background="color-mix(in oklch, var(--wine) 3%, var(--cream))"
+            />
+            {/* After */}
+            <MetricCell
+              label="AFTER"
+              title="Claude Design Tool"
+              value="~1 hr"
+              friction="Low"
+              curve="Low"
+              background="color-mix(in oklch, var(--wine) 10%, var(--cream))"
+            />
+
+            {/* vs badge */}
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
+                width: 62,
+                height: 62,
+                borderRadius: 99,
+                background: "var(--cream)",
+                border: "1px solid color-mix(in oklch, var(--wine) 30%, transparent)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "var(--font-serif)",
+                fontStyle: "italic",
+                fontSize: 22,
+                color: "var(--wine)",
+              }}
+            >
+              vs
+            </div>
+          </div>
+          <div
+            style={{
+              marginTop: 20,
+              textAlign: "center",
+              fontFamily: "var(--font-serif)",
+              fontStyle: "italic",
+              fontSize: 24,
+              color: "var(--muted-foreground)",
+            }}
+          >
+            ~40× faster from idea to working prototype
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MetricCell({
+  label,
+  title,
+  value,
+  friction,
+  curve,
+  danger,
+  background,
+}: {
+  label: string;
+  title: string;
+  value: string;
+  friction: string;
+  curve: string;
+  danger?: boolean;
+  background: string;
+}) {
+  const dot = danger ? "#e26d5c" : "var(--wine)";
+  return (
+    <div style={{ padding: "28px 32px 32px", background }}>
+      <div
+        className="font-mono"
+        style={{
+          fontSize: 16,
+          letterSpacing: "0.18em",
+          color: "var(--wine)",
+          marginBottom: 10,
+        }}
+      >
+        {label}
+      </div>
+      <div
+        style={{
+          fontFamily: "var(--font-serif)",
+          fontSize: 30,
+          lineHeight: 1.1,
+          color: "var(--wine)",
+          marginBottom: 22,
+          fontWeight: 500,
+        }}
+      >
+        {title}
+      </div>
+      <div
+        className="font-mono"
+        style={{
+          fontSize: 14,
+          letterSpacing: "0.18em",
+          color: "var(--muted-foreground)",
+          marginBottom: 6,
+        }}
+      >
+        TIME TO FIRST PROTOTYPE
+      </div>
+      <div
+        style={{
+          fontFamily: "var(--font-serif)",
+          fontSize: 60,
+          lineHeight: 1,
+          color: "var(--wine)",
+          marginBottom: 22,
+          fontWeight: 500,
+        }}
+      >
+        {value}
+      </div>
+      <div
+        style={{
+          borderTop: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
+          paddingTop: 16,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 12,
+        }}
+      >
+        <MetricStat label="FRICTION" value={friction} dot={dot} />
+        <MetricStat label="LEARNING CURVE" value={curve} dot={dot} />
+      </div>
+    </div>
+  );
+}
+
+function MetricStat({ label, value, dot }: { label: string; value: string; dot: string }) {
+  return (
+    <div>
+      <div
+        className="font-mono"
+        style={{
+          fontSize: 13,
+          letterSpacing: "0.18em",
+          color: "var(--muted-foreground)",
+          marginBottom: 6,
+        }}
+      >
+        {label}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          fontSize: 22,
+          color: "var(--wine)",
+          fontWeight: 500,
+        }}
+      >
+        <span style={{ width: 10, height: 10, borderRadius: 99, background: dot }} />
+        {value}
+      </div>
+    </div>
+  );
 }
 
 function Kicker({ text }: { text?: string }) {
