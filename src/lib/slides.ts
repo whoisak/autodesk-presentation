@@ -1,6 +1,9 @@
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
 import gardenAsset from "@/assets/garden.jpg.asset.json";
+import ramekinsAsset from "@/assets/ramekins.jpg.asset.json";
+import faucetAsset from "@/assets/faucet.jpg.asset.json";
+import waterfilterAsset from "@/assets/waterfilter.jpg.asset.json";
 
 export type SlideLayout =
   | "title"
