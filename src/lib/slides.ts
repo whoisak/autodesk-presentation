@@ -192,6 +192,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "CONSTRUCTION",
     title: "More than I could chew",
+    segment: 3,
     images: [
       { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY DETAIL DONE BY MY HANDS" },
     ],
