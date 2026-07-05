@@ -250,11 +250,4 @@ export const slides: Slide[] = [
     notes:
       "So when I think about why I chose design, it feels less like a career I selected and more like the place where these parts of me naturally came together.\n\nI like making things.\nI like solving problems.\nI like hard work.\nAnd I think experience is important.\n\nUX gives me a way to bring all of that into my work. As a manager, I get even more satisfaction from helping other designers do the same: build curiosity into understanding, shape craft into clarity, turn persistence into progress, and make care useful to the people we serve.\n\nThat is why design has always felt like the right field for me. It gives me a place to make things real, remove friction, stay with hard problems, and shape experiences with care. That is also the lens I bring into design leadership.",
   },
-  {
-    id: "intersection",
-    section: "What Draws Me to Design",
-    layout: "prose",
-    title: "Design sits at the intersection",
-    notes: "",
-  },
 ];
