@@ -421,64 +421,100 @@ function ThreePhotosLayout({ slide }: { slide: Slide }) {
   const gap = 40;
   const marginX = 140;
   const marginTop = 200;
-  const marginBottom = 140;
+  const marginBottom = 120;
+  const titleHeight = 120;
   const availableW = 1920 - marginX * 2;
-  const availableH = 1080 - marginTop - marginBottom;
+  const availableH = 1080 - marginTop - marginBottom - titleHeight;
   const size = Math.min((availableW - gap * 2) / 3, availableH);
   const revealClass = ["photo-reveal-1", "photo-reveal-2", "photo-reveal-3"];
+  const titleParts = slide.title.split("make things");
   return (
-    <div
-      className="absolute flex items-center justify-center"
-      style={{ left: 0, right: 0, top: marginTop, bottom: marginBottom }}
-    >
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
       <div
+        className="absolute flex items-center justify-center"
+        style={{ left: 0, right: 0, top: marginTop, bottom: marginBottom + titleHeight }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            gap,
+            height: size,
+          }}
+        >
+          {images.map((img, i) => (
+            <div
+              key={i}
+              className={`photo-frame ${revealClass[i] ?? ""}`}
+              style={{
+                width: size,
+                height: size,
+                flexShrink: 0,
+                overflow: "hidden",
+                opacity: 0,
+              }}
+            >
+              {img.src ? (
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 4 }}
+                />
+              ) : (
+                <div
+                  className="font-mono"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 20,
+                    color: "var(--wine-soft)",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    background: "var(--cream-deep)",
+                    borderRadius: 4,
+                  }}
+                >
+                  {img.alt} — placeholder
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div
+        className="absolute flex items-end"
         style={{
-          display: "flex",
-          flexDirection: "row",
-          gap,
-          height: size,
+          left: marginX,
+          right: marginX,
+          bottom: marginBottom,
+          height: titleHeight,
         }}
       >
-        {images.map((img, i) => (
-          <div
-            key={i}
-            className={`photo-frame ${revealClass[i] ?? ""}`}
-            style={{
-              width: size,
-              height: size,
-              flexShrink: 0,
-              overflow: "hidden",
-              opacity: 0,
-            }}
-          >
-            {img.src ? (
-              <img
-                src={img.src}
-                alt={img.alt}
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 4 }}
-              />
-            ) : (
-              <div
-                className="font-mono"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 20,
-                  color: "var(--wine-soft)",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  background: "var(--cream-deep)",
-                  borderRadius: 4,
-                }}
-              >
-                {img.alt} — placeholder
-              </div>
-            )}
-          </div>
-        ))}
+        <h1
+          className="photo-reveal-3"
+          style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: 72,
+            lineHeight: 1,
+            letterSpacing: "-0.03em",
+            fontWeight: 500,
+            color: "var(--wine)",
+            opacity: 0,
+          }}
+        >
+          {titleParts.length === 2 ? (
+            <>
+              {titleParts[0]}
+              <span style={{ fontStyle: "italic", fontWeight: 400 }}>make things</span>
+              {titleParts[1]}
+            </>
+          ) : (
+            slide.title
+          )}
+        </h1>
       </div>
     </div>
   );
