@@ -124,3 +124,34 @@
   margin-top: -540px;
   transform-origin: center center;
 }
+
+/* Staggered image reveal for three-photos slide */
+@keyframes photo-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.photo-reveal-1 { animation: photo-reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.photo-reveal-2 { animation: photo-reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s forwards; }
+.photo-reveal-3 { animation: photo-reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s forwards; }
+
+/* Floating inner frame accent for photos */
+.photo-frame {
+  position: relative;
+  background: color-mix(in oklch, var(--wine) 8%, transparent);
+  padding: 10px;
+  border-radius: 12px;
+}
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  border-radius: 4px;
+}
