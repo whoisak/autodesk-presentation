@@ -2,7 +2,7 @@ import type { Slide } from "@/lib/slides";
 
 export function SlideView({ slide, index, total }: { slide: Slide; index: number; total: number }) {
   return (
-    <div className="slide-content">
+    <div className={`slide-content${slide.reversed ? " slide-reversed" : ""}`}>
       <SlideChrome index={index} total={total} section={slide.section} />
       <SlideBody slide={slide} />
     </div>
