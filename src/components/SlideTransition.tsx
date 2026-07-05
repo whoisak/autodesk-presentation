@@ -25,7 +25,7 @@ type Layer = {
  * Direction-aware slide transitions with blur + parallax.
  * Renders the outgoing slide on top of the incoming one for the transition window.
  */
-export function SlideTransition({ slide, index, total, duration = 550 }: Props) {
+export function SlideTransition({ slide, index, total, duration = 650 }: Props) {
   const [layers, setLayers] = useState<Layer[]>(() => [
     { key: 0, slide, index, phase: "enter", direction: 1 },
   ]);
