@@ -67,7 +67,7 @@ export const slides: Slide[] = [
     layout: "agenda",
     title: "How I'll use the hour",
     items: [
-      { label: "01", title: "What Draws Me to Design", body: "The intersection of how I think, what I value, and what I love to do." },
+      { label: "01", title: "ART", body: "The intersection of how I think, what I value, and what I love to do." },
       { label: "02", title: "Reframing the design process for AI", body: "A UX-owned AI prototyping tool brought designers closer to code." },
       { label: "03", title: "Scenario Planning for Enterprise Risk", body: "How design management makes or breaks a new product launch." },
       { label: "04", title: "Q&A", body: "I'm an open book, ask away!" },
