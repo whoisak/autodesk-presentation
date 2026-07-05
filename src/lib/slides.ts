@@ -150,6 +150,7 @@ export const slides: Slide[] = [
     mirrored: true,
     kicker: "3D PRINTING",
     title: "Especially When They Can Be Fixed",
+    segment: 2,
     images: [
       { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
     ],
@@ -176,6 +177,7 @@ export const slides: Slide[] = [
     kicker: "HIKING",
     title: "I'm drawn to difficult things",
     anchor: 3,
+    segment: 3,
     images: [
       { src: mountainAsset.url, alt: "Standing on a rocky mountain summit with the Adirondack High Peaks in the background", caption: "ONE OF THE 46 HIGH PEAKS IN NEW YORK" },
     ],
