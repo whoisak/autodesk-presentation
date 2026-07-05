@@ -1,3 +1,7 @@
+import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
+import croissantsAsset from "@/assets/croissants.jpg.asset.json";
+import gardenAsset from "@/assets/garden.jpg.asset.json";
+
 export type SlideLayout =
   | "title"
   | "agenda"
