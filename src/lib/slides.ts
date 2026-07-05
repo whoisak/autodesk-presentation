@@ -52,7 +52,7 @@ export function slideBg(slide?: { reversed?: boolean } | null) {
 export const slides: Slide[] = [
   {
     id: "title",
-    section: "Introduction",
+    section: "ART",
     layout: "title",
     kicker: "$ for autodesk",
     title: "Design leadership\n",
@@ -63,11 +63,11 @@ export const slides: Slide[] = [
   },
   {
     id: "agenda",
-    section: "Agenda",
+    section: "ART",
     layout: "agenda",
     title: "How I'll use the hour",
     items: [
-      { label: "01", title: "What Draws Me to Design", body: "The intersection of how I think, what I value, and what I love to do." },
+      { label: "01", title: "ART", body: "The intersection of how I think, what I value, and what I love to do." },
       { label: "02", title: "Reframing the design process for AI", body: "A UX-owned AI prototyping tool brought designers closer to code." },
       { label: "03", title: "Scenario Planning for Enterprise Risk", body: "How design management makes or breaks a new product launch." },
       { label: "04", title: "Q&A", body: "I'm an open book, ask away!" },
@@ -77,15 +77,15 @@ export const slides: Slide[] = [
   },
   {
     id: "draws-title",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "title",
-    title: "What Draws Me to Design",
+    title: "ART",
     reversed: true,
     notes: "",
   },
   {
     id: "make-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "Leatherwork",
     title: "I like to make things",
@@ -97,7 +97,7 @@ export const slides: Slide[] = [
   },
   {
     id: "bake-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "The art of bread",
@@ -111,7 +111,7 @@ export const slides: Slide[] = [
 
   {
     id: "grow-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "HORTICULTURE",
     title: "I like to grow things",
@@ -124,7 +124,7 @@ export const slides: Slide[] = [
 
   {
     id: "no-problems-ramekins",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "3D PRINTING",
     title: "I don't like living with problems",
@@ -136,7 +136,7 @@ export const slides: Slide[] = [
   },
   {
     id: "no-problems-faucet",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "3D PRINTING",
@@ -149,7 +149,7 @@ export const slides: Slide[] = [
   },
   {
     id: "no-problems-waterfilter",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "3D PRINTING",
     title: "Problem Solved",
@@ -162,7 +162,7 @@ export const slides: Slide[] = [
 
   {
     id: "hard-things-mountain",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "HIKING",
     title: "I'm drawn to difficult things",
@@ -174,7 +174,7 @@ export const slides: Slide[] = [
   },
   {
     id: "hard-things-kitchen",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "REMODELING",
@@ -187,7 +187,7 @@ export const slides: Slide[] = [
   },
   {
     id: "hard-things-race",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "RUNNING",
     title: "Pushing to the edge",
@@ -199,7 +199,7 @@ export const slides: Slide[] = [
   },
   {
     id: "meaning-sculpture",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     title: "I notice the meaning in experience",
     images: [
@@ -210,7 +210,7 @@ export const slides: Slide[] = [
   },
   {
     id: "meaning-sunrise",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     mirrored: true,
     title: "The world can feel architected",
@@ -222,7 +222,7 @@ export const slides: Slide[] = [
   },
   {
     id: "meaning-charcuterie",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     title: "Every detail, intentionally placed",
     images: [
@@ -233,7 +233,7 @@ export const slides: Slide[] = [
   },
   {
     id: "intersection",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "prose",
     title: "Design sits at the intersection",
     notes: "",
