@@ -454,17 +454,25 @@ function ThreePhotosLayout({ slide }: { slide: Slide }) {
               flexShrink: 0,
             }}
           >
-            <div
-              className="font-mono"
-              style={{
-                fontSize: 20,
-                color: "var(--wine-soft)",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              {img.alt} — placeholder
-            </div>
+            {img.src ? (
+              <img
+                src={img.src}
+                alt={img.alt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+            ) : (
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: 20,
+                  color: "var(--wine-soft)",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {img.alt} — placeholder
+              </div>
+            )}
           </div>
         ))}
       </div>
