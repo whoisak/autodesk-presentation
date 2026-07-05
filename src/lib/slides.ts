@@ -146,7 +146,7 @@ export const slides: Slide[] = [
       { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
     ],
     notes:
-      "Why do all bathroom faucets cram your hands to the back of the sink? I simply can not live that way. This printout sends water to the center of the sink; problem solved. ",
+      "Why do all bathroom faucets cram your hands to the back of the sink? I simply can not live that way. This printout sends water to the center; problem solved. ",
   },
   {
     id: "no-problems-waterfilter",
