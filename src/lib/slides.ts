@@ -21,7 +21,8 @@ export type SlideLayout =
   | "stats"
   | "thanks"
   | "threePhotos"
-  | "editorialPhoto";
+  | "editorialPhoto"
+  | "summation";
 
 export type Slide = {
   id: string;
@@ -40,6 +41,7 @@ export type Slide = {
   footer?: string;
   reversed?: boolean;
   mirrored?: boolean;
+  lines?: string[];
   notes: string;
 
 };
@@ -233,6 +235,21 @@ export const slides: Slide[] = [
     ],
     notes:
       "Here is a wonderful experience crafted by my husband. A charcuterie board, with some champagne on a cold Christmas Eve, with a makeshift TV fire in the background. Every detail was intentionally placed to create something I will always remember.\n\nMeaningful experiences are everywhere. I find it deeply satisfying to notice why some moments feel more consequential than others. That awareness is a big part of how I think about design.",
+  },
+  {
+    id: "summation",
+    section: "What Draws Me to Design",
+    layout: "summation",
+    kicker: "Why design",
+    title: "This is where it all comes together",
+    lines: [
+      "I like making things.",
+      "I like solving problems.",
+      "I like hard work.",
+      "And I want to experience beauty and meaning.",
+    ],
+    notes:
+      "So when I think about why I chose design, it feels less like a career I selected and more like the place where these parts of me naturally came together.\n\nI like making things. I like solving problems. I like hard work. And I want to experience beauty and meaning.\n\nUX gives me a way to bring all of that into my work. As a manager, I get even more satisfaction from helping other designers do the same: build curiosity into understanding, shape craft into clarity, turn persistence into progress, and make care useful to the people we serve.\n\nThat is why design has always felt like the right field for me. It gives me a place to make things real, remove friction, stay with hard problems, and shape experiences with care. That is also the lens I bring into design leadership.",
   },
   {
     id: "intersection",
