@@ -132,7 +132,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     mirrored: true,
-    title: "Especially When They Can Be Fixed",
+    title: "Small parts, real relief",
     images: [
       { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
     ],
