@@ -208,6 +208,70 @@ function ProseLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function SummationLayout({ slide }: { slide: Slide }) {
+  const lines = slide.lines ?? [];
+  const lastIndex = lines.length - 1;
+
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 140, bottom: 80 }}>
+      <div
+        className="absolute flex flex-col justify-center"
+        style={{ left: 140, right: 140, top: 80, bottom: 80 }}
+      >
+        <div
+          className="photo-reveal-1"
+          style={{
+            maxWidth: 1400,
+            opacity: 0,
+          }}
+        >
+          <div
+            className="font-mono uppercase"
+            style={{
+              fontSize: 18,
+              letterSpacing: "0.18em",
+              color: "var(--wine-soft)",
+              marginBottom: 64,
+            }}
+          >
+            {slide.kicker}
+          </div>
+          {lines.map((line, i) => (
+            <div
+              key={i}
+              className={`photo-reveal-${Math.min(i + 1, 3)}`}
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: i === lastIndex ? 80 : 62,
+                lineHeight: 1.12,
+                letterSpacing: "-0.035em",
+                fontWeight: i === lastIndex ? 500 : 400,
+                fontStyle: i === lastIndex ? "italic" : "normal",
+                color: i === lastIndex ? "var(--wine)" : "var(--ink)",
+                marginBottom: i === lastIndex ? 0 : 28,
+                opacity: 0,
+              }}
+            >
+              {line}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div
+        className="absolute"
+        style={{
+          left: 140,
+          right: 140,
+          bottom: 0,
+          height: 4,
+          background: "var(--wine)",
+        }}
+      />
+    </div>
+  );
+}
+
 function CardsLayout({ slide }: { slide: Slide }) {
   const items = slide.items ?? [];
   const cols = items.length >= 4 ? 4 : 3;
