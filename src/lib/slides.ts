@@ -1,6 +1,9 @@
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
 import gardenAsset from "@/assets/garden.jpg.asset.json";
+import ramekinsAsset from "@/assets/ramekins.jpg.asset.json";
+import faucetAsset from "@/assets/faucet.jpg.asset.json";
+import waterfilterAsset from "@/assets/waterfilter.jpg.asset.json";
 
 export type SlideLayout =
   | "title"
@@ -112,17 +115,38 @@ export const slides: Slide[] = [
   },
 
   {
-    id: "no-problems",
+    id: "no-problems-ramekins",
     section: "What Draws Me to Design",
-    layout: "cards",
+    layout: "editorialPhoto",
     title: "I don't like living with problems",
-    items: [
-      { label: "Ramekins", title: "No more wobble", body: "They used to stack poorly and wobble. Mine don't anymore." },
-      { label: "Faucet", title: "Water to the center", body: "A small printout redirects the stream so hands aren't crammed to the back of the sink." },
-      { label: "Water filter", title: "Hands-free fill", body: "A two-minute fill now happens without me standing there." },
+    images: [
+      { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
     ],
     notes:
-      "I'm also wired to solve problems. And Fusion360 and my 3d printer are my tools of choice. I had these ramekins that stacked poorly and wobbled. There are probably millions of wobbly ramekins in the world, but mine don't wobble anymore. Why do all bathroom faucets cram your hands to the back of the sink? I simply can not live that way. This printout sends water to the center of the sink; problem solved. And finally, we have a standing water filter that takes about 2 minutes to fill. Now I can do it hands-free. I love capturing measurements and thinking through the best way to build out a model, and then peeling off a tangible solution from the printer bed. It's addictive enough that I sometimes go looking for problems to solve around the house.\n\nI've been a UX manager for quite some time, and I'm still surprised by the friction our customers live with. I think even small problems are worth solving. I love recognizing a problem, working through a solution, and then living in a world where the problem is gone.",
+      "I'm also wired to solve problems. Fusion 360 and my 3D printer are my tools of choice.\n\nI had these ramekins that stacked poorly and wobbled. There are probably millions of wobbly ramekins in the world, but mine don't wobble anymore. A small ring, printed once, ended a daily annoyance.\n\nI love capturing measurements, thinking through the best way to build out a model, and then peeling a tangible solution off the printer bed.",
+  },
+  {
+    id: "no-problems-faucet",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    mirrored: true,
+    title: "Small parts, real relief",
+    images: [
+      { src: faucetAsset.url, alt: "Bathroom faucet with a black 3D-printed spout extension redirecting water to the center of the sink", caption: "WATER WHERE YOUR HANDS ACTUALLY ARE" },
+    ],
+    notes:
+      "Why do all bathroom faucets cram your hands to the back of the sink? I simply can not live that way.\n\nThis printout sends water to the center of the sink. Problem solved. It took a few iterations to get the angle right, but every time I wash my hands now, I feel a tiny hit of satisfaction.",
+  },
+  {
+    id: "no-problems-waterfilter",
+    section: "What Draws Me to Design",
+    layout: "editorialPhoto",
+    title: "Hands-free by design",
+    images: [
+      { src: waterfilterAsset.url, alt: "3D-printed clip holding a faucet sprayer to fill a standing water filter hands-free", caption: "A TWO-MINUTE FILL, WITHOUT STANDING THERE" },
+    ],
+    notes:
+      "Our standing water filter takes about two minutes to fill. Now I can do it hands-free with a small clip that holds the sprayer in place.\n\nIt's addictive enough that I sometimes go looking for problems to solve around the house. I've been a UX manager for quite some time, and I'm still surprised by the friction our customers live with. I think even small problems are worth solving — I love recognizing a problem, working through a solution, and then living in a world where the problem is gone.",
   },
 
   {
