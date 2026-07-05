@@ -30,7 +30,9 @@ export type Slide = {
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   reversed?: boolean;
+  mirrored?: boolean;
   notes: string;
+
 };
 
 export function slideBg(slide?: { reversed?: boolean } | null) {
@@ -88,6 +90,7 @@ export const slides: Slide[] = [
     id: "bake-things",
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
+    mirrored: true,
     title: "I like to bake things",
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "A BATCH THAT TOOK THREE DAYS TO LAMINATE" },
@@ -95,6 +98,7 @@ export const slides: Slide[] = [
     notes:
       "I am very into breadmaking, and baking croissants is just as much an art as it is a science. The ingredients alone don't make good croissants; the process and the nuances of temperature, humidity, and timing will dictate the quality of the final product.",
   },
+
   {
     id: "grow-things",
     section: "What Draws Me to Design",
