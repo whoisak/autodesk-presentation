@@ -85,7 +85,7 @@ export const slides: Slide[] = [
   },
   {
     id: "make-things",
-    section: "What Draws Me to Design",
+    section: "ART",
     layout: "editorialPhoto",
     kicker: "Leatherwork",
     title: "I like to make things",
