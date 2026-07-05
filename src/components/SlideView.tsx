@@ -69,6 +69,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <StatsLayout slide={slide} />;
     case "threePhotos":
       return <ThreePhotosLayout slide={slide} />;
+    case "editorialPhoto":
+      return <EditorialPhotoLayout slide={slide} />;
     default:
       return null;
   }
