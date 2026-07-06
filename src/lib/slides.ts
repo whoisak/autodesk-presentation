@@ -512,7 +512,7 @@ export const slides: Slide[] = [
     title: "Bow-tie canvas",
     images: [{ src: bowtieCanvasAsset.url, alt: "Bow-tie canvas showing causes, prevention controls, risk event, mitigation controls, and consequences" }],
     notes:
-      "The first major component is the bow-tie canvas. This helps users visualize the relationships around a central risk event: what could cause it, what controls are in place, what impacts it could create, and how those pieces connect.",
+      "Let me walk you through the 3 major areas of Scenario Planning so you have some grounding as to what this product actually looks like as I walk through this case study.\n\n\nThe first major component is the bow-tie canvas. This helps users visualize the relationships around a central risk event: what could cause it, what controls are in place, what impacts it could create, and how those pieces connect.",
   },
   {
     id: "scenario-monte-carlo",
