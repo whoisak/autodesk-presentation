@@ -236,6 +236,7 @@ function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
 }
 
 function RepoBadge({ state }: { state: "connected" | "blocked" | "gap" }) {
+
   const label =
     state === "connected" ? "REPO ACCESS" : state === "blocked" ? "NO REPO ACCESS" : "NO CODE PATH";
   const dot =
