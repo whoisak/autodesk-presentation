@@ -1786,6 +1786,32 @@ function ScreenshotLayout({ slide }: { slide: Slide }) {
 
 function TitleImageLayout({ slide }: { slide: Slide }) {
   const img = slide.images?.[0];
+  const hasTitle = slide.title && slide.title.trim().length > 0;
+
+  if (!hasTitle) {
+    return (
+      <div
+        className="absolute"
+        style={{
+          left: 140,
+          right: 140,
+          top: 196,
+          bottom: 100,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {img?.src && (
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
