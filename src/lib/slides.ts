@@ -243,7 +243,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "CONSTRUCTION",
-    title: "More than I could chew",
+    title: "I'm drawn to difficult things",
     segment: 3,
     images: [
       { src: kitchenAsset.url, alt: "Kitchen mid-remodel with freshly painted navy cabinets and papered-off countertops", caption: "EVERY DETAIL DONE BY MY HANDS" },
@@ -256,7 +256,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     kicker: "RUNNING",
-    title: "Pushing to the edge",
+    title: "I'm drawn to difficult things",
     segment: 3,
     images: [
       { src: raceAsset.url, alt: "At the finish area of a road race wearing a bib numbered 816", caption: "PROGRESS EARNED IN MILES" },
