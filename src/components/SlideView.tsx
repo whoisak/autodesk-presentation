@@ -96,6 +96,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <InfluenceLayout slide={slide} />;
     case "scenarioHero":
       return <ScenarioHeroLayout slide={slide} />;
+    case "screenshot":
+      return <ScreenshotLayout slide={slide} />;
     default:
       return null;
   }
@@ -1651,19 +1653,37 @@ function ScenarioHeroLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function ScreenshotLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+      <div
+        className="absolute"
+        style={{
+          left: 100,
+          right: 100,
+          top: 150,
+          bottom: 100,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {img?.src && (
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              display: "block",
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
 

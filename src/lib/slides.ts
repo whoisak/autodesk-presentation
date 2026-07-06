@@ -3,6 +3,7 @@ import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json
 import workflowCompare2xAsset from "@/assets/workflow-compare@2x.png.asset.json";
 import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json";
 import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
+import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -40,7 +41,8 @@ export type SlideLayout =
   | "wideImage"
   | "beforeAfter"
   | "influence"
-  | "scenarioHero";
+  | "scenarioHero"
+  | "screenshot";
 
 
 
@@ -475,5 +477,32 @@ export const slides: Slide[] = [
     images: [{ src: scenarioPlanningHeroAsset.url, alt: "Scenario planning chart showing P10, P50, and P90 percentile risk values" }],
     notes:
       "Before I get into the leadership case study about a product that debuted last year called Scenario Planning, I want to define what scenario planning means in this context.\n\nOur customers are enterprise risk teams. Their job is to help their businesses understand what could go wrong, how severe the impact could be, and what actions the organization should take before those events happen.\n\nThe problem was that much of this work lived in qualitative risk conversations, spreadsheets, and disconnected planning artifacts. Teams could identify risks, but they struggled to model possible financial outcomes and turn that analysis into clear action.\n\nSo the product opportunity was to create a structured way for customers to build scenarios, estimate potential impact, understand a range of outcomes, and implement mitigation plans to reduce risk exposure.",
+  },
+  {
+    id: "scenario-bowtie",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "screenshot",
+    title: "Bow-tie canvas",
+    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for bow-tie canvas screenshot" }],
+    notes:
+      "The first major component is the bow-tie canvas. This helps users visualize the relationships around a central risk event: what could cause it, what controls are in place, what impacts it could create, and how those pieces connect.",
+  },
+  {
+    id: "scenario-monte-carlo",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "screenshot",
+    title: "Monte Carlo analysis",
+    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for Monte Carlo analysis screenshot" }],
+    notes:
+      "Once those relationships are defined, users can run a Monte Carlo analysis to understand the likelihood of different outcomes. If financial data is included, the analysis can estimate the potential dollar impact rather than treating risk as purely qualitative.",
+  },
+  {
+    id: "scenario-monte-carlo-2",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "screenshot",
+    title: "Monte Carlo analysis",
+    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for Monte Carlo analysis screenshot" }],
+    notes:
+      "Once those relationships are defined, users can run a Monte Carlo analysis to understand the likelihood of different outcomes. If financial data is included, the analysis can estimate the potential dollar impact rather than treating risk as purely qualitative.",
   },
 ];
