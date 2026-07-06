@@ -1,4 +1,3 @@
-import heroAsset from "@/assets/presentation_hero_2.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 
 
@@ -41,6 +40,7 @@ export type Slide = {
   title: string;
   subtitle?: string;
   body?: string;
+  logo?: string;
   items?: { label?: string; title: string; body: string }[];
   quotes?: { text: string; attribution: string }[];
   left?: { title: string; body: string };
@@ -291,12 +291,7 @@ export const slides: Slide[] = [
     layout: "overview",
     title: "Rebuilding the Design Process for AI",
     subtitle: "I led an initiative to redefine how designers participated in the delivery process.",
-    images: [
-      {
-        src: heroAsset.url,
-        alt: "Venn diagram showing Design, Execution, and Code converging",
-      },
-    ],
+    logo: "https://cdn.sanity.io/images/rmkwjgaf/production-churro/8a062a252fc22a70138c2cf2710d3a647757f857-717x164.svg?w=717&auto=format",
     items: [
       { label: "Role", title: "UX Manager", body: "" },
       { label: "Team", title: "16 designers", body: "across 3 product verticals" },
