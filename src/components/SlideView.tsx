@@ -342,20 +342,34 @@ function Kicker({ text }: { text?: string }) {
 }
 
 function OverviewLayout({ slide }: { slide: Slide }) {
-  const img = slide.images?.[0];
   const items = slide.items ?? [];
 
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 170, bottom: 140 }}>
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: img?.src ? "55% 40%" : "1fr",
-          gap: 80,
-          alignItems: "center",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
           height: "100%",
+          gap: 64,
         }}
       >
+        {slide.logo && (
+          <div style={{ height: 52 }}>
+            <img
+              src={slide.logo}
+              alt="Optro logo"
+              style={{
+                height: "100%",
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          </div>
+        )}
+
         <div>
           {slide.subtitle && (
             <div
@@ -366,7 +380,7 @@ function OverviewLayout({ slide }: { slide: Slide }) {
                 lineHeight: 1.35,
                 color: "var(--wine)",
                 maxWidth: 850,
-                marginBottom: 80,
+                marginBottom: 64,
                 letterSpacing: "-0.02em",
               }}
             >
@@ -416,21 +430,6 @@ function OverviewLayout({ slide }: { slide: Slide }) {
             ))}
           </div>
         </div>
-
-        {img?.src && (
-          <div style={{ height: 480 }}>
-            <img
-              src={img.src}
-              alt={img.alt}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-        )}
       </div>
     </div>
   );
