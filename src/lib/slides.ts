@@ -178,7 +178,7 @@ export const slides: Slide[] = [
       { src: gardenAsset.url, alt: "Vegetables growing in raised garden beds", caption: "SUMMER HARVEST FROM THE RAISED BEDS" },
     ],
     notes:
-      "I've always had something growing, whether a single tomato plant potted on the patio or raised beds I now maintain. Growing vegetables takes a frustrating amount of patience, but if you consistently take care of your plants, the payoff is amazing. I only eat summer tomatoes, and Tennessee can grow ridiculously hot peppers. \n\n\nI have an ever-expanding list of hobbies, but they all have something in common: something didn't exist, and now it does because I cared enough to learn, practice, and follow through.",
+      "I've always had something growing, whether a single tomato plant on the patio or raised beds I now maintain. Growing vegetables takes a frustrating amount of patience, but if you're consistent, the payoff is an amazing bounty. I only eat summer tomatoes, and Tennessee can grow ridiculously hot peppers. \n\nI have an ever-expanding list of hobbies, but they all have something in common: something didn't exist, and now it does because I cared enough to learn, practice, and follow through.",
   },
 
   {
