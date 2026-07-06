@@ -82,6 +82,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <OverviewLayout slide={slide} />;
     case "highlight":
       return <HighlightLayout slide={slide} />;
+    case "workflow":
+      return <WorkflowLayout slide={slide} />;
     default:
       return null;
   }
