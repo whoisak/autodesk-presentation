@@ -24,6 +24,7 @@ export type SlideLayout =
   | "agenda"
   | "prose"
   | "cards"
+  | "threeCards"
   | "quotes"
   | "twoColumn"
   | "stats"
