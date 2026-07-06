@@ -753,6 +753,62 @@ function CardsLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function ThreeCardsLayout({ slide }: { slide: Slide }) {
+  const items = slide.items ?? [];
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <Kicker text={slide.kicker} />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 40,
+          marginTop: 80,
+        }}
+      >
+        {items.map((item, i) => (
+          <div
+            key={i}
+            style={{
+              background: "color-mix(in oklch, var(--cream) 70%, white)",
+              border: "1px solid oklch(0.86 0.02 75)",
+              borderRadius: 20,
+              padding: 48,
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
+            }}
+          >
+            <div
+              className="font-mono"
+              style={{
+                fontSize: 20,
+                color: "var(--terracotta)",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+              }}
+            >
+              {item.label}
+            </div>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: 38,
+                lineHeight: 1.15,
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+                color: "var(--ink)",
+              }}
+            >
+              {item.title}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function QuotesLayout({ slide }: { slide: Slide }) {
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
