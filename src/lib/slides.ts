@@ -622,9 +622,7 @@ So the leadership move here was subtle but important. We shaped the first implem
       { value: "$240K", label: "New ARR in the following quarter" },
       { value: "$1.4M", label: "Additional cross-sell pipeline by Q1" },
     ],
-    notes: `Those platform decisions did not slow the project down. They helped us deliver a stronger product on time.
-
-By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could understand immediately, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
+    notes: `By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could understand immediately, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
 
 My contribution was creating the conditions for that outcome: framing the opportunity, backfilling and onboarding design through a difficult transition, using the bow-tie prototype to get the team unstuck, and negotiating a data model compromise.
 
