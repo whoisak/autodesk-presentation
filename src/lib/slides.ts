@@ -42,6 +42,7 @@ export type Slide = {
   subtitle?: string;
   body?: string;
   logo?: string;
+  variant?: "cream" | "wine" | "light";
   items?: { label?: string; title: string; body: string }[];
   quotes?: { text: string; attribution: string }[];
   left?: { title: string; body: string };
@@ -57,9 +58,11 @@ export type Slide = {
   segment?: number;
 };
 
-export function slideBg(slide?: { reversed?: boolean } | null) {
+export function slideBg(slide?: { reversed?: boolean; variant?: "cream" | "wine" | "light" } | null) {
   if (!slide) return "var(--slide-bg-cream)";
-  return slide.reversed ? "var(--slide-bg-wine)" : "var(--slide-bg-cream)";
+  if (slide.variant === "light") return "var(--slide-bg-light)";
+  if (slide.variant === "wine" || slide.reversed) return "var(--slide-bg-wine)";
+  return "var(--slide-bg-cream)";
 }
 
 export const slides: Slide[] = [
