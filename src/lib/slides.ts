@@ -19,7 +19,7 @@ import kitchenAsset from "@/assets/kitchen.jpg.asset.json";
 import raceAsset from "@/assets/race.jpg.asset.json";
 import wingedVictoryAsset from "@/assets/winged-victory.jpg.asset.json";
 import sunriseRoadAsset from "@/assets/sunrise-road.jpg.asset.json";
-import intermissionSrc from "@/assets/intermission.jpg";
+import intermissionAsset from "@/assets/intermission.png.asset.json";
 import charcuterieAsset from "@/assets/charcuterie.jpg.asset.json";
 
 
@@ -480,7 +480,7 @@ export const slides: Slide[] = [
     id: "intermission",
     layout: "visual",
     title: "Intermission",
-    images: [{ src: intermissionSrc, alt: "Coffee cup and pause symbol illustration" }],
+    images: [{ src: intermissionAsset.url, alt: "Coffee cup and pause symbol illustration" }],
     notes: "Take a breath and open the floor for questions before we move into the Scenario Planning case study.",
   },
   {
