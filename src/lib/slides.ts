@@ -29,7 +29,8 @@ export type SlideLayout =
   | "caseStudyIntro"
   | "heroQuote"
   | "overview"
-  | "highlight";
+  | "highlight"
+  | "workflow";
 
 
 
