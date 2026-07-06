@@ -1281,5 +1281,36 @@ function MetricLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function VisualLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+
+  return (
+    <div className="absolute flex flex-col" style={{ left: 0, right: 0, top: 0, bottom: 0, alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: 1200, textAlign: "center" }}>
+        <h2 className="slide-title" style={{ fontSize: 88, lineHeight: 1.05, marginBottom: 24 }}>
+          {slide.title}
+        </h2>
+        {slide.subtitle && (
+          <div className="slide-subtitle" style={{ fontSize: 40, lineHeight: 1.25, color: "var(--wine)", maxWidth: 900, margin: "0 auto" }}>
+            {slide.subtitle}
+          </div>
+        )}
+      </div>
+
+      {img?.src && (
+        <div style={{ marginTop: 64, width: 1100, maxHeight: 520 }}>
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+
 
 
