@@ -676,8 +676,6 @@ Scenario Planning is a good example. On the surface, this was a product launch. 
 
 That is the kind of platform leadership I bring. I know how to identify when a product decision is becoming a system decision. I know how to protect the customer experience while respecting technical reality. And I know how to bring product, engineering, research, and design into alignment when the right answer requires compromise.
 
-Platform design is not only about internal systems or reusable components. It is about making powerful capabilities extensible, coherent, and valuable across many products and many kinds of users.
-
 That is where I believe I can be successful: leading from the intersection of customer need, product strategy, technical architecture, and design quality.
 
 Thank you, and I'm happy to answer any additional questions.`,
