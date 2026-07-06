@@ -473,6 +473,7 @@ export const slides: Slide[] = [
     title: "Scenario Planning",
     subtitle: "Helping risk leaders turn uncertainty into action.",
     images: [{ src: scenarioPlanningHeroAsset.url, alt: "Scenario planning chart showing P10, P50, and P90 percentile risk values" }],
-    notes: "Scenario Planning. Helping risk leaders turn uncertainty into action.",
+    notes:
+      "Before I get into the leadership case study about a product that debuted last year called Scenario Planning, I want to define what scenario planning means in this context.\n\nOur customers are enterprise risk teams. Their job is to help their businesses understand what could go wrong, how severe the impact could be, and what actions the organization should take before those events happen.\n\nThe problem was that much of this work lived in qualitative risk conversations, spreadsheets, and disconnected planning artifacts. Teams could identify risks, but they struggled to model possible financial outcomes and turn that analysis into clear action.\n\nSo the product opportunity was to create a structured way for customers to build scenarios, estimate potential impact, understand a range of outcomes, and implement mitigation plans to reduce risk exposure.",
   },
 ];
