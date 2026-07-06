@@ -322,7 +322,7 @@ export const slides: Slide[] = [
     layout: "title",
     title: "Rebuilding the Design Process for AI",
     variant: "light",
-    notes: "Next, I want to walk through a case study where we rebuilt the design process around AI tooling.",
+    notes: "Next, I want to walk through a case study where I led the transformation of our design tech stack and delivery process.",
   },
   {
     id: "ai-intro",
