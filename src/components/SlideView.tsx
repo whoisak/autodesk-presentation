@@ -772,11 +772,13 @@ function ThreeCardsLayout({ slide }: { slide: Slide }) {
         <div
           style={{
             fontFamily: "var(--font-serif)",
-            fontSize: 32,
-            lineHeight: 1.25,
-            color: "var(--ink)",
+            fontStyle: "italic",
+            fontSize: 40,
+            lineHeight: 1.35,
+            color: "var(--wine)",
+            maxWidth: 850,
             marginTop: 24,
-            maxWidth: 1100,
+            letterSpacing: "-0.02em",
           }}
         >
           {slide.subtitle}
