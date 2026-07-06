@@ -523,9 +523,9 @@ export const slides: Slide[] = [
     kicker: "my role",
     title: "My role",
     items: [
-      { label: "Strategy", title: "Created the conditions for the team to move from indecision to execution." },
-      { label: "Execution", title: "Worked hands-on with the PM, lead engineer, and UX researcher." },
-      { label: "Platform", title: "Negotiated architecture decisions and coached the new designer on Monte Carlo." },
+      { label: "Strategy", title: "Created the conditions for the team to move from indecision to execution.", body: "" },
+      { label: "Execution", title: "Worked hands-on with the PM, lead engineer, and UX researcher.", body: "" },
+      { label: "Platform", title: "Negotiated architecture decisions and coached the new designer on Monte Carlo.", body: "" },
     ],
     notes:
       "My role was to lead the UX strategy and create the conditions for the team to move from indecision to execution.\n\nThe project started with conversations between the directors of product management and engineering and me. We reviewed strategic research from the UX organization, discussed the opportunity we were seeing in the market, and considered debuting the work at Audit&Beyond. We also had to be honest about the risks. The timeline was tight with so little thoroughly vetted. Even with those unknowns, we committed to delivering.\n\nFrom there, my role became much more hands-on. I worked directly with the product manager and lead engineer to keep the project moving while I backfilled and onboarded a new designer. I partnered with our UX researcher to shape the right kind of feedback loops, as traditional contextual interviews were insufficient when customers did not yet have a formal scenario-planning practice.\n\nI also worked with engineering leadership as new architecture questions emerged. We had to negotiate how those technical decisions would affect the workflow, the data model, and the user experience. At the same time, I coached the newly hired designer to think beyond the first release, especially around Monte Carlo analysis, because that capability had the potential to become useful beyond scenario planning.\n\nSo my contribution was not just managing the design work. It was connecting research, product strategy, engineering constraints, platform implications, and team dynamics so the team could make better decisions under pressure.\n\nThe next step was to help the team navigate the ambiguity.",
