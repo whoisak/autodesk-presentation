@@ -36,7 +36,8 @@ export type SlideLayout =
   | "metric"
   | "visual"
   | "wideImage"
-  | "beforeAfter";
+  | "beforeAfter"
+  | "influence";
 
 
 
