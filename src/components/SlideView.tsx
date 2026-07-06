@@ -75,9 +75,12 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <SummationLayout slide={slide} />;
     case "caseStudyIntro":
       return <CaseStudyIntroLayout slide={slide} />;
+    case "heroQuote":
+      return <HeroQuoteLayout slide={slide} />;
     default:
       return null;
   }
+
 }
 
 function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
@@ -232,7 +235,71 @@ function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function HeroQuoteLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+  const quote = slide.quotes?.[0];
+
+  return (
+    <div
+      className="absolute flex flex-col items-center justify-center"
+      style={{ left: 140, right: 140, top: 170, bottom: 140 }}
+    >
+      {img?.src && (
+        <div
+          style={{
+            width: "100%",
+            maxWidth: 1180,
+            height: 520,
+            marginBottom: 56,
+          }}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              display: "block",
+            }}
+          />
+        </div>
+      )}
+
+      {quote && (
+        <div style={{ maxWidth: 1100, textAlign: "center" }}>
+          <div
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontStyle: "italic",
+              fontSize: 36,
+              lineHeight: 1.35,
+              color: "var(--ink)",
+              letterSpacing: "-0.01em",
+            }}
+          >
+            &ldquo;{quote.text}&rdquo;
+          </div>
+          <div
+            className="font-mono"
+            style={{
+              fontSize: 20,
+              color: "var(--wine)",
+              marginTop: 28,
+              letterSpacing: "0.08em",
+            }}
+          >
+            — {quote.attribution}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function RepoBadge({ state }: { state: "connected" | "blocked" | "gap" }) {
+
+
   const label =
     state === "connected" ? "REPO ACCESS" : state === "blocked" ? "NO REPO ACCESS" : "NO CODE PATH";
   const dot =
