@@ -1805,3 +1805,34 @@ function TitleImageLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function SideBySideLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+
+  return (
+    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 80,
+          height: "100%",
+          alignItems: "center",
+        }}
+      >
+        <h2 className="slide-title" style={{ maxWidth: 700, fontSize: 72, lineHeight: 1.05 }}>
+          {slide.title}
+        </h2>
+        {img?.src && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
+            <img
+              src={img.src}
+              alt={img.alt}
+              style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
