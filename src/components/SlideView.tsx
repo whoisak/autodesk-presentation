@@ -769,20 +769,12 @@ function ThreeCardsLayout({ slide }: { slide: Slide }) {
     >
       <Kicker text={slide.kicker} />
       {slide.subtitle && (
-        <div
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontStyle: "italic",
-            fontSize: 40,
-            lineHeight: 1.35,
-            color: "var(--wine)",
-            maxWidth: 850,
-            marginTop: 24,
-            letterSpacing: "-0.02em",
-          }}
+        <h2
+          className="slide-title"
+          style={{ marginTop: 20, maxWidth: 1500, fontSize: 72, lineHeight: 1.05 }}
         >
           {slide.subtitle}
-        </div>
+        </h2>
       )}
       <div
         style={{
