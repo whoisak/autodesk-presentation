@@ -1787,7 +1787,7 @@ function TitleImageLayout({ slide }: { slide: Slide }) {
         style={{
           left: 0,
           right: 0,
-          top: 200,
+          top: 180,
           bottom: 0,
           display: "flex",
           alignItems: "center",
