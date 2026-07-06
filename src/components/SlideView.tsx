@@ -1327,7 +1327,7 @@ function WideImageLayout({ slide }: { slide: Slide }) {
       )}
 
       {img?.src && (
-        <div style={{ flex: 1, width: "100%", padding: hasTitle ? "40px 80px 100px" : "80px 80px 120px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ flex: 1, width: "100%", padding: "170px 100px 60px", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <img
             src={img.src}
             alt={img.alt}
