@@ -340,6 +340,11 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
   const upcoming = slides[index + 1];
   const startRef = useRef<number>(Date.now());
   const [elapsed, setElapsed] = useState("0:00");
+  const scriptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scriptRef.current) scriptRef.current.scrollTop = 0;
+  }, [index]);
 
   useEffect(() => {
     startRef.current = Date.now();
