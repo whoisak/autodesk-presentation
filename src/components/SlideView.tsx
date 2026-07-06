@@ -1228,8 +1228,8 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
           {/* Feedback loop: from bottom of last box back to bottom of first box */}
           <path
             d={`M ${startX + totalWidth - boxWidth / 2} ${boxY + boxHeight + 24}
-               C ${startX + totalWidth - boxWidth / 2} ${boxY + boxHeight + 140},
-                 ${startX + boxWidth / 2} ${boxY + boxHeight + 140},
+               C ${startX + totalWidth - boxWidth / 2} ${boxY + boxHeight + 100},
+                 ${startX + boxWidth / 2} ${boxY + boxHeight + 100},
                  ${startX + boxWidth / 2} ${boxY + boxHeight + 24}`}
             fill="none"
             stroke="var(--wine)"
