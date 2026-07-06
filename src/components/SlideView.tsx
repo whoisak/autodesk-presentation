@@ -923,44 +923,53 @@ function StatsLayout({ slide }: { slide: Slide }) {
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
       <Kicker text={slide.kicker} />
-      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 72, maxWidth: 1500 }}>
+      <h2 className="slide-title" style={{ marginTop: 24, marginBottom: 108, maxWidth: 1500 }}>
         {slide.title}
       </h2>
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${slide.stats?.length ?? 3}, 1fr)`,
-          gap: 48,
+          border: "1px solid color-mix(in oklch, var(--wine) 16%, transparent)",
+          borderRadius: 24,
+          padding: 56,
+          background: "color-mix(in oklch, var(--wine) 3%, var(--cream))",
           marginBottom: 60,
         }}
       >
-        {slide.stats?.map((s, i) => (
-          <div key={i}>
-            <div
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: 128,
-                lineHeight: 1,
-                color: "var(--wine)",
-                fontWeight: 500,
-                letterSpacing: "-0.04em",
-                marginBottom: 16,
-              }}
-            >
-              {s.value}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${slide.stats?.length ?? 3}, 1fr)`,
+            gap: 48,
+          }}
+        >
+          {slide.stats?.map((s, i) => (
+            <div key={i}>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 128,
+                  lineHeight: 1,
+                  color: "var(--wine)",
+                  fontWeight: 500,
+                  letterSpacing: "-0.04em",
+                  marginBottom: 16,
+                }}
+              >
+                {s.value}
+              </div>
+              <div
+                style={{
+                  fontSize: 22,
+                  lineHeight: 1.3,
+                  color: "var(--muted-foreground)",
+                  maxWidth: 380,
+                }}
+              >
+                {s.label}
+              </div>
             </div>
-            <div
-              style={{
-                fontSize: 22,
-                lineHeight: 1.3,
-                color: "var(--muted-foreground)",
-                maxWidth: 380,
-              }}
-            >
-              {s.label}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
       {slide.body && (
         <div
