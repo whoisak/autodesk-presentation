@@ -342,72 +342,100 @@ function Kicker({ text }: { text?: string }) {
 }
 
 function OverviewLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
   const items = slide.items ?? [];
+
   return (
-    <div className="absolute flex flex-col" style={{ left: 140, right: 140, top: 170, bottom: 140 }}>
-      <h2 className="slide-title" style={{ maxWidth: 1500, marginBottom: 32 }}>
-        {slide.title}
-      </h2>
-      {slide.subtitle && (
-        <div
-          className="slide-subtitle"
-          style={{
-            maxWidth: 1400,
-            marginBottom: 96,
-            color: "var(--wine)",
-            fontFamily: "var(--font-serif)",
-            fontStyle: "italic",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {slide.subtitle}
-        </div>
-      )}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 48 }}>
-        {items.map((item, i) => (
-          <div
-            key={i}
-            style={{
-              borderTop: "4px solid var(--wine)",
-              paddingTop: 36,
-            }}
-          >
-            <div
-              className="font-mono"
+    <div className="absolute" style={{ left: 140, right: 140, top: 170, bottom: 140 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: img?.src ? "45% 55%" : "1fr",
+          gap: 80,
+          alignItems: "center",
+          height: "100%",
+        }}
+      >
+        {img?.src && (
+          <div style={{ height: 560 }}>
+            <img
+              src={img.src}
+              alt={img.alt}
               style={{
-                fontSize: 20,
-                letterSpacing: "0.12em",
-                color: "var(--muted-foreground)",
-                textTransform: "uppercase",
-                marginBottom: 20,
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                display: "block",
               }}
-            >
-              {item.label}
-            </div>
+            />
+          </div>
+        )}
+
+        <div>
+          {slide.subtitle && (
             <div
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: 54,
-                lineHeight: 1.05,
-                letterSpacing: "-0.03em",
-                fontWeight: 500,
-                color: "var(--ink)",
-                marginBottom: 16,
+                fontStyle: "italic",
+                fontSize: 40,
+                lineHeight: 1.35,
+                color: "var(--wine)",
+                maxWidth: 850,
+                marginBottom: 80,
+                letterSpacing: "-0.02em",
               }}
             >
-              {item.title}
+              {slide.subtitle}
             </div>
-            {item.body && (
-              <div className="slide-body" style={{ color: "var(--muted-foreground)" }}>
-                {item.body}
+          )}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 48 }}>
+            {items.map((item, i) => (
+              <div
+                key={i}
+                style={{
+                  borderTop: "4px solid var(--wine)",
+                  paddingTop: 36,
+                }}
+              >
+                <div
+                  className="font-mono"
+                  style={{
+                    fontSize: 20,
+                    letterSpacing: "0.12em",
+                    color: "var(--muted-foreground)",
+                    textTransform: "uppercase",
+                    marginBottom: 20,
+                  }}
+                >
+                  {item.label}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: 54,
+                    lineHeight: 1.05,
+                    letterSpacing: "-0.03em",
+                    fontWeight: 500,
+                    color: "var(--ink)",
+                    marginBottom: 16,
+                  }}
+                >
+                  {item.title}
+                </div>
+                {item.body && (
+                  <div className="slide-body" style={{ color: "var(--muted-foreground)" }}>
+                    {item.body}
+                  </div>
+                )}
               </div>
-            )}
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
 }
+
 
 function TitleLayout({ slide }: { slide: Slide }) {
 
