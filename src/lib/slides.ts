@@ -63,6 +63,12 @@ export type Slide = {
     attributes?: { label: string; value: string; tone: "bad" | "good" }[];
     footnote?: string;
   };
+  comparison?: {
+    eyebrow?: string;
+    before: { label: string; title: string; metricLabel: string; value: string; attributes: { label: string; value: string; tone: "bad" | "good" }[] };
+    after: { label: string; title: string; metricLabel: string; value: string; attributes: { label: string; value: string; tone: "bad" | "good" }[] };
+    footnote?: string;
+  };
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   reversed?: boolean;
