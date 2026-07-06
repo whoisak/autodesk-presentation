@@ -547,7 +547,7 @@ export const slides: Slide[] = [
   {
     id: "scenario-data-arc",
     section: "Scenario Planning for Enterprise Risk Teams",
-    layout: "titleImage",
+    layout: "sideBySide",
     title: "Referencing shared data protected the user experience without overloading the core model.",
     images: [{ src: dataArcAsset.url, alt: "Data architecture diagram showing shared data references" }],
     notes: `This is where the project became more than a product workflow.
