@@ -94,6 +94,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <BeforeAfterLayout slide={slide} />;
     case "influence":
       return <InfluenceLayout slide={slide} />;
+    case "scenarioHero":
+      return <ScenarioHeroLayout slide={slide} />;
     default:
       return null;
   }
