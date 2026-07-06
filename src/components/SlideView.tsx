@@ -86,6 +86,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <WorkflowLayout slide={slide} />;
     case "metric":
       return <MetricLayout slide={slide} />;
+    case "visual":
+      return <VisualLayout slide={slide} />;
     default:
       return null;
   }
