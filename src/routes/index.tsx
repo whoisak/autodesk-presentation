@@ -370,12 +370,12 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
   }, [elapsed]);
 
   return (
-    <div className="fixed inset-0 flex flex-col" style={{ background: "oklch(0.18 0.02 60)", color: "var(--cream)" }}>
-      <div className="flex items-center justify-between px-6 py-3 border-b" style={{ borderColor: "oklch(0.3 0.02 60)" }}>
+    <div className="fixed inset-0 flex flex-col" style={{ background: "oklch(0.985 0.008 85)", color: "var(--ink)" }}>
+      <div className="flex items-center justify-between px-6 py-3 border-b" style={{ borderColor: "oklch(0.88 0.02 75)" }}>
         <div className="flex items-center gap-4">
-          <span className="font-mono text-sm" style={{ color: "oklch(0.75 0.05 30)" }}>presenter view</span>
+          <span className="font-mono text-sm" style={{ color: "var(--wine)" }}>presenter view</span>
           <span className="font-mono text-sm" style={{ opacity: 0.5 }}>·</span>
-          <span className="font-mono text-sm">slide {index + 1} of {total}</span>
+          <span className="font-mono text-sm" style={{ color: "var(--muted-foreground)" }}>slide {index + 1} of {total}</span>
         </div>
         <div className="flex items-center gap-3">
           <span className="font-mono text-lg" style={{ color: timerColor }}>⏱ {elapsed}</span>
@@ -383,9 +383,9 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
             onClick={openPopout}
             className="font-mono text-xs px-3 py-1.5 rounded"
             style={{
-              background: popoutOpen ? "oklch(0.4 0.05 30)" : "transparent",
-              border: "1px solid oklch(0.4 0.03 60)",
-              color: "var(--cream)",
+              background: popoutOpen ? "oklch(0.94 0.02 75)" : "transparent",
+              border: "1px solid var(--border)",
+              color: popoutOpen ? "var(--wine)" : "var(--ink)",
             }}
           >
             {popoutOpen ? "● audience live" : "open audience window"}
@@ -393,7 +393,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
           <button
             onClick={onExit}
             className="font-mono text-xs px-3 py-1.5 rounded"
-            style={{ border: "1px solid oklch(0.4 0.03 60)", color: "var(--cream)" }}
+            style={{ border: "1px solid var(--border)", color: "var(--ink)" }}
           >
             exit (esc)
           </button>
@@ -403,24 +403,24 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
       <div className="flex-1 grid min-h-0" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
         {/* Left: current + next preview */}
         <div className="flex flex-col p-6 gap-4 min-h-0">
-          <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+          <div className="font-mono text-xs" style={{ color: "var(--wine)", letterSpacing: "0.1em" }}>
             NOW SHOWING
           </div>
-          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: slideBg(current) }}>
+          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: slideBg(current), border: "1px solid oklch(0.88 0.02 75)" }}>
             <ScaledSlide>
               <SlideView slide={current} index={index} total={total} />
             </ScaledSlide>
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
             <div className="flex flex-col justify-between">
-              <div className="font-mono text-xs" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+              <div className="font-mono text-xs" style={{ color: "var(--wine)", letterSpacing: "0.1em" }}>
                 UP NEXT
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={prev}
                   className="font-mono px-4 py-2 rounded"
-                  style={{ background: "oklch(0.28 0.02 60)", color: "var(--cream)", opacity: index === 0 ? 0.4 : 1 }}
+                  style={{ background: "oklch(0.94 0.02 75)", color: "var(--ink)", border: "1px solid var(--border)", opacity: index === 0 ? 0.4 : 1 }}
                   disabled={index === 0}
                 >← prev</button>
                 <button
@@ -431,7 +431,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
                 >next →</button>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded" style={{ background: upcoming ? slideBg(upcoming) : "var(--cream)" }}>
+            <div className="relative overflow-hidden rounded" style={{ background: upcoming ? slideBg(upcoming) : "var(--cream)", border: "1px solid oklch(0.88 0.02 75)" }}>
               {upcoming ? (
                 <ScaledSlide>
                   <SlideView slide={upcoming} index={index + 1} total={total} />
@@ -446,17 +446,17 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
         </div>
 
         {/* Right: script */}
-        <div className="flex flex-col border-l min-h-0" style={{ borderColor: "oklch(0.3 0.02 60)" }}>
+        <div className="flex flex-col border-l min-h-0" style={{ borderColor: "oklch(0.88 0.02 75)" }}>
           <div className="p-6 pb-3">
-            <div className="font-mono text-xs mb-2" style={{ color: "oklch(0.65 0.04 30)", letterSpacing: "0.1em" }}>
+            <div className="font-mono text-xs mb-2" style={{ color: "var(--wine)", letterSpacing: "0.1em" }}>
               SCRIPT
             </div>
-            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 500, letterSpacing: "-0.01em" }}>
+            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 500, letterSpacing: "-0.01em", color: "var(--ink)" }}>
               {current.title.split("\n")[0]}
             </h3>
           </div>
           <div className="px-6 pb-6 overflow-y-auto flex-1">
-            <div style={{ whiteSpace: "pre-wrap", fontSize: 18, lineHeight: 1.7, color: "oklch(0.92 0.01 80)" }}>
+            <div style={{ whiteSpace: "pre-wrap", fontSize: 18, lineHeight: 1.7, color: "var(--ink)" }}>
               {current.notes}
             </div>
           </div>
