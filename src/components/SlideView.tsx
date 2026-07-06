@@ -1168,7 +1168,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
-      <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
+      <div className="absolute" style={{ left: 140, right: 140, top: 230, bottom: 140 }}>
         <Kicker text={slide.kicker} />
         <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500, fontSize: 72, lineHeight: 1.05 }}>
           {slide.title}
@@ -1183,7 +1183,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
       {img?.src && (
         <div
           className="absolute flex items-center justify-center"
-          style={{ left: 80, right: 80, top: 460, bottom: 40 }}
+          style={{ left: 80, right: 80, top: 540, bottom: 60 }}
         >
           <img
             src={img.src}
