@@ -1175,11 +1175,11 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
   const arrowGap = 80;
   const totalWidth = steps.length * boxWidth + (steps.length - 1) * arrowGap;
   const startX = (1920 - totalWidth) / 2;
-  const boxY = 460;
+  const boxY = 540;
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
-      <div className="absolute" style={{ left: 140, right: 140, top: 170, bottom: 140 }}>
+      <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
         <Kicker text={slide.kicker} />
         <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500 }}>
           {slide.title}
