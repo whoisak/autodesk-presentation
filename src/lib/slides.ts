@@ -286,22 +286,17 @@ export const slides: Slide[] = [
   {
     id: "ai-intro",
     section: "Rebuilding the Design Process for AI",
-    layout: "heroQuote",
+    layout: "overview",
     title: "Rebuilding the Design Process for AI",
-    images: [
-      {
-        src: heroAsset.url,
-        alt: "Venn diagram showing Design, Execution, and Code converging",
-      },
-    ],
-    quotes: [
-      {
-        text: "I led an initiative to redefine how designers participated in the delivery process. The result was a Claude Code-based design tool that allowed designers to create realistic, design-system-aligned prototypes without setting up a full engineering environment.",
-        attribution: "CASE STUDY · OPTRO",
-      },
+    subtitle: "I led an initiative to redefine how designers participated in the delivery process.",
+    items: [
+      { label: "Role", title: "UX Manager", body: "" },
+      { label: "Team", title: "16 designers", body: "across 3 product verticals" },
+      { label: "Timeline", title: "4 weeks", body: "to v1 launch" },
     ],
     notes:
       "I led an initiative to redefine how designers participated in the delivery process. The result was a Claude Code-based design tool that allowed designers to create realistic, design-system-aligned prototypes without setting up the full engineering environment.\n\nThe outcome was that designers could more meaningfully participate in the democratized world of AI prototyping while providing differentiated value to their peers and stakeholders.\n\nBut from a design leadership perspective, the more important story is how we got to that conclusion. My initial idea failed. And I needed to learn fast, bring several groups through a significant change, and build a new model that balanced speed, quality, and technical reality.\n\nI never thought I would one day set out to retire our Figma subscription. But we're well on our way. As the design double diamond started to compress and the Venn diagram of the trio roles started to collapse, it became obvious that design needed to evolve our tools and processes to continue providing value within our software delivery process at Optro.\n\nOptro is an enterprise risk and compliance software company where I lead a team of six designers working across product managers and engineering pods. I also support 2 other design managers across two adjacent design teams.\n\nFor context, earlier this year, engineering had adopted Claude Code and was starting to increase its capacity to deliver. At the same time, product managers were using tools like Replit and Lovable to create increasingly sophisticated prototypes independently of the UX team. Because only Claude was approved by security to connect to our code repositories, these product management prototypes escaped our design system guardrails and other design quality standards.",
   },
+
 
 ];
