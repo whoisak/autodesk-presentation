@@ -6,6 +6,7 @@ import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
+import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -569,5 +570,25 @@ That de-escalated the conflict. Engineering came back with a better approach: a 
 That compromise met everyone’s needs. It protected the user experience, reduced engineering risk, kept us on track for delivery, and left the door open for deeper integration later.
 
 A quarter later, another team used the same approach for another new product called Business Continuity. So this was not just a local design decision. It became a reusable pattern for how products across the ecosystem could connect to shared data without creating more fragmentation.`,
+  },
+  {
+    id: "scenario-monte-carlo-engine",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "sideBySide",
+    title: "Shaping Monte Carlo as a platform capability, not a one-off feature.",
+    images: [{ src: monteCarloAnalysisAsset.url, alt: "Monte Carlo analysis screen from Scenario Planning showing summary metrics, significant factors, simulation histogram, and confidence analysis" }],
+    notes: `And the data model was not the only platform-level decision. Scenario Planning was also the first implementation of a Monte Carlo analysis engine.
+
+It was an important consideration because this could not be designed as a one-off calculation for a bow-tie canvas. If we got it wrong, the next team that needed financial analysis would end up rebuilding the same capability in a different place.
+
+My role was to ensure design did not accidentally box engineering into the model's first UI implementation. I coached the designer to think less about the visualization and more about the data the engine needed to support.
+
+And to drive that point home, I had him run a short workshop with his pod, including engineers, his product manager, another risk PM, and designers from other product areas. We explored where Monte Carlo analysis might show up beyond this first release.
+
+One example was an EMEA use case in which the analysis examined the entire risk register to estimate the overall residual risk. That is very different from a bow-tie model, which focuses on the impact of a single risk event. Another example was a scenario-planning method based on quadrants rather than on a central event.
+
+The workshop helped the team see the engine as a composable analytics capability, not a feature trapped within a single workflow. Engineering was already thinking in that direction, but this helped clarify why extensibility mattered from a user experience and product ecosystem perspective.
+
+So the leadership move here was subtle but important. We shaped the first implementation so it could serve Scenario Planning now, while preserving the ability for future teams to use the same analytics foundation in very different contexts.`,
   },
 ];
