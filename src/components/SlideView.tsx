@@ -1280,7 +1280,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
           style={{
             position: "absolute",
             left: 960,
-            top: boxY + boxHeight + 108,
+            top: boxY + boxHeight + 68,
             transform: "translateX(-50%)",
             fontSize: 22,
             letterSpacing: "0.08em",
