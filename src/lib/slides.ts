@@ -19,7 +19,7 @@ import kitchenAsset from "@/assets/kitchen.jpg.asset.json";
 import raceAsset from "@/assets/race.jpg.asset.json";
 import wingedVictoryAsset from "@/assets/winged-victory.jpg.asset.json";
 import sunriseRoadAsset from "@/assets/sunrise-road.jpg.asset.json";
-import intermissionAsset from "@/assets/intermission.jpg.asset.json";
+import intermissionSrc from "@/assets/intermission.jpg";
 import charcuterieAsset from "@/assets/charcuterie.jpg.asset.json";
 
 
