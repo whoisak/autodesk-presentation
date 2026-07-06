@@ -1813,6 +1813,57 @@ function TitleImageLayout({ slide }: { slide: Slide }) {
     );
   }
 
+  if (slide.centered) {
+    return (
+      <div
+        className="absolute"
+        style={{
+          left: 140,
+          right: 140,
+          top: 180,
+          bottom: 140,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+        }}
+      >
+        {img?.src && (
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{
+              width: "auto",
+              height: "auto",
+              maxWidth: 420,
+              maxHeight: 320,
+              objectFit: "contain",
+              display: "block",
+              marginBottom: 24,
+            }}
+          />
+        )}
+        <h2 className="slide-title" style={{ fontSize: 72, lineHeight: 1.05, maxWidth: 1200 }}>
+          {slide.title}
+        </h2>
+        {slide.subtitle && (
+          <p
+            style={{
+              marginTop: 24,
+              fontSize: 32,
+              lineHeight: 1.3,
+              maxWidth: 900,
+              color: "var(--wine)",
+            }}
+          >
+            {slide.subtitle}
+          </p>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
       <h2 className="slide-title" style={{ maxWidth: 1500, fontSize: 72, lineHeight: 1.05 }}>
