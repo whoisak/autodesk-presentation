@@ -9,6 +9,7 @@ import bowtieCanvasAsset from "@/assets/bowtie-canvas.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import monteCarloAnalysis33Asset from "@/assets/monte-carlo-analysis-33.png.asset.json";
+import scenarioResponsePlan34Asset from "@/assets/scenario-response-plan-34.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -527,7 +528,7 @@ export const slides: Slide[] = [
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "screenshot",
     title: "Monte Carlo analysis",
-    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for Monte Carlo analysis screenshot" }],
+    images: [{ src: scenarioResponsePlan34Asset.url, alt: "Response action plan showing remediation tasks, owners, due dates, and costs for a tariff scenario" }],
     notes:
       "Once those relationships are defined, users can run a Monte Carlo analysis to understand the likelihood of different outcomes. If financial data is included, the analysis can estimate the potential dollar impact rather than treating risk as purely qualitative.",
   },
