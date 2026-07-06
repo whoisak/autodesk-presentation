@@ -72,6 +72,7 @@ export const slides: Slide[] = [
     layout: "title",
     kicker: "$ for autodesk",
     title: "Design leadership\n",
+    variant: "wine",
     subtitle: "Building and mentoring high-performing design teams with servant leadership, autonomy, and accountability.",
     footer: "Ashley Kennedy-Foster  ·  July 2026",
     notes: "Thanks for having me today, my name is Ashley Kennedy-Foster, and I'm excited to talk to you all about my experience and what I could contribute to AutoDesk.",
