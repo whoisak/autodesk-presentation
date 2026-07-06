@@ -1782,31 +1782,23 @@ function TitleImageLayout({ slide }: { slide: Slide }) {
       <h2 className="slide-title" style={{ maxWidth: 1500, fontSize: 72, lineHeight: 1.05 }}>
         {slide.title}
       </h2>
-      <div
-        className="absolute"
-        style={{
-          left: 0,
-          right: 0,
-          top: 200,
-          bottom: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {img?.src && (
-          <img
-            src={img.src}
-            alt={img.alt}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              display: "block",
-            }}
-          />
-        )}
-      </div>
+      {img?.src && (
+        <img
+          src={img.src}
+          alt={img.alt}
+          style={{
+            position: "absolute",
+            top: 200,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            display: "block",
+          }}
+        />
+      )}
     </div>
   );
 }
