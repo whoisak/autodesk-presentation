@@ -477,6 +477,14 @@ export const slides: Slide[] = [
       "What began as an attempt to move designers into the engineering codebase became something more valuable: shared design infrastructure for an AI-enabled organization.\n\nWe did more than just reduce prototype creation time from over 40 hours to about 1 hour. We created a reusable foundation that brought our design system components, interaction standards, and design guidance into the AI tools our teams were beginning to use.\n\nDesigners across three teams could use the same foundation, extend it for their needs, and contribute improvements back to the larger organization. Product managers, designers, and engineers gained a shared working model to explore, test, and evaluate together.\n\nFor me, that is what platform leadership looks like. It means identifying the common capability underlying individual team needs, establishing sufficient governance to protect quality and consistency, and leaving enough flexibility for teams to build on the foundation.\n\nThe final solution was not the one I originally imagined. But by holding on to the outcome, learning quickly, and distributing ownership, we created something more scalable than my original idea and gave design a stronger role in shaping and delivering products.",
   },
   {
+    id: "intermission",
+    layout: "visual",
+    title: "Intermission",
+    subtitle: "Pause for questions before the next case study.",
+    images: [{ src: intermissionAsset.url, alt: "Coffee cup and pause symbol illustration" }],
+    notes: "Take a breath and open the floor for questions before we move into the Scenario Planning case study.",
+  },
+  {
     id: "scenario-title",
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "title",
