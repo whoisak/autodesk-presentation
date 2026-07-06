@@ -343,7 +343,7 @@ export const slides: Slide[] = [
     layout: "metric",
     title: "Prototyping took over 40 hours",
     metric: {
-      eyebrow: "Before",
+      eyebrow: "FIRST APPROACH",
       title: "Engineering Environment",
       label: "Time to first prototype",
       value: "40+ hrs",
