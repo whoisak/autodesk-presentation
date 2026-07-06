@@ -51,6 +51,14 @@ export type Slide = {
   left?: { title: string; body: string };
   right?: { title: string; body: string };
   stats?: { value: string; label: string }[];
+  metric?: {
+    eyebrow: string;
+    title: string;
+    label: string;
+    value: string;
+    attributes?: { label: string; value: string; tone: "bad" | "good" }[];
+    footnote?: string;
+  };
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   reversed?: boolean;
