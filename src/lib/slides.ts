@@ -337,6 +337,26 @@ export const slides: Slide[] = [
     notes:
       "My original bet was straightforward: move designers into the engineering environment.\n\nIf designers could work inside the real repositories, they could use the actual Luna components, experience technical constraints directly, and create concepts that were already close to implementation.\n\nInstead of producing pixels that engineers later translated, designers could build something real while they were still exploring.\n\nI believed this could improve several parts of the process at once.\n\nDesigners could explore deeper interactions rather than static screens. Engineers could evaluate the feasibility earlier. Product managers could react to something concrete. Customer research could test a more realistic experience. The design system would become the source of truth instead of something we tried to reproduce manually.\n\nI was careful about how I positioned this with the team. The goal was not to turn designers into engineers.\n\nThe goal was to bring design judgment into the environment where the product was being created. AI would absorb more of the technical execution while designers continued to focus on customer needs, interaction models, product coherence, and quality.\n\nIt was an ambitious bet, and strategically, I still believe it's a north star.\n\nOperationally, however, I had underestimated how much friction stood between designers and the real application.",
   },
+  {
+    id: "ai-prototype-cost",
+    section: "Rebuilding the Design Process for AI",
+    layout: "metric",
+    kicker: "Testing the approach",
+    title: "Prototyping took over 40 hours",
+    metric: {
+      eyebrow: "Before",
+      title: "Engineering Environment",
+      label: "Time to first prototype",
+      value: "40+ hrs",
+      attributes: [
+        { label: "Friction", value: "High", tone: "bad" },
+        { label: "Learning curve", value: "Extreme", tone: "bad" },
+      ],
+      footnote: "A prototype that might have taken a few days in Figma required more than 40 hours to set up and build inside the actual product environment.",
+    },
+    notes:
+      "We tested the approach with some of my most technically capable and AI-fluent designers.\n\nThey were the people most likely to succeed, but even they struggled.\n\nGetting access to the repositories was difficult. Local setup required significant engineering support. Designers needed to understand branching, pull requests, repository structure, local servers, and years of accumulated technical complexity.\n\nSeveral designers also had laptops that could not reliably run the engineering environment locally.\n\nA prototype that might have taken a few days in Figma required more than 40 hours to set up and build inside the actual product environment. The workflow was not accelerating design. It was burying designers in overhead.\n\nThat was the point where I had to reassess my own idea.\n\nIt would have been easy to blame adoption, ask the team to try harder, or continue investing because I had already advocated for the approach. Instead, I returned to the outcome I was trying to create.\n\nDesigners did not necessarily need the whole application. They needed to be closer to the parts that made their work accurate and useful: our components, tokens, interaction patterns, documentation, and enough functional behavior to test an experience.\n\nThe failure helped me reframe the opportunity.\n\nHow could we give designers a closer relationship with implementation without requiring them to inherit the complexity of the entire engineering environment?",
+  },
 
 
 
