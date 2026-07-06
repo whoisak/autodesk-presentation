@@ -1,6 +1,7 @@
 import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json";
 import workflowCompare2xAsset from "@/assets/workflow-compare@2x.png.asset.json";
+import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -382,8 +383,9 @@ export const slides: Slide[] = [
     id: "ai-workflow-change",
     section: "Rebuilding the Design Process for AI",
     layout: "wideImage",
+    variant: "wine",
     title: "",
-    images: [{ src: workflowCompare2xAsset.url, alt: "Workflow comparison diagram showing traditional design versus AI-enabled design" }],
+    images: [{ src: aiProcessSolutionAsset.url, alt: "AI process solution diagram showing the new design workflow" }],
     notes:
       "The tool also changed the workflow around the design.\n\nIn the traditional model, a designer created screens in Figma, documented the intended behavior, handed the work to engineering, and then worked through the differences between the design and the implementation.\n\nEvery transition introduced interpretation.\n\nIn the new model, a designer could use Claude to generate a working experience from our documented components and patterns. The designer and product manager could explore it together. We could test it with customers. Engineers could review the actual behavior, identify constraints, and estimate the work before implementation began.\n\nThe prototype became a shared object for the entire pod rather than a design artifact handed from one function to another.\n\nMy role was to prove that this model was feasible without making myself the permanent owner of the solution.\n\nI built enough of the initial concept to demonstrate the opportunity. I then handed the tool to one of my designers to develop, test, and improve as a real internal product.\n\nMy job shifted from builder to sponsor-and-coach. I set the direction, removed organizational barriers, created opportunities for testing, and helped the designer prioritize team feedback and focus on the goal. It was the first step toward shared ownership that would drive the success of adoption.",
   },
