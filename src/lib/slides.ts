@@ -35,7 +35,8 @@ export type SlideLayout =
   | "workflow"
   | "metric"
   | "visual"
-  | "wideImage";
+  | "wideImage"
+  | "beforeAfter";
 
 
 
