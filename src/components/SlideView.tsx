@@ -1220,37 +1220,37 @@ function MetricLayout({ slide }: { slide: Slide }) {
         className="absolute flex flex-col"
         style={{
           left: "50%",
-          width: 1100,
+          width: 980,
           top: 320,
-          bottom: 260,
+          bottom: 280,
           transform: "translateX(-50%)",
           background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
           border: "1px solid color-mix(in oklch, var(--wine) 10%, transparent)",
           borderRadius: 24,
-          padding: "40px 56px",
+          padding: "36px 48px",
         }}
       >
         <div className="font-mono" style={{ fontSize: 16, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--wine)" }}>
           {metric.eyebrow}
         </div>
-        <div className="slide-title" style={{ fontSize: 54, lineHeight: 1.05, marginTop: 10 }}>
+        <div className="slide-title" style={{ fontSize: 48, lineHeight: 1.05, marginTop: 10 }}>
           {metric.title}
         </div>
 
-        <div className="font-mono" style={{ fontSize: 18, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginTop: 36 }}>
+        <div className="font-mono" style={{ fontSize: 16, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginTop: 36 }}>
           {metric.label}
         </div>
-        <div className="font-serif" style={{ fontSize: 110, lineHeight: 1, letterSpacing: "-0.04em", color: "var(--wine)", marginTop: 8 }}>
+        <div className="font-serif" style={{ fontSize: 96, lineHeight: 1, letterSpacing: "-0.04em", color: "var(--wine)", marginTop: 8 }}>
           {metric.value}
         </div>
 
         {metric.attributes && metric.attributes.length > 0 && (
           <>
-            <div style={{ height: 1, background: "color-mix(in oklch, var(--wine) 12%, transparent)", marginTop: 32, marginBottom: 24 }} />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
+            <div style={{ height: 1, background: "color-mix(in oklch, var(--wine) 12%, transparent)", marginTop: 28, marginBottom: 20 }} />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
               {metric.attributes.map((attr, i) => (
                 <div key={i}>
-                  <div className="font-mono" style={{ fontSize: 16, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginBottom: 8 }}>
+                  <div className="font-mono" style={{ fontSize: 14, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginBottom: 8 }}>
                     {attr.label}
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -1263,7 +1263,7 @@ function MetricLayout({ slide }: { slide: Slide }) {
                         flexShrink: 0,
                       }}
                     />
-                    <div className="font-serif" style={{ fontSize: 34, lineHeight: 1.1, color: "var(--ink)" }}>
+                    <div className="font-serif" style={{ fontSize: 30, lineHeight: 1.1, color: "var(--ink)" }}>
                       {attr.value}
                     </div>
                   </div>
@@ -1284,5 +1284,6 @@ function MetricLayout({ slide }: { slide: Slide }) {
     </div>
   );
 }
+
 
 
