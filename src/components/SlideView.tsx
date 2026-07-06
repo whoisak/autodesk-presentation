@@ -75,9 +75,12 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <SummationLayout slide={slide} />;
     case "caseStudyIntro":
       return <CaseStudyIntroLayout slide={slide} />;
+    case "heroQuote":
+      return <HeroQuoteLayout slide={slide} />;
     default:
       return null;
   }
+
 }
 
 function CaseStudyIntroLayout({ slide }: { slide: Slide }) {
