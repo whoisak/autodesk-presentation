@@ -1,4 +1,3 @@
-import heroAsset from "@/assets/presentation_hero_2.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 
 
