@@ -1,4 +1,5 @@
 import workflowAsset from "@/assets/expected_workflow.png.asset.json";
+import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -32,7 +33,8 @@ export type SlideLayout =
   | "highlight"
   | "workflow"
   | "metric"
-  | "visual";
+  | "visual"
+  | "wideImage";
 
 
 
