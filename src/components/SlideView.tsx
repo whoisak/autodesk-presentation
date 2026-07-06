@@ -1175,7 +1175,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
   const arrowGap = 80;
   const totalWidth = steps.length * boxWidth + (steps.length - 1) * arrowGap;
   const startX = (1920 - totalWidth) / 2;
-  const boxY = 360;
+  const boxY = 460;
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
