@@ -269,7 +269,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     kicker: "ART",
     layout: "editorialPhoto",
-    title: "It's All Experience",
+    title: "It's all experience",
     segment: 4,
     images: [
       { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
@@ -283,7 +283,7 @@ export const slides: Slide[] = [
     kicker: "THE GREAT WIDE OPEN",
     layout: "editorialPhoto",
     mirrored: true,
-    title: "Whether Accidental",
+    title: "It's all experience",
     segment: 4,
     images: [
       { src: sunriseRoadAsset.url, alt: "Sunrise over a misty valley with a lone tree, seen from a quiet farm road", caption: "A QUIET ROAD IN PITTSFORD, NY" },
@@ -296,7 +296,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     kicker: "HUMAN CONNECTION",
     layout: "editorialPhoto",
-    title: "Or intentionally placed",
+    title: "It's all experience",
     segment: 4,
     images: [
       { src: charcuterieAsset.url, alt: "Charcuterie board with champagne in front of a fireplace on Christmas Eve", caption: "A CHRISTMAS EVE, CRAFTED WITH CARE" },
