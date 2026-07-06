@@ -1223,7 +1223,7 @@ function MetricLayout({ slide }: { slide: Slide }) {
         style={{
           left: "50%",
           width: 980,
-          top: 320,
+          top: 280,
           bottom: 280,
           transform: "translateX(-50%)",
           background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
@@ -1277,8 +1277,8 @@ function MetricLayout({ slide }: { slide: Slide }) {
       </div>
 
       {metric.footnote && (
-        <div className="absolute" style={{ left: 410, right: 410, bottom: 80 }}>
-          <div className="font-serif" style={{ fontSize: 34, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
+        <div className="absolute" style={{ left: 410, right: 410, bottom: 60 }}>
+          <div className="font-serif" style={{ fontSize: 38, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
             {metric.footnote}
           </div>
         </div>
