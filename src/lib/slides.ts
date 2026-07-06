@@ -40,6 +40,7 @@ export type Slide = {
   title: string;
   subtitle?: string;
   body?: string;
+  logo?: string;
   items?: { label?: string; title: string; body: string }[];
   quotes?: { text: string; attribution: string }[];
   left?: { title: string; body: string };
