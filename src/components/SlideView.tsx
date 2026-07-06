@@ -79,6 +79,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <HeroQuoteLayout slide={slide} />;
     case "overview":
       return <OverviewLayout slide={slide} />;
+    case "highlight":
+      return <HighlightLayout slide={slide} />;
     default:
       return null;
   }
