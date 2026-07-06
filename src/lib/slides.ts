@@ -5,6 +5,7 @@ import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json"
 import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
+import bowtieCanvasAsset from "@/assets/bowtie-canvas.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
@@ -507,7 +508,7 @@ export const slides: Slide[] = [
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "screenshot",
     title: "Bow-tie canvas",
-    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for bow-tie canvas screenshot" }],
+    images: [{ src: bowtieCanvasAsset.url, alt: "Bow-tie canvas showing causes, prevention controls, risk event, mitigation controls, and consequences" }],
     notes:
       "The first major component is the bow-tie canvas. This helps users visualize the relationships around a central risk event: what could cause it, what controls are in place, what impacts it could create, and how those pieces connect.",
   },
