@@ -92,6 +92,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <WideImageLayout slide={slide} />;
     case "beforeAfter":
       return <BeforeAfterLayout slide={slide} />;
+    case "influence":
+      return <InfluenceLayout slide={slide} />;
     default:
       return null;
   }
