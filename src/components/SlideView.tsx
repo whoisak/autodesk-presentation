@@ -1435,7 +1435,7 @@ function BeforeAfterLayout({ slide }: { slide: Slide }) {
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
       <div
         className="absolute flex flex-col"
-        style={{ left: 120, right: 120, top: 140, bottom: 100, alignItems: "center" }}
+        style={{ left: 120, right: 120, top: 200, bottom: 100, alignItems: "center" }}
       >
         {c.eyebrow && (
           <div
