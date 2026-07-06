@@ -341,7 +341,6 @@ export const slides: Slide[] = [
     id: "ai-prototype-cost",
     section: "Rebuilding the Design Process for AI",
     layout: "metric",
-    kicker: "Testing the approach",
     title: "Prototyping took over 40 hours",
     metric: {
       eyebrow: "Before",
@@ -357,6 +356,7 @@ export const slides: Slide[] = [
     notes:
       "We tested the approach with some of my most technically capable and AI-fluent designers.\n\nThey were the people most likely to succeed, but even they struggled.\n\nGetting access to the repositories was difficult. Local setup required significant engineering support. Designers needed to understand branching, pull requests, repository structure, local servers, and years of accumulated technical complexity.\n\nSeveral designers also had laptops that could not reliably run the engineering environment locally.\n\nA prototype that might have taken a few days in Figma required more than 40 hours to set up and build inside the actual product environment. The workflow was not accelerating design. It was burying designers in overhead.\n\nThat was the point where I had to reassess my own idea.\n\nIt would have been easy to blame adoption, ask the team to try harder, or continue investing because I had already advocated for the approach. Instead, I returned to the outcome I was trying to create.\n\nDesigners did not necessarily need the whole application. They needed to be closer to the parts that made their work accurate and useful: our components, tokens, interaction patterns, documentation, and enough functional behavior to test an experience.\n\nThe failure helped me reframe the opportunity.\n\nHow could we give designers a closer relationship with implementation without requiring them to inherit the complexity of the entire engineering environment?",
   },
+
 
 
 
