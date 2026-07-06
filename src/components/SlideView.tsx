@@ -1472,7 +1472,7 @@ function BeforeAfterLayout({ slide }: { slide: Slide }) {
       </div>
       <div
         className="font-serif"
-        style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--ink)", marginTop: 8 }}
+        style={{ fontSize: 56, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--ink)", marginTop: 8 }}
       >
         {side.title}
       </div>
