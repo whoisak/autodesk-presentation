@@ -1,6 +1,6 @@
 import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json";
-import workflowCompare2xAsset from "@/assets/workflow-compare@2x.png.asset.json";
+import workflowCompare2Asset from "@/assets/workflow-compare-2.png.asset.json";
 import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json";
 import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
