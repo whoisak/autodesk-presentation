@@ -350,27 +350,12 @@ function OverviewLayout({ slide }: { slide: Slide }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: img?.src ? "45% 55%" : "1fr",
+          gridTemplateColumns: img?.src ? "55% 40%" : "1fr",
           gap: 80,
           alignItems: "center",
           height: "100%",
         }}
       >
-        {img?.src && (
-          <div style={{ height: 560 }}>
-            <img
-              src={img.src}
-              alt={img.alt}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-        )}
-
         <div>
           {slide.subtitle && (
             <div
@@ -431,10 +416,26 @@ function OverviewLayout({ slide }: { slide: Slide }) {
             ))}
           </div>
         </div>
+
+        {img?.src && (
+          <div style={{ height: 480 }}>
+            <img
+              src={img.src}
+              alt={img.alt}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
 
 
 function TitleLayout({ slide }: { slide: Slide }) {
