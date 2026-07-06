@@ -100,6 +100,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <ScenarioHeroLayout slide={slide} />;
     case "screenshot":
       return <ScreenshotLayout slide={slide} />;
+    case "titleImage":
+      return <TitleImageLayout slide={slide} />;
     default:
       return null;
   }
