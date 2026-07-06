@@ -630,4 +630,24 @@ That is how I try to lead: I reduce ambiguity through collaboration, protect the
 
 The work succeeded because design helped the team align, not after the strategy was decided, but as the strategy was being formed.`,
   },
+  {
+    id: "conclusion",
+    layout: "thanks",
+    variant: "light",
+    title: "Thank you",
+    subtitle: "Leading from the intersection of customer need, product strategy, technical architecture, and design quality.",
+    notes: `This presentation, at the end of the day, is meant to answer the question “Why am I the best candidate for AutoDesk?” so I’ll close by connecting this story directly to platform leadership.
+
+I have led teams through real customer ambiguity, real delivery pressure, and real technical constraints. That has shaped how I think about platform leadership. To me, platform is not separate from product work. It shows up in the decisions that make product experiences more connected, reusable, and scalable over time.
+
+Scenario Planning is a good example. On the surface, this was a product launch. But underneath it, we were making platform decisions: how teams should reference shared data, how product-specific context should be layered without polluting core objects, and how a Monte Carlo engine could support future financial analysis beyond one workflow.
+
+That is the kind of platform leadership I bring. I know how to identify when a product decision is becoming a system decision. I know how to protect the customer experience while respecting technical reality. And I know how to bring product, engineering, research, and design into alignment when the right answer requires compromise.
+
+Platform design is not only about internal systems or reusable components. It is about making powerful capabilities extensible, coherent, and valuable across many products and many kinds of users.
+
+That is where I believe I can be successful: leading from the intersection of customer need, product strategy, technical architecture, and design quality.
+
+Thank you, and I'm happy to answer any additional questions.`,
+  },
 ];
