@@ -25,7 +25,9 @@ export type SlideLayout =
   | "threePhotos"
   | "editorialPhoto"
   | "summation"
-  | "caseStudyIntro";
+  | "caseStudyIntro"
+  | "heroQuote";
+
 
 export type Slide = {
   id: string;
