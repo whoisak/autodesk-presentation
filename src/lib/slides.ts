@@ -508,7 +508,7 @@ export const slides: Slide[] = [
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "screenshot",
     title: "Bow-tie canvas",
-    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for bow-tie canvas screenshot" }],
+    images: [{ src: bowtieCanvasAsset.url, alt: "Bow-tie canvas showing causes, prevention controls, risk event, mitigation controls, and consequences" }],
     notes:
       "The first major component is the bow-tie canvas. This helps users visualize the relationships around a central risk event: what could cause it, what controls are in place, what impacts it could create, and how those pieces connect.",
   },
