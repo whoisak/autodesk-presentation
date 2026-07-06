@@ -95,7 +95,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "title",
     title: "What Draws Me to Design",
-    reversed: true,
+    variant: "light",
     segment: 1,
     notes: "Let's start with a bit of a deep dive into who I am, and what drives me, and led me to design.",
   },
