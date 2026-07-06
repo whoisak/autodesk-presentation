@@ -158,7 +158,7 @@ export const slides: Slide[] = [
     layout: "editorialPhoto",
     mirrored: true,
     kicker: "The art of bread",
-    title: "I like to bake things",
+    title: "I like to make things",
     segment: 1,
     images: [
       { src: croissantsAsset.url, alt: "Golden croissants on a cooling rack", caption: "A BATCH THAT TOOK THREE DAYS TO LAMINATE" },
@@ -172,7 +172,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "editorialPhoto",
     kicker: "HORTICULTURE",
-    title: "I like to grow things",
+    title: "I like to make things",
     segment: 1,
     images: [
       { src: gardenAsset.url, alt: "Vegetables growing in raised garden beds", caption: "SUMMER HARVEST FROM THE RAISED BEDS" },
