@@ -90,6 +90,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <VisualLayout slide={slide} />;
     case "wideImage":
       return <WideImageLayout slide={slide} />;
+    case "beforeAfter":
+      return <BeforeAfterLayout slide={slide} />;
     default:
       return null;
   }
