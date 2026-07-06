@@ -575,9 +575,7 @@ export const slides: Slide[] = [
     layout: "sideBySide",
     title: "Referencing shared data protected the user experience without overloading the core model.",
     images: [{ src: dataArcAsset.url, alt: "Data architecture diagram showing shared data references" }],
-    notes: `This is where the project became more than a product workflow.
-
-Optro had a long-standing problem with teams working in silos. That created redundant experiences, design system drift, and barriers to data integration across products, which were already major customer complaints.
+    notes: `Optro had a long-standing problem with teams working in silos. That created redundant experiences, design system drift, and barriers to data integration across products, which were already major customer complaints.
 
 I did not want Scenario Planning to repeat that pattern.
 
