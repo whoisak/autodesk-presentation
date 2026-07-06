@@ -760,50 +760,62 @@ function ThreeCardsLayout({ slide }: { slide: Slide }) {
       <Kicker text={slide.kicker} />
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 40,
-          marginTop: 80,
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 80,
+          bottom: 0,
+          display: "flex",
+          alignItems: "center",
         }}
       >
-        {items.map((item, i) => (
-          <div
-            key={i}
-            style={{
-              background: "color-mix(in oklch, var(--cream) 70%, white)",
-              border: "1px solid oklch(0.86 0.02 75)",
-              borderRadius: 20,
-              padding: 48,
-              display: "flex",
-              flexDirection: "column",
-              gap: 20,
-            }}
-          >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: 40,
+            width: "100%",
+          }}
+        >
+          {items.map((item, i) => (
             <div
-              className="font-mono"
+              key={i}
               style={{
-                fontSize: 20,
-                color: "var(--terracotta)",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
+                background: "color-mix(in oklch, var(--cream) 70%, white)",
+                border: "1px solid oklch(0.86 0.02 75)",
+                borderRadius: 20,
+                padding: 48,
+                display: "flex",
+                flexDirection: "column",
+                gap: 20,
               }}
             >
-              {item.label}
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: 20,
+                  color: "var(--terracotta)",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {item.label}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 38,
+                  lineHeight: 1.15,
+                  fontWeight: 500,
+                  letterSpacing: "-0.01em",
+                  color: "var(--ink)",
+                }}
+              >
+                {item.title}
+              </div>
             </div>
-            <div
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: 38,
-                lineHeight: 1.15,
-                fontWeight: 500,
-                letterSpacing: "-0.01em",
-                color: "var(--ink)",
-              }}
-            >
-              {item.title}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
