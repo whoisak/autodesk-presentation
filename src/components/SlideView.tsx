@@ -1278,7 +1278,7 @@ function MetricLayout({ slide }: { slide: Slide }) {
 
       {metric.footnote && (
         <div className="absolute" style={{ left: 410, right: 410, bottom: 120 }}>
-          <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
+          <div className="font-serif" style={{ fontSize: 34, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
             {metric.footnote}
           </div>
         </div>
