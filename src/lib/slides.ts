@@ -393,7 +393,7 @@ export const slides: Slide[] = [
     id: "ai-workflow-compare",
     section: "Rebuilding the Design Process for AI",
     layout: "titleImage",
-    title: "A lighter path forward",
+    title: "",
     images: [{ src: workflowCompare2Asset.url, alt: "Workflow comparison: traditional design vs AI-enabled design" }],
     notes:
       "Claude's skills provided the intelligence around that environment. It could read our component documentation, understand the intended patterns, select appropriate components, build the HTML facsimiles, and compose them into working experiences.\n\nThis was a deliberate technical tradeoff.\n\nWe could have used the actual Ember front-end from the application, but that would have preserved many of the dependencies, hardware requirements, and setup issues that caused the original experiment to fail.\n\nThe lightweight model meant we were not generating production code directly. There would still be a translation step from the prototype into the application.\n\nBut AI coding agents made that translation much less expensive. Once a concept was validated, engineers could direct their coding agents toward a highly realistic prototype rather than interpreting static screens and written specifications.\n\nWe preserved what mattered most: speed, design quality, design-system alignment, and earlier technical conversation.\n\nWe removed what designers did not need: the backend, the local application server, complex dependencies, and most repository-specific knowledge.",
