@@ -88,6 +88,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <MetricLayout slide={slide} />;
     case "visual":
       return <VisualLayout slide={slide} />;
+    case "wideImage":
+      return <WideImageLayout slide={slide} />;
     default:
       return null;
   }
