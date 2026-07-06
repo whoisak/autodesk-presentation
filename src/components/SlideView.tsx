@@ -1183,7 +1183,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
       {img?.src && (
         <div
           className="absolute flex items-center justify-center"
-          style={{ left: 80, right: 80, top: 400, bottom: 40 }}
+          style={{ left: 80, right: 80, top: 440, bottom: 40 }}
         >
           <img
             src={img.src}
