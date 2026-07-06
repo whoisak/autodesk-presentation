@@ -31,7 +31,8 @@ export type SlideLayout =
   | "overview"
   | "highlight"
   | "workflow"
-  | "metric";
+  | "metric"
+  | "visual";
 
 
 
