@@ -82,6 +82,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <OverviewLayout slide={slide} />;
     case "highlight":
       return <HighlightLayout slide={slide} />;
+    case "workflow":
+      return <WorkflowLayout slide={slide} />;
     default:
       return null;
   }
@@ -1156,6 +1158,141 @@ function ThreePhotosLayout({ slide }: { slide: Slide }) {
             slide.title
           )}
         </h1>
+      </div>
+    </div>
+  );
+}
+
+function WorkflowLayout({ slide }: { slide: Slide }) {
+  const steps = slide.workflow ?? [
+    { title: "Iterate in engineering stack", items: ["Shared foundation"] },
+    { title: "Interactive validation", items: ["Pair prompting", "Designers branch", "Improve code"] },
+    { title: "Ship and evolve", items: ["Live product is source of truth"] },
+  ];
+
+  const boxWidth = 440;
+  const boxHeight = 360;
+  const arrowGap = 80;
+  const totalWidth = steps.length * boxWidth + (steps.length - 1) * arrowGap;
+  const startX = (1920 - totalWidth) / 2;
+  const boxY = 540;
+
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+      <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
+        <Kicker text={slide.kicker} />
+        <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500 }}>
+          {slide.title}
+        </h2>
+        {slide.subtitle && (
+          <div className="slide-subtitle" style={{ marginTop: 16, maxWidth: 1200 }}>
+            {slide.subtitle}
+          </div>
+        )}
+      </div>
+
+      {/* Diagram layer */}
+      <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0, pointerEvents: "none" }}>
+        {/* Arrows and feedback loop */}
+        <svg
+          width="1920"
+          height="1080"
+          style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
+        >
+          <defs>
+            <marker id="workflow-arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+              <path d="M0,0 L14,7 L0,14 L3,7 Z" fill="var(--wine)" />
+            </marker>
+          </defs>
+
+          {/* Forward arrows between boxes */}
+          {steps.slice(0, -1).map((_, i) => {
+            const x1 = startX + boxWidth * (i + 1) + arrowGap * i;
+            const x2 = x1 + arrowGap;
+            const y = boxY + boxHeight / 2;
+            return (
+              <line
+                key={`forward-${i}`}
+                x1={x1}
+                y1={y}
+                x2={x2 - 10}
+                y2={y}
+                stroke="var(--wine)"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                markerEnd="url(#workflow-arrow)"
+              />
+            );
+          })}
+
+          {/* Feedback loop: from bottom of last box back to bottom of first box */}
+          <path
+            d={`M ${startX + totalWidth - boxWidth / 2} ${boxY + boxHeight + 24}
+               C ${startX + totalWidth - boxWidth / 2} ${boxY + boxHeight + 100},
+                 ${startX + boxWidth / 2} ${boxY + boxHeight + 100},
+                 ${startX + boxWidth / 2} ${boxY + boxHeight + 24}`}
+            fill="none"
+            stroke="var(--wine)"
+            strokeWidth="3"
+            markerEnd="url(#workflow-arrow)"
+          />
+        </svg>
+
+        {/* Boxes */}
+        {steps.map((step, i) => {
+          const left = startX + i * (boxWidth + arrowGap);
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left,
+                top: boxY,
+                width: boxWidth,
+                height: boxHeight,
+                border: "3px dashed var(--wine)",
+                borderRadius: 24,
+                background: "color-mix(in oklch, var(--wine) 6%, var(--cream))",
+                padding: "40px 36px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                gap: 20,
+              }}
+            >
+              <div className="slide-body-lg" style={{ fontWeight: 500, color: "var(--ink)" }}>
+                {step.title}
+              </div>
+              <ul style={{ margin: 0, paddingLeft: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+                {step.items.map((item, j) => (
+                  <li key={j} className="slide-body" style={{ color: "var(--ink)" }}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+
+        {/* Feedback label */}
+        <div
+          className="font-mono"
+          style={{
+            position: "absolute",
+            left: 960,
+            top: boxY + boxHeight + 68,
+            transform: "translateX(-50%)",
+            fontSize: 22,
+            letterSpacing: "0.08em",
+            color: "var(--wine)",
+            background: "var(--cream)",
+            padding: "4px 16px",
+            borderRadius: 99,
+            border: "1px solid var(--wine)",
+          }}
+        >
+          Design iteration
+        </div>
       </div>
     </div>
   );
