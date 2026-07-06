@@ -28,7 +28,8 @@ export type SlideLayout =
   | "summation"
   | "caseStudyIntro"
   | "heroQuote"
-  | "overview";
+  | "overview"
+  | "highlight";
 
 
 
@@ -303,9 +304,10 @@ export const slides: Slide[] = [
   {
     id: "ai-pressure",
     section: "Rebuilding the Design Process for AI",
-    layout: "prose",
+    layout: "highlight",
+    reversed: true,
     title: "Design caught in between",
-    body: "Design felt pressure to deliver rapidly while remaining accountable for consistency, usability, and accessibility.\n\nProduct managers and engineers moved faster with AI tools, while designers trying the same tools were criticized for mismatched components and missing Figma frames.\n\nDesign was increasingly responding to decisions rather than shaping them. I framed this as more than a tooling issue — design needed a way to keep pace while preserving customer understanding, systems thinking, and design judgment.",
+    body: "We were at a point where the old ways of concepting were a bottleneck and increasingly disconnected from how the product was actually built.",
     notes:
       "This left design caught in between. We felt the pressure to deliver rapidly while remaining beholden to our high design standards for consistency, usability, and accessibility. Our traditional tools, like Figma, still produced high-quality design work, but they were becoming disconnected from where decisions were being made and where the product was being built.\n\nTo complicate matters, designers were also experimenting with these same AI prototyping tools, but unlike product managers, they would receive criticism from engineers when their AI prototypes didn't match their UI components exactly or when they didn't have Figma frames laid out for the team. It was very frustrating.\n\nProduct managers could move faster, but their prototypes often introduced inconsistent patterns, accessibility risks, and ideas that were difficult to implement. Engineers were moving faster because their AI tools were already integrated into the delivery process. Designers felt trapped by their design tools and processes, which were creating distance among them, product managers, and engineers.\n\nThat created an organizational risk for design. We were increasingly responding to decisions rather than shaping them.\n\nI framed this as more than a tooling issue. Design needed a way to keep pace with their pods while continuing to provide the customer understanding, systems thinking, and design judgment that made our involvement valuable.",
   },

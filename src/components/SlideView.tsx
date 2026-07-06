@@ -79,6 +79,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <HeroQuoteLayout slide={slide} />;
     case "overview":
       return <OverviewLayout slide={slide} />;
+    case "highlight":
+      return <HighlightLayout slide={slide} />;
     default:
       return null;
   }
@@ -436,6 +438,37 @@ function OverviewLayout({ slide }: { slide: Slide }) {
 }
 
 
+
+function HighlightLayout({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute flex items-center" style={{ left: 140, right: 140, top: 140, bottom: 140 }}>
+      <div
+        style={{
+          width: 6,
+          height: "70%",
+          minHeight: 320,
+          background: "var(--terracotta)",
+          marginRight: 64,
+          borderRadius: 99,
+          flexShrink: 0,
+        }}
+      />
+      <div style={{ maxWidth: 1450 }}>
+        <div
+          className="slide-title"
+          style={{
+            fontSize: 88,
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+            color: "var(--cream)",
+          }}
+        >
+          {slide.body}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function TitleLayout({ slide }: { slide: Slide }) {
 
