@@ -466,4 +466,13 @@ export const slides: Slide[] = [
     title: "Scenario Planning for Enterprise Risk Teams",
     notes: "Next, I want to walk through a case study about scenario planning for enterprise risk teams.",
   },
+  {
+    id: "scenario-hero",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "scenarioHero",
+    title: "Scenario Planning",
+    subtitle: "Helping risk leaders turn uncertainty into action.",
+    images: [{ src: scenarioPlanningHeroAsset.url, alt: "Scenario planning chart showing P10, P50, and P90 percentile risk values" }],
+    notes: "Scenario Planning. Helping risk leaders turn uncertainty into action.",
+  },
 ];
