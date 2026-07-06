@@ -341,7 +341,7 @@ export const slides: Slide[] = [
     id: "ai-prototype-cost",
     section: "Rebuilding the Design Process for AI",
     layout: "metric",
-    title: "Prototyping took over 40 hours",
+    title: "",
     metric: {
       eyebrow: "FIRST APPROACH",
       title: "Engineering Environment",
