@@ -1,3 +1,4 @@
+import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 
 
