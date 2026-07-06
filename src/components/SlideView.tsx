@@ -458,8 +458,7 @@ function HighlightLayout({ slide }: { slide: Slide }) {
       <div
         style={{
           width: 6,
-          height: "70%",
-          minHeight: 320,
+          height: 220,
           background: "var(--terracotta)",
           marginRight: 64,
           borderRadius: 99,
