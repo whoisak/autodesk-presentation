@@ -5,6 +5,7 @@ import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json"
 import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
+import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -541,5 +542,31 @@ export const slides: Slide[] = [
     images: [{ src: bowtieWireframeAsset.url, alt: "Bow-tie wireframe prototype" }],
     notes:
       "The turning point was a bow-tie prototype.\n\nRather than waiting for certainty to land in my lap, I used the research we already had to create rough wireframes based on a bowtie analysis model. Customers had mentioned this methodology by name, and it had credibility because it was tied to established risk standards. It gave us a defensible starting point.\n\nI was not trying to solidify an approach. I actually wanted to fail fast and learn. I partnered directly with the engineering lead to turn those wireframes into a working prototype because it is much easier for a team to accept or reject something tangible than to keep debating an abstract concept.\n\nAt the same time, I was onboarding a new designer into a difficult situation. I made sure he understood the gaps in our customer knowledge, the project risk, and why I was using design artifacts as a forcing function. This became an important coaching moment. I didn't just hand him the project. I was showing him how design can influence a risk-averse product partner by making the decision smaller, more concrete, and easier to evaluate.\n\nThat prototype changed the conversation. It helped the product manager commit to a direction, gave engineering confidence that we could deliver a more interactive canvas experience, and moved us away from a simpler table-based approach that would not have captured the real value of scenario planning.\n\nFrom there, we had gained our footing. The next challenge was making sure the underlying model could support the experience without creating problems for the broader platform.",
+  },
+  {
+    id: "scenario-data-arc",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "titleImage",
+    title: "Referencing shared data protected the user experience without overloading the core model.",
+    images: [{ src: dataArcAsset.url, alt: "Data architecture diagram showing shared data references" }],
+    notes: `This is where the project became more than a product workflow.
+
+Optro had a long-standing problem with teams working in silos. That created redundant experiences, design system drift, and barriers to data integration across products, which were already major customer complaints.
+
+I did not want Scenario Planning to repeat that pattern.
+
+My position was that users needed to reference core objects that already existed in the system, like risks, issues, and controls. Engineering’s initial concern was real: full integration would create dependencies, overhead, and delivery risk, especially with the conference deadline approaching.
+
+Their first proposal was that, because scenario plans are all hypothetical, users would want to create new hypothetical risks and controls to add to them. But that conflicted with our research. Customers did need to model hypothetical scenarios, but they also expected to reference real objects from their existing risk ecosystem and to create new ones.
+
+When the designer escalated this to me, I worked with engineering leadership to better understand the technical concern. And I realized I had been biasing the conversation by leading with a very loaded term - full integration.
+
+So I reframed the problem: what if the real requirement was not full integration? But instead, the ability for users to reference existing data?
+
+That de-escalated the conflict. Engineering came back with a better approach: a unidirectional sync. Users could reference existing objects, while Scenario Planning could layer its own scenario-specific data on top without polluting the core data model.
+
+That compromise met everyone’s needs. It protected the user experience, reduced engineering risk, kept us on track for delivery, and left the door open for deeper integration later.
+
+A quarter later, another team used the same approach for another new product called Business Continuity. So this was not just a local design decision. It became a reusable pattern for how products across the ecosystem could connect to shared data without creating more fragmentation.`,
   },
 ];
