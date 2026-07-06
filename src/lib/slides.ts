@@ -621,7 +621,7 @@ The workshop helped the team see the engine as a composable analytics capability
       { value: "$240K", label: "New ARR in the following quarter" },
       { value: "$1.4M", label: "Additional cross-sell pipeline by Q1" },
     ],
-    notes: `By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could understand immediately, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
+    notes: `By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could intuitively understand, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
 
 The launch was one of the most talked-about products at the conference. Attendees responded strongly, our Gartner contacts referenced it repeatedly during panels, and it became one of the highest-traffic demos at the Innovation Station kiosks.
 
