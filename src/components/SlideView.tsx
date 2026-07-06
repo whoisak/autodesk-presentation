@@ -96,6 +96,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <InfluenceLayout slide={slide} />;
     case "scenarioHero":
       return <ScenarioHeroLayout slide={slide} />;
+    case "screenshot":
+      return <ScreenshotLayout slide={slide} />;
     default:
       return null;
   }
