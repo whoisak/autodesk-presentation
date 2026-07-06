@@ -756,17 +756,38 @@ function CardsLayout({ slide }: { slide: Slide }) {
 function ThreeCardsLayout({ slide }: { slide: Slide }) {
   const items = slide.items ?? [];
   return (
-    <div className="absolute" style={{ left: 140, right: 140, top: 180, bottom: 140 }}>
+    <div
+      className="absolute"
+      style={{
+        left: 140,
+        right: 140,
+        top: 180,
+        bottom: 140,
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Kicker text={slide.kicker} />
+      {slide.subtitle && (
+        <div
+          style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: 32,
+            lineHeight: 1.25,
+            color: "var(--ink)",
+            marginTop: 24,
+            maxWidth: 1100,
+          }}
+        >
+          {slide.subtitle}
+        </div>
+      )}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          top: 80,
-          bottom: 0,
+          flex: 1,
           display: "flex",
           alignItems: "center",
+          marginTop: 40,
         }}
       >
         <div
