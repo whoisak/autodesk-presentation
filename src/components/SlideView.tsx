@@ -90,6 +90,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <VisualLayout slide={slide} />;
     case "wideImage":
       return <WideImageLayout slide={slide} />;
+    case "beforeAfter":
+      return <BeforeAfterLayout slide={slide} />;
     default:
       return null;
   }
@@ -1338,6 +1340,175 @@ function WideImageLayout({ slide }: { slide: Slide }) {
     </div>
   );
 }
+
+
+function BeforeAfterLayout({ slide }: { slide: Slide }) {
+  const c = slide.comparison;
+  if (!c) return null;
+
+  const Side = ({
+    side,
+    tinted,
+  }: {
+    side: { label: string; title: string; metricLabel: string; value: string; attributes: { label: string; value: string; tone: "bad" | "good" }[] };
+    tinted: boolean;
+  }) => (
+    <div
+      style={{
+        flex: 1,
+        padding: "56px 72px",
+        background: tinted ? "color-mix(in oklch, var(--wine) 8%, transparent)" : "transparent",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <div
+        className="font-mono"
+        style={{ fontSize: 22, letterSpacing: "0.24em", textTransform: "uppercase", color: "var(--wine)" }}
+      >
+        {side.label}
+      </div>
+      <div
+        className="font-serif"
+        style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--ink)", marginTop: 8 }}
+      >
+        {side.title}
+      </div>
+
+      <div
+        className="font-mono"
+        style={{
+          fontSize: 20,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "var(--muted-foreground)",
+          marginTop: 56,
+        }}
+      >
+        {side.metricLabel}
+      </div>
+      <div
+        className="font-serif"
+        style={{ fontSize: 128, lineHeight: 1, letterSpacing: "-0.04em", color: "var(--wine)", marginTop: 8 }}
+      >
+        {side.value}
+      </div>
+
+      <div style={{ height: 1, background: "color-mix(in oklch, var(--wine) 15%, transparent)", marginTop: 56, marginBottom: 32 }} />
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
+        {side.attributes.map((attr, i) => (
+          <div key={i}>
+            <div
+              className="font-mono"
+              style={{
+                fontSize: 18,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "var(--muted-foreground)",
+                marginBottom: 12,
+              }}
+            >
+              {attr.label}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: "50%",
+                  background: attr.tone === "bad" ? "var(--destructive)" : "var(--wine)",
+                  flexShrink: 0,
+                }}
+              />
+              <div className="font-serif" style={{ fontSize: 36, lineHeight: 1.1, color: "var(--ink)" }}>
+                {attr.value}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+      <div
+        className="absolute flex flex-col"
+        style={{ left: 120, right: 120, top: 140, bottom: 100, alignItems: "center" }}
+      >
+        {c.eyebrow && (
+          <div
+            className="font-mono"
+            style={{
+              fontSize: 22,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+              color: "var(--wine)",
+              marginBottom: 32,
+            }}
+          >
+            {c.eyebrow}
+          </div>
+        )}
+
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
+            borderRadius: 28,
+            background: "color-mix(in oklch, var(--wine) 3%, var(--cream))",
+            display: "flex",
+            overflow: "hidden",
+          }}
+        >
+          <Side side={c.before} tinted={false} />
+          <Side side={c.after} tinted={true} />
+
+          <div
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: "50%",
+              transform: "translate(-50%, -50%)",
+              width: 88,
+              height: 88,
+              borderRadius: "50%",
+              background: "var(--cream)",
+              border: "1px solid color-mix(in oklch, var(--wine) 20%, transparent)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "var(--wine)",
+              fontStyle: "italic",
+              fontSize: 28,
+            }}
+            className="font-serif"
+          >
+            vs
+          </div>
+        </div>
+
+        {c.footnote && (
+          <div
+            className="font-serif"
+            style={{
+              marginTop: 40,
+              fontSize: 32,
+              fontStyle: "italic",
+              color: "var(--wine)",
+              textAlign: "center",
+            }}
+          >
+            {c.footnote}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 
 
 
