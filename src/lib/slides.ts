@@ -46,7 +46,8 @@ export type SlideLayout =
   | "influence"
   | "scenarioHero"
   | "screenshot"
-  | "titleImage";
+  | "titleImage"
+  | "sideBySide";
 
 
 
