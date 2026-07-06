@@ -618,6 +618,7 @@ We delivered the first version on time while establishing patterns for shared ri
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "highlight",
     reversed: true,
+    title: "Good design management creates the conditions for alignment.",
     body: "Good design management creates the conditions for teams to see misalignment sooner, drive toward conclusions, and rally around a shared north star.",
     notes: `What this project reinforced for me is that design leadership is not just about producing the right experience. It is about creating the conditions for a team to make better decisions faster.
 
