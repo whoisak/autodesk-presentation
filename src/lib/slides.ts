@@ -530,7 +530,7 @@ export const slides: Slide[] = [
     title: "Monte Carlo analysis",
     images: [{ src: scenarioResponsePlan34Asset.url, alt: "Response action plan showing remediation tasks, owners, due dates, and costs for a tariff scenario" }],
     notes:
-      "Once those relationships are defined, users can run a Monte Carlo analysis to understand the likelihood of different outcomes. If financial data is included, the analysis can estimate the potential dollar impact rather than treating risk as purely qualitative.",
+      "Once users understand their exposure, they can create a mitigation plan to reduce the likelihood or impact of the scenario. This is where the workflow shifts from analysis to decision-making: what should we do, how much will it cost, and how much risk remains?",
   },
   {
     id: "scenario-market-signal",
