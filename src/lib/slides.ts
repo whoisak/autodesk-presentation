@@ -11,6 +11,7 @@ import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.jso
 import monteCarloAnalysis33Asset from "@/assets/monte-carlo-analysis-33.png.asset.json";
 import scenarioResponsePlan34Asset from "@/assets/scenario-response-plan-34.png.asset.json";
 import lessonsLearnedFoundationAsset from "@/assets/lessons-learned-foundation.png.asset.json";
+import girlThinkingAsset from "@/assets/girl-thinking.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -95,6 +96,7 @@ export type Slide = {
   notes: string;
   anchor?: number;
   segment?: number;
+  centered?: boolean;
 };
 
 export function slideBg(slide?: { reversed?: boolean; variant?: "cream" | "wine" | "light" } | null) {
