@@ -62,6 +62,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <ProseLayout slide={slide} />;
     case "cards":
       return <CardsLayout slide={slide} />;
+    case "threeCards":
+      return <ThreeCardsLayout slide={slide} />;
     case "quotes":
       return <QuotesLayout slide={slide} />;
     case "twoColumn":
