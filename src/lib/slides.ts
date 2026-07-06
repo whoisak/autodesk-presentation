@@ -1,3 +1,4 @@
+import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 
 
@@ -54,7 +55,6 @@ export type Slide = {
   reversed?: boolean;
   mirrored?: boolean;
   lines?: string[];
-  workflow?: { title: string; items: string[] }[];
   notes: string;
   anchor?: number;
   segment?: number;
@@ -324,11 +324,7 @@ export const slides: Slide[] = [
     kicker: "Original hypothesis",
     title: "Move designers into the engineering environment",
     subtitle: "I believed this could improve several parts of the process at once.",
-    workflow: [
-      { title: "Iterate in engineering stack", items: ["Shared foundation"] },
-      { title: "Interactive validation", items: ["Pair prompting", "Designers branch", "Improve code"] },
-      { title: "Ship and evolve", items: ["Live product is source of truth"] },
-    ],
+    images: [{ src: workflowAsset.url, alt: "Expected workflow diagram showing three design-to-ship stages with a design iteration feedback loop" }],
     notes:
       "My original bet was straightforward: move designers into the engineering environment.\n\nIf designers could work inside the real repositories, they could use the actual Luna components, experience technical constraints directly, and create concepts that were already close to implementation.\n\nInstead of producing pixels that engineers later translated, designers could build something real while they were still exploring.\n\nI believed this could improve several parts of the process at once.\n\nDesigners could explore deeper interactions rather than static screens. Engineers could evaluate the feasibility earlier. Product managers could react to something concrete. Customer research could test a more realistic experience. The design system would become the source of truth instead of something we tried to reproduce manually.\n\nI was careful about how I positioned this with the team. The goal was not to turn designers into engineers.\n\nThe goal was to bring design judgment into the environment where the product was being created. AI would absorb more of the technical execution while designers continued to focus on customer needs, interaction models, product coherence, and quality.\n\nIt was an ambitious bet, and strategically, I still believe it's a north star.\n\nOperationally, however, I had underestimated how much friction stood between designers and the real application.",
   },
