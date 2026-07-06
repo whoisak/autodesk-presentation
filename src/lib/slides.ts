@@ -591,4 +591,26 @@ The workshop helped the team see the engine as a composable analytics capability
 
 So the leadership move here was subtle but important. We shaped the first implementation so it could serve Scenario Planning now, while preserving the ability for future teams to use the same analytics foundation in very different contexts.`,
   },
+  {
+    id: "scenario-impact",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "stats",
+    title: "Delivered on time, with measurable business impact.",
+    stats: [
+      { value: "#1", label: "Most-requested demo at the Q3 Connected Risk Conference" },
+      { value: "$240K", label: "New ARR in the following quarter" },
+      { value: "$1.4M", label: "Additional cross-sell pipeline by Q1" },
+    ],
+    notes: `Those platform decisions did not slow the project down. They helped us deliver a stronger product on time.
+
+By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could understand immediately, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
+
+My contribution was creating the conditions for that outcome: framing the opportunity, backfilling and onboarding design through a difficult transition, using the bow-tie prototype to get the team unstuck, and negotiating a data model compromise.
+
+The launch was one of the most talked-about products at the conference. Attendees responded strongly, our Gartner contacts referenced it repeatedly during panels, and it became one of the highest-traffic demos at the Innovation Station kiosks.
+
+The business impact followed. In the next quarter, Scenario Planning booked $240K in new ARR and contributed to $1.4M in additional cross-sell pipeline by Q1.
+
+We delivered the first version on time while establishing patterns for shared risk data and financial forecasting that could support future products.`,
+  },
 ];
