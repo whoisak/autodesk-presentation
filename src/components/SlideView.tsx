@@ -458,7 +458,7 @@ function HighlightLayout({ slide }: { slide: Slide }) {
         <div
           className="slide-title"
           style={{
-            fontSize: 88,
+            fontSize: 66,
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
             color: "var(--cream)",
