@@ -1583,6 +1583,79 @@ function InfluenceLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function ScenarioHeroLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+      <div
+        className="absolute"
+        style={{
+          left: 140,
+          right: 140,
+          top: 160,
+          bottom: 140,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 80,
+          alignItems: "center",
+        }}
+      >
+        <div>
+          <h2 className="slide-title" style={{ maxWidth: 750, lineHeight: 1.05 }}>
+            {slide.title}
+          </h2>
+          {slide.subtitle && (
+            <div
+              className="slide-subtitle"
+              style={{
+                marginTop: 40,
+                maxWidth: 700,
+                color: "var(--wine)",
+                fontStyle: "italic",
+              }}
+            >
+              {slide.subtitle}
+            </div>
+          )}
+        </div>
+
+        {img?.src && (
+          <div
+            style={{
+              height: "100%",
+              maxHeight: 760,
+              borderRadius: 28,
+              background: "linear-gradient(145deg, color-mix(in oklch, var(--wine) 85%, black), var(--wine))",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 48,
+              overflow: "hidden",
+            }}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
 
 
 
