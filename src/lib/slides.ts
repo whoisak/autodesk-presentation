@@ -624,8 +624,6 @@ So the leadership move here was subtle but important. We shaped the first implem
     ],
     notes: `By the time Scenario Planning launched at Audit&Beyond, we had done more than ship a new workflow. We had created a bow-tie experience customers could understand immediately, a data model pattern that connected to the broader risk ecosystem, and a Monte Carlo foundation that future teams could build on.
 
-My contribution was creating the conditions for that outcome: framing the opportunity, backfilling and onboarding design through a difficult transition, using the bow-tie prototype to get the team unstuck, and negotiating a data model compromise.
-
 The launch was one of the most talked-about products at the conference. Attendees responded strongly, our Gartner contacts referenced it repeatedly during panels, and it became one of the highest-traffic demos at the Innovation Station kiosks.
 
 The business impact followed. In the next quarter, Scenario Planning booked $240K in new ARR and contributed to $1.4M in additional cross-sell pipeline by Q1.
