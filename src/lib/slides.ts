@@ -10,6 +10,7 @@ import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import monteCarloAnalysis33Asset from "@/assets/monte-carlo-analysis-33.png.asset.json";
 import scenarioResponsePlan34Asset from "@/assets/scenario-response-plan-34.png.asset.json";
+import lessonsLearnedFoundationAsset from "@/assets/lessons-learned-foundation.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
