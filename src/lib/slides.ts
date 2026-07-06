@@ -385,4 +385,36 @@ export const slides: Slide[] = [
     notes:
       "The tool also changed the workflow around the design.\n\nIn the traditional model, a designer created screens in Figma, documented the intended behavior, handed the work to engineering, and then worked through the differences between the design and the implementation.\n\nEvery transition introduced interpretation.\n\nIn the new model, a designer could use Claude to generate a working experience from our documented components and patterns. The designer and product manager could explore it together. We could test it with customers. Engineers could review the actual behavior, identify constraints, and estimate the work before implementation began.\n\nThe prototype became a shared object for the entire pod rather than a design artifact handed from one function to another.\n\nMy role was to prove that this model was feasible without making myself the permanent owner of the solution.\n\nI built enough of the initial concept to demonstrate the opportunity. I then handed the tool to one of my designers to develop, test, and improve as a real internal product.\n\nMy job shifted from builder to sponsor-and-coach. I set the direction, removed organizational barriers, created opportunities for testing, and helped the designer prioritize team feedback and focus on the goal. It was the first step toward shared ownership that would drive the success of adoption.",
   },
+  {
+    id: "ai-results",
+    section: "Rebuilding the Design Process for AI",
+    layout: "beforeAfter",
+    title: "Results",
+    comparison: {
+      eyebrow: "By the numbers",
+      before: {
+        label: "Before",
+        title: "Engineering Environment",
+        metricLabel: "Time to first prototype",
+        value: "40+ hrs",
+        attributes: [
+          { label: "Friction", value: "High", tone: "bad" },
+          { label: "Learning curve", value: "Extreme", tone: "bad" },
+        ],
+      },
+      after: {
+        label: "After",
+        title: "Claude Design Tool",
+        metricLabel: "Time to first prototype",
+        value: "~1 hr",
+        attributes: [
+          { label: "Friction", value: "Low", tone: "good" },
+          { label: "Learning curve", value: "Low", tone: "good" },
+        ],
+      },
+      footnote: "~40× faster from idea to working prototype",
+    },
+    notes:
+      "The most visible outcome was speed.\n\nA prototype that required more than 40 hours in the application environment could now be created in about one hour. Work that often took a day or more in Figma could be explored much more quickly, especially when the experience involved complex behavior.\n\nThat speed gave designers room to diverge.\n\nInstead of investing most of their available time in a single polished direction, they could explore multiple approaches, compare them, and bring stronger options to product discussions.\n\nThe prototypes also improved collaboration with engineering. Engineers could interact with the proposed behavior, identify technical constraints earlier, and enter scoping conversations with concrete details rather than relying on static layouts.\n\nBecause the prototypes were deeply functional, we could test more complete workflows with customers. That led to richer feedback and greater confidence in the decisions we made before implementation.\n\nThe tool also improved design-system compliance. Claude handled many routine components and pattern decisions automatically, so designers were more likely to begin from an approved pattern. Departing from the system became a conscious design decision rather than an accidental inconsistency.\n\nThat also supported accessibility. Greater use of our approved components increased alignment with our WCAG requirements, which mattered directly to strategic enterprise customers.\n\nOne of my favorite achievements is within 2 weeks of what I'd call full GA across the entirety of the UX organization, Figma Make activity went to zero.\n\nBut, most importantly, design was again able to keep pace with delivery without sacrificing the qualities that make the design discipline valuable.",
+  },
 ];
