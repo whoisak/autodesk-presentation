@@ -41,7 +41,8 @@ export type SlideLayout =
   | "wideImage"
   | "beforeAfter"
   | "influence"
-  | "scenarioHero";
+  | "scenarioHero"
+  | "screenshot";
 
 
 
