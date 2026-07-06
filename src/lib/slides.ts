@@ -1,7 +1,6 @@
 import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
-
-
+import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
 import gardenAsset from "@/assets/garden.jpg.asset.json";
 import ramekinsAsset from "@/assets/ramekins.jpg.asset.json";
