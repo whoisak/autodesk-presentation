@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 function DeckPage() {
   const total = slides.length;
-  const { index, setIndex, next, prev } = useDeckSync(total);
+  const { index, setIndex, next, prev, sync } = useDeckSync(total);
   const [presenting, setPresenting] = useState(false);
   const [popout, setPopout] = useState<Window | null>(null);
   const [focusView, setFocusView] = useState(false);
@@ -50,7 +50,10 @@ function DeckPage() {
   }, [presenting, focusView, next, prev]);
 
   function openPopout() {
-    if (popout && !popout.closed) { popout.focus(); return; }
+    // Ensure the current slide index is persisted before the popout mounts,
+    // and re-broadcast so an already-open window snaps to the current slide.
+    sync();
+    if (popout && !popout.closed) { popout.focus(); sync(); return; }
     const maxW = Math.min(window.screen.availWidth, 1920);
     const maxH = Math.min(window.screen.availHeight, 1080);
     // keep the window at a 16:9 ratio so the slide fills it without distortion
@@ -65,6 +68,9 @@ function DeckPage() {
       `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=no,status=no,toolbar=no,menubar=no,location=no`
     );
     setPopout(w);
+    // Re-broadcast after the popout has had a chance to mount its listener.
+    window.setTimeout(sync, 400);
+    window.setTimeout(sync, 1200);
   }
 
   if (presenting) {

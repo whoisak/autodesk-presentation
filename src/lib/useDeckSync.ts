@@ -64,7 +64,13 @@ export function useDeckSync(total: number) {
 
   const next = useCallback(() => setIndex((i) => i + 1), [setIndex]);
   const prev = useCallback(() => setIndex((i) => i - 1), [setIndex]);
+  const sync = useCallback(() => {
+    setIndexState((current) => {
+      broadcast(current);
+      return current;
+    });
+  }, [broadcast]);
 
-  return { index, setIndex, next, prev };
+  return { index, setIndex, next, prev, sync };
 }
 
