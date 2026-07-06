@@ -522,6 +522,7 @@ export const slides: Slide[] = [
     layout: "threeCards",
     kicker: "my role",
     title: "My role",
+    subtitle: "I connected research, product strategy, engineering constraints, and delivery realities.",
     items: [
       { label: "Strategy", title: "Created the conditions for the team to move from indecision to execution.", body: "" },
       { label: "Execution", title: "Worked hands-on with the PM, lead engineer, and UX researcher.", body: "" },
