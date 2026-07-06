@@ -6,6 +6,7 @@ import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
+import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
