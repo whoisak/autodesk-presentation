@@ -193,7 +193,7 @@ export const slides: Slide[] = [
       { src: ramekinsAsset.url, alt: "Two ramekins with a red 3D-printed stacking ring", caption: "RAMEKINS THAT NO LONGER WOBBLE" },
     ],
     notes:
-      "I'm also wired to solve problems. And Fusion360 and my 3d printer are my tools of choice. I had these ramekins that stacked poorly and wobbled. \n\n\nThere are probably millions of wobbly ramekins in the world, but mine don't wobble anymore.",
+      "I'm also wired to solve problems. And Fusion360 and my 3d printer are my tools of choice. I had these ramekins that stacked poorly and wobbled. \n\nThere are probably millions of wobbly ramekins in the world, but mine don't wobble anymore.",
   },
   {
     id: "no-problems-faucet",
