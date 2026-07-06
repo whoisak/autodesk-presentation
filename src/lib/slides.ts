@@ -1,6 +1,6 @@
-import heroAsset from "@/assets/presentation_hero.png.asset.json";
 import heroAsset from "@/assets/presentation_hero_2.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
+
 
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
 import gardenAsset from "@/assets/garden.jpg.asset.json";
