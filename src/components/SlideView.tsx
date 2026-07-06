@@ -1209,7 +1209,7 @@ function MetricLayout({ slide }: { slide: Slide }) {
 
   return (
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
-      <div className="absolute" style={{ left: 140, right: 140, top: 160, bottom: 140 }}>
+      <div className="absolute" style={{ left: 140, right: 140, top: 160 }}>
         <Kicker text={slide.kicker} />
         <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500, fontSize: 76, lineHeight: 1.05 }}>
           {slide.title}
@@ -1219,50 +1219,51 @@ function MetricLayout({ slide }: { slide: Slide }) {
       <div
         className="absolute flex flex-col"
         style={{
-          left: 220,
-          right: 220,
+          left: "50%",
+          width: 1100,
           top: 320,
-          bottom: 160,
-          background: "color-mix(in oklch, var(--wine) 6%, var(--cream))",
-          border: "1px solid color-mix(in oklch, var(--wine) 14%, transparent)",
-          borderRadius: 28,
-          padding: "64px 80px",
+          bottom: 260,
+          transform: "translateX(-50%)",
+          background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
+          border: "1px solid color-mix(in oklch, var(--wine) 10%, transparent)",
+          borderRadius: 24,
+          padding: "40px 56px",
         }}
       >
-        <div className="font-mono" style={{ fontSize: 22, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--wine)" }}>
+        <div className="font-mono" style={{ fontSize: 16, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--wine)" }}>
           {metric.eyebrow}
         </div>
-        <div className="slide-title" style={{ fontSize: 72, lineHeight: 1.05, marginTop: 12 }}>
+        <div className="slide-title" style={{ fontSize: 54, lineHeight: 1.05, marginTop: 10 }}>
           {metric.title}
         </div>
 
-        <div className="font-mono" style={{ fontSize: 22, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginTop: 56 }}>
+        <div className="font-mono" style={{ fontSize: 18, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginTop: 36 }}>
           {metric.label}
         </div>
-        <div className="font-serif" style={{ fontSize: 144, lineHeight: 1, letterSpacing: "-0.04em", color: "var(--wine)", marginTop: 8 }}>
+        <div className="font-serif" style={{ fontSize: 110, lineHeight: 1, letterSpacing: "-0.04em", color: "var(--wine)", marginTop: 8 }}>
           {metric.value}
         </div>
 
         {metric.attributes && metric.attributes.length > 0 && (
           <>
-            <div style={{ height: 1, background: "color-mix(in oklch, var(--wine) 14%, transparent)", marginTop: 48, marginBottom: 40 }} />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
+            <div style={{ height: 1, background: "color-mix(in oklch, var(--wine) 12%, transparent)", marginTop: 32, marginBottom: 24 }} />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
               {metric.attributes.map((attr, i) => (
                 <div key={i}>
-                  <div className="font-mono" style={{ fontSize: 20, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginBottom: 12 }}>
+                  <div className="font-mono" style={{ fontSize: 16, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted-foreground)", marginBottom: 8 }}>
                     {attr.label}
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <span
                       style={{
-                        width: 14,
-                        height: 14,
+                        width: 12,
+                        height: 12,
                         borderRadius: "50%",
                         background: attr.tone === "bad" ? "var(--destructive)" : "var(--wine)",
                         flexShrink: 0,
                       }}
                     />
-                    <div className="font-serif" style={{ fontSize: 44, lineHeight: 1.1, color: "var(--ink)" }}>
+                    <div className="font-serif" style={{ fontSize: 34, lineHeight: 1.1, color: "var(--ink)" }}>
                       {attr.value}
                     </div>
                   </div>
@@ -1271,16 +1272,17 @@ function MetricLayout({ slide }: { slide: Slide }) {
             </div>
           </>
         )}
-
-        {metric.footnote && (
-          <div style={{ marginTop: "auto", paddingTop: 40 }}>
-            <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
-              {metric.footnote}
-            </div>
-          </div>
-        )}
       </div>
+
+      {metric.footnote && (
+        <div className="absolute" style={{ left: 410, right: 410, bottom: 120 }}>
+          <div className="font-serif" style={{ fontSize: 28, lineHeight: 1.4, color: "var(--wine)", fontStyle: "italic" }}>
+            {metric.footnote}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
 
