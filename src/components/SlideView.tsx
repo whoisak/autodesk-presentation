@@ -1170,7 +1170,7 @@ function WorkflowLayout({ slide }: { slide: Slide }) {
     <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
       <div className="absolute" style={{ left: 140, right: 140, top: 150, bottom: 140 }}>
         <Kicker text={slide.kicker} />
-        <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500 }}>
+        <h2 className="slide-title" style={{ marginTop: 20, maxWidth: 1500, fontSize: 72, lineHeight: 1.05 }}>
           {slide.title}
         </h2>
         {slide.subtitle && (
