@@ -55,7 +55,6 @@ export type Slide = {
   reversed?: boolean;
   mirrored?: boolean;
   lines?: string[];
-  workflow?: { title: string; items: string[] }[];
   notes: string;
   anchor?: number;
   segment?: number;
