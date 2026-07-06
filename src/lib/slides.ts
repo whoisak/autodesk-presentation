@@ -31,7 +31,8 @@ export type SlideLayout =
   | "heroQuote"
   | "overview"
   | "highlight"
-  | "workflow";
+  | "workflow"
+  | "metric";
 
 
 
