@@ -481,7 +481,7 @@ export const slides: Slide[] = [
     layout: "visual",
     title: "Intermission",
     images: [{ src: intermissionAsset.url, alt: "Coffee cup and pause symbol illustration" }],
-    notes: "Take a breath and open the floor for questions before we move into the Scenario Planning case study.",
+    notes: "Let me take a breadth. How are we doing, are there any questions I can answer so far? Alright moving on.",
   },
   {
     id: "scenario-title",
