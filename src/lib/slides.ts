@@ -8,6 +8,7 @@ import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
 import bowtieCanvasAsset from "@/assets/bowtie-canvas.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
+import monteCarloAnalysis33Asset from "@/assets/monte-carlo-analysis-33.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -517,7 +518,7 @@ export const slides: Slide[] = [
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "screenshot",
     title: "Monte Carlo analysis",
-    images: [{ src: screenshotPlaceholderAsset.url, alt: "Placeholder for Monte Carlo analysis screenshot" }],
+    images: [{ src: monteCarloAnalysis33Asset.url, alt: "Monte Carlo analysis showing frequency distribution, cumulative probability, and confidence percentiles for risk impact" }],
     notes:
       "Once those relationships are defined, users can run a Monte Carlo analysis to understand the likelihood of different outcomes. If financial data is included, the analysis can estimate the potential dollar impact rather than treating risk as purely qualitative.",
   },
