@@ -1602,17 +1602,18 @@ function ScenarioHeroLayout({ slide }: { slide: Slide }) {
         }}
       >
         <div>
-          <h2 className="slide-title" style={{ maxWidth: 750, lineHeight: 1.05 }}>
+          <h2 className="slide-title" style={{ maxWidth: 750, lineHeight: 1.05, marginBottom: 40 }}>
             {slide.title}
           </h2>
           {slide.subtitle && (
             <div
-              className="slide-subtitle"
+              className="slide-body"
               style={{
-                marginTop: 40,
-                maxWidth: 700,
+                maxWidth: 800,
                 color: "var(--wine)",
-                fontStyle: "italic",
+                whiteSpace: "pre-wrap",
+                fontSize: 26,
+                lineHeight: 1.5,
               }}
             >
               {slide.subtitle}
