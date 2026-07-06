@@ -613,4 +613,21 @@ The business impact followed. In the next quarter, Scenario Planning booked $240
 
 We delivered the first version on time while establishing patterns for shared risk data and financial forecasting that could support future products.`,
   },
+  {
+    id: "scenario-leadership-insight",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "highlight",
+    reversed: true,
+    title: "Good design management creates the conditions for alignment.",
+    body: "Good design management creates the conditions for teams to see misalignment sooner, drive toward conclusions, and rally around a shared north star.",
+    notes: `What this project reinforced for me is that design leadership is not just about producing the right experience. It is about creating the conditions for a team to make better decisions faster.
+
+In this project, that meant stepping in when ambiguity was slowing everyone down. It meant using design artifacts to help a risk-averse product partner commit to a direction. It meant coaching a new designer through a difficult transition while modeling how design can influence cross-functional alignment.
+
+It also meant knowing when to push and when to compromise. I pushed for connected customer data because the user experience required it. But I also listened when engineering showed me that full integration would create too much risk. The better answer came from reframing the problem together.
+
+That is how I try to lead: I reduce ambiguity through collaboration, protect the customer experience, respect technical reality, and keep the team moving.
+
+The work succeeded because design helped the team align, not after the strategy was decided, but as the strategy was being formed.`,
+  },
 ];
