@@ -341,7 +341,76 @@ function Kicker({ text }: { text?: string }) {
   return <div className="slide-kicker">{text}</div>;
 }
 
+function OverviewLayout({ slide }: { slide: Slide }) {
+  const items = slide.items ?? [];
+  return (
+    <div className="absolute flex flex-col" style={{ left: 140, right: 140, top: 170, bottom: 140 }}>
+      <h2 className="slide-title" style={{ maxWidth: 1500, marginBottom: 32 }}>
+        {slide.title}
+      </h2>
+      {slide.subtitle && (
+        <div
+          className="slide-subtitle"
+          style={{
+            maxWidth: 1400,
+            marginBottom: 96,
+            color: "var(--wine)",
+            fontFamily: "var(--font-serif)",
+            fontStyle: "italic",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          {slide.subtitle}
+        </div>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 48 }}>
+        {items.map((item, i) => (
+          <div
+            key={i}
+            style={{
+              borderTop: "4px solid var(--wine)",
+              paddingTop: 36,
+            }}
+          >
+            <div
+              className="font-mono"
+              style={{
+                fontSize: 20,
+                letterSpacing: "0.12em",
+                color: "var(--muted-foreground)",
+                textTransform: "uppercase",
+                marginBottom: 20,
+              }}
+            >
+              {item.label}
+            </div>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: 54,
+                lineHeight: 1.05,
+                letterSpacing: "-0.03em",
+                fontWeight: 500,
+                color: "var(--ink)",
+                marginBottom: 16,
+              }}
+            >
+              {item.title}
+            </div>
+            {item.body && (
+              <div className="slide-body" style={{ color: "var(--muted-foreground)" }}>
+                {item.body}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function TitleLayout({ slide }: { slide: Slide }) {
+
   return (
     <div
       className="absolute flex flex-col justify-center"
