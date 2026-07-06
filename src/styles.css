@@ -116,6 +116,9 @@
   --slide-bg-wine:
     radial-gradient(ellipse 90% 70% at 50% 40%, oklch(0.42 0.11 8) 0%, transparent 70%),
     radial-gradient(ellipse 120% 100% at 50% 100%, oklch(0.24 0.07 8) 0%, oklch(0.32 0.09 8) 100%);
+  --slide-bg-light:
+    radial-gradient(ellipse 120% 100% at 30% 0%, oklch(0.99 0.005 80) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 80% at 80% 100%, oklch(0.96 0.01 85) 0%, oklch(0.985 0.005 80) 100%);
 }
 
 /* Reversed-out slide: dark wine gradient, cream typography. */

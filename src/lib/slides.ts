@@ -42,6 +42,7 @@ export type Slide = {
   subtitle?: string;
   body?: string;
   logo?: string;
+  variant?: "cream" | "wine" | "light";
   items?: { label?: string; title: string; body: string }[];
   quotes?: { text: string; attribution: string }[];
   left?: { title: string; body: string };
@@ -57,9 +58,11 @@ export type Slide = {
   segment?: number;
 };
 
-export function slideBg(slide?: { reversed?: boolean } | null) {
+export function slideBg(slide?: { reversed?: boolean; variant?: "cream" | "wine" | "light" } | null) {
   if (!slide) return "var(--slide-bg-cream)";
-  return slide.reversed ? "var(--slide-bg-wine)" : "var(--slide-bg-cream)";
+  if (slide.variant === "light") return "var(--slide-bg-light)";
+  if (slide.variant === "wine" || slide.reversed) return "var(--slide-bg-wine)";
+  return "var(--slide-bg-cream)";
 }
 
 export const slides: Slide[] = [
@@ -92,7 +95,7 @@ export const slides: Slide[] = [
     section: "What Draws Me to Design",
     layout: "title",
     title: "What Draws Me to Design",
-    reversed: true,
+    variant: "light",
     segment: 1,
     notes: "Let's start with a bit of a deep dive into who I am, and what drives me, and led me to design.",
   },
@@ -283,7 +286,7 @@ export const slides: Slide[] = [
     section: "Rebuilding the Design Process for AI",
     layout: "title",
     title: "Rebuilding the Design Process for AI",
-    reversed: true,
+    variant: "light",
     notes: "Next, I want to walk through a case study where we rebuilt the design process around AI tooling.",
   },
   {
