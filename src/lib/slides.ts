@@ -5,6 +5,7 @@ import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json"
 import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
 import screenshotPlaceholderAsset from "@/assets/screenshot-placeholder.png.asset.json";
 import bowtieWireframeAsset from "@/assets/bow-tie-wireframe.png.asset.json";
+import bowtieCanvasAsset from "@/assets/bowtie-canvas.png.asset.json";
 import dataArcAsset from "@/assets/data-arc.png.asset.json";
 import monteCarloAnalysisAsset from "@/assets/monte-carlo-analysis.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
