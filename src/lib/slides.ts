@@ -1,3 +1,4 @@
+import heroAsset from "@/assets/presentation_hero.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
 import gardenAsset from "@/assets/garden.jpg.asset.json";
@@ -10,6 +11,7 @@ import raceAsset from "@/assets/race.jpg.asset.json";
 import wingedVictoryAsset from "@/assets/winged-victory.jpg.asset.json";
 import sunriseRoadAsset from "@/assets/sunrise-road.jpg.asset.json";
 import charcuterieAsset from "@/assets/charcuterie.jpg.asset.json";
+
 
 export type SlideLayout =
   | "title"
