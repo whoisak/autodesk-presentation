@@ -1312,6 +1312,31 @@ function VisualLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function WideImageLayout({ slide }: { slide: Slide }) {
+  const img = slide.images?.[0];
+
+  return (
+    <div className="absolute flex flex-col" style={{ left: 0, right: 0, top: 0, bottom: 0, alignItems: "center" }}>
+      <div style={{ width: "100%", padding: "140px 140px 0", textAlign: "center" }}>
+        <h2 className="slide-title" style={{ fontSize: 76, lineHeight: 1.05 }}>
+          {slide.title}
+        </h2>
+      </div>
+
+      {img?.src && (
+        <div style={{ flex: 1, width: "100%", padding: "40px 80px 100px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <img
+            src={img.src}
+            alt={img.alt}
+            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 
 
 
