@@ -70,6 +70,7 @@ export type Slide = {
     after: { label: string; title: string; metricLabel: string; value: string; attributes: { label: string; value: string; tone: "bad" | "good" }[] };
     footnote?: string;
   };
+  constituents?: string[];
   images?: { src?: string; alt: string; caption?: string; tag?: string }[];
   footer?: string;
   reversed?: boolean;
