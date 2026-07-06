@@ -5,6 +5,8 @@ import { ScaledSlide } from "@/components/ScaledSlide";
 import { SlideView } from "@/components/SlideView";
 import { SlideTransition } from "@/components/SlideTransition";
 import { useDeckSync } from "@/lib/useDeckSync";
+import { usePointerSync } from "@/lib/usePointerSync";
+import { PointerPings } from "@/components/PointerPings";
 
 function isTextEntryTarget(target: EventTarget | null) {
   const el = target as HTMLElement | null;
@@ -341,6 +343,14 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
   const startRef = useRef<number>(Date.now());
   const [elapsed, setElapsed] = useState("0:00");
   const scriptRef = useRef<HTMLDivElement>(null);
+  const { pings, sendPing } = usePointerSync();
+
+  const handleSlideClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    sendPing(x, y);
+  };
 
   useEffect(() => {
     if (scriptRef.current) scriptRef.current.scrollTop = 0;
@@ -411,10 +421,15 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
           <div className="font-mono text-xs" style={{ color: "var(--wine)", letterSpacing: "0.1em" }}>
             NOW SHOWING
           </div>
-          <div className="relative overflow-hidden rounded-lg flex-1" style={{ background: slideBg(current), border: "1px solid oklch(0.88 0.02 75)" }}>
+          <div
+            onClick={handleSlideClick}
+            className="relative overflow-hidden rounded-lg flex-1 cursor-crosshair"
+            style={{ background: slideBg(current), border: "1px solid oklch(0.88 0.02 75)" }}
+          >
             <ScaledSlide>
               <SlideView slide={current} index={index} total={total} />
             </ScaledSlide>
+            <PointerPings pings={pings} />
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-4 items-stretch" style={{ height: 180 }}>
             <div className="flex flex-col justify-between">
