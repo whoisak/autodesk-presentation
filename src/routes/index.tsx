@@ -473,7 +473,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
 
         {/* Right: script */}
         <div className="flex flex-col border-l min-h-0" style={{ borderColor: "oklch(0.88 0.02 75)" }}>
-          <div className="px-6 pt-3 pb-2">
+          <div className="px-6 pt-3 pb-2 border-b" style={{ borderColor: "oklch(0.88 0.02 75)" }}>
             <div className="font-mono text-xs mb-1" style={{ color: "var(--wine)", letterSpacing: "0.1em" }}>
               SCRIPT
             </div>
