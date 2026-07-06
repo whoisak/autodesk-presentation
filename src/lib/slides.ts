@@ -628,7 +628,7 @@ The launch was one of the most talked-about products at the conference. Attendee
 
 The business impact followed. In the next quarter, Scenario Planning booked $240K in new ARR and contributed to $1.4M in additional cross-sell pipeline by Q1.
 
-We delivered the first version on time while establishing patterns for shared risk data and financial forecasting that could support future products.`,
+We delivered a GA product launch on time while establishing patterns for shared risk data and financial forecasting that could support future products.`,
   },
   {
     id: "scenario-leadership-insight",
