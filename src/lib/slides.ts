@@ -356,8 +356,14 @@ export const slides: Slide[] = [
     notes:
       "We tested the approach with some of my most technically capable and AI-fluent designers.\n\nThey were the people most likely to succeed, but even they struggled.\n\nGetting access to the repositories was difficult. Local setup required significant engineering support. Designers needed to understand branching, pull requests, repository structure, local servers, and years of accumulated technical complexity.\n\nSeveral designers also had laptops that could not reliably run the engineering environment locally.\n\nA prototype that might have taken a few days in Figma required more than 40 hours to set up and build inside the actual product environment. The workflow was not accelerating design. It was burying designers in overhead.\n\nThat was the point where I had to reassess my own idea.\n\nIt would have been easy to blame adoption, ask the team to try harder, or continue investing because I had already advocated for the approach. Instead, I returned to the outcome I was trying to create.\n\nDesigners did not necessarily need the whole application. They needed to be closer to the parts that made their work accurate and useful: our components, tokens, interaction patterns, documentation, and enough functional behavior to test an experience.\n\nThe failure helped me reframe the opportunity.\n\nHow could we give designers a closer relationship with implementation without requiring them to inherit the complexity of the entire engineering environment?",
   },
-
-
-
-
+  {
+    id: "ai-pivot",
+    section: "Rebuilding the Design Process for AI",
+    layout: "visual",
+    title: "The pivot",
+    subtitle: "Separate the front-end experience from the application environment.",
+    images: [{ src: pivotImageAsset.url, alt: "HTML5, JavaScript, and CSS3 shield badges" }],
+    notes:
+      "The pivot was to separate the front-end experience designers needed from the rest of the application environment.\n\nMy new bet: We create a lightweight prototyping environment and, within it, emulate our Luna design system components using HTML, CSS, and JavaScript, along with a labeling system so that Claude can easily reconcile HTML with the real components when it's time to implement.\n\nClaude's skills provided the intelligence around that environment. They could read our component documentation, understand the intended patterns, select appropriate components, build the HTML facsimiles, and compose them into working experiences.\n\nThis was a deliberate technical tradeoff.\n\nWe could have used the actual Ember front-end from the application, but that would have preserved many of the dependencies, hardware requirements, and setup issues that caused the original experiment to fail.\n\nThe lightweight model meant we were not generating production code directly. There would still be a translation step from the prototype into the application.\n\nBut AI coding agents made that translation much less expensive. Once a concept was validated, engineers could direct their coding agents toward a highly realistic prototype rather than interpreting static screens and written specifications.\n\nWe preserved what mattered most: speed, behavioral fidelity, design-system alignment, and earlier technical conversation.\n\nWe removed what designers did not need: the backend, the local application server, complex dependencies, and most repository-specific knowledge.",
+  },
 ];
