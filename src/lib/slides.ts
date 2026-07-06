@@ -317,6 +317,21 @@ export const slides: Slide[] = [
     notes:
       "This left design caught in between. We felt the pressure to deliver rapidly while remaining beholden to our high design standards for consistency, usability, and accessibility. Our traditional tools, like Figma, still produced high-quality design work, but they were becoming disconnected from where decisions were being made and where the product was being built.\n\nTo complicate matters, designers were also experimenting with these same AI prototyping tools, but unlike product managers, they would receive criticism from engineers when their AI prototypes didn't match their UI components exactly or when they didn't have Figma frames laid out for the team. It was very frustrating.\n\nProduct managers could move faster, but their prototypes often introduced inconsistent patterns, accessibility risks, and ideas that were difficult to implement. Engineers were moving faster because their AI tools were already integrated into the delivery process. Designers felt trapped by their design tools and processes, which were creating distance among them, product managers, and engineers.\n\nThat created an organizational risk for design. We were increasingly responding to decisions rather than shaping them.\n\nI framed this as more than a tooling issue. Design needed a way to keep pace with their pods while continuing to provide the customer understanding, systems thinking, and design judgment that made our involvement valuable.",
   },
+  {
+    id: "ai-hypothesis",
+    section: "Rebuilding the Design Process for AI",
+    layout: "workflow",
+    kicker: "Original hypothesis",
+    title: "Move designers into the engineering environment",
+    subtitle: "I believed this could improve several parts of the process at once.",
+    workflow: [
+      { title: "Iterate in engineering stack", items: ["Shared foundation"] },
+      { title: "Interactive validation", items: ["Pair prompting", "Designers branch", "Improve code"] },
+      { title: "Ship and evolve", items: ["Live product is source of truth"] },
+    ],
+    notes:
+      "My original bet was straightforward: move designers into the engineering environment.\n\nIf designers could work inside the real repositories, they could use the actual Luna components, experience technical constraints directly, and create concepts that were already close to implementation.\n\nInstead of producing pixels that engineers later translated, designers could build something real while they were still exploring.\n\nI believed this could improve several parts of the process at once.\n\nDesigners could explore deeper interactions rather than static screens. Engineers could evaluate the feasibility earlier. Product managers could react to something concrete. Customer research could test a more realistic experience. The design system would become the source of truth instead of something we tried to reproduce manually.\n\nI was careful about how I positioned this with the team. The goal was not to turn designers into engineers.\n\nThe goal was to bring design judgment into the environment where the product was being created. AI would absorb more of the technical execution while designers continued to focus on customer needs, interaction models, product coherence, and quality.\n\nIt was an ambitious bet, and strategically, I still believe it's a north star.\n\nOperationally, however, I had underestimated how much friction stood between designers and the real application.",
+  },
 
 
 
