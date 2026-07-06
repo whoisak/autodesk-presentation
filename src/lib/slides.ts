@@ -637,9 +637,10 @@ We delivered a GA product launch on time while establishing patterns for shared 
     id: "scenario-lessons-learned",
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "titleImage",
+    centered: true,
     title: "Lessons learned",
     subtitle: "AI has to shape the product from the beginning, not be added at the end.",
-    images: [{ src: lessonsLearnedFoundationAsset.url, alt: "Diagram showing AI as the foundation of a product, not a finishing layer" }],
+    images: [{ src: girlThinkingAsset.url, alt: "Illustration of a person thinking about AI" }],
     notes: `Looking back, I think I made the right calls for this project. I got the team unstuck, made smart technical tradeoffs, protected the user experience, and helped the team deliver on time. But there is a lesson I walked away with.
 
 Late in the project, we postponed AI feature work to protect the conference deadline. I still think that was the right decision. The ideas came too late, and they were more additive than transformational. They might have added novelty, but they would not have meaningfully changed the customer outcome.
