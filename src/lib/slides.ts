@@ -391,7 +391,7 @@ export const slides: Slide[] = [
     subtitle: "Separate the front-end experience from the application environment.",
     images: [{ src: pivotImageAsset.url, alt: "HTML5, JavaScript, and CSS3 shield badges" }],
     notes:
-      "The pivot was to separate the front-end experience designers needed from the rest of the application environment.\n\nMy new bet: We create a lightweight prototyping environment and, within it, emulate our Luna design system components using HTML, CSS, and JavaScript, along with a labeling system so that Claude can easily reconcile HTML with the real components when it's time to implement.\n",
+      "The pivot was to separate the front-end experience designers needed from the rest of the application environment.\n\nMy new bet: We create a lightweight prototyping tool and, within it, emulate our Luna design system components using HTML, CSS, and JavaScript, along with a labeling system so that Claude can easily reconcile HTML with the real components when it's time to implement.\n",
   },
   {
     id: "ai-workflow-change",
