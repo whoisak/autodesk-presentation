@@ -1,6 +1,7 @@
 import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json";
 import workflowCompare2xAsset from "@/assets/workflow-compare@2x.png.asset.json";
+import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
