@@ -2,6 +2,7 @@ import workflowAsset from "@/assets/expected_workflow.png.asset.json";
 import workflowComparisonAsset from "@/assets/workflow_comparison.png.asset.json";
 import workflowCompare2xAsset from "@/assets/workflow-compare@2x.png.asset.json";
 import aiProcessSolutionAsset from "@/assets/ai-process-solution.png.asset.json";
+import scenarioPlanningHeroAsset from "@/assets/scenario-planning-hero.png.asset.json";
 import leatherworkAsset from "@/assets/leatherwork.jpg.asset.json";
 import pivotImageAsset from "@/assets/pivot_image.png.asset.json";
 import croissantsAsset from "@/assets/croissants.jpg.asset.json";
@@ -38,7 +39,8 @@ export type SlideLayout =
   | "visual"
   | "wideImage"
   | "beforeAfter"
-  | "influence";
+  | "influence"
+  | "scenarioHero";
 
 
 
@@ -463,5 +465,14 @@ export const slides: Slide[] = [
     variant: "light",
     title: "Scenario Planning for Enterprise Risk Teams",
     notes: "Next, I want to walk through a case study about scenario planning for enterprise risk teams.",
+  },
+  {
+    id: "scenario-hero",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "scenarioHero",
+    title: "Scenario Planning",
+    subtitle: "Helping risk leaders turn uncertainty into action.",
+    images: [{ src: scenarioPlanningHeroAsset.url, alt: "Scenario planning chart showing P10, P50, and P90 percentile risk values" }],
+    notes: "Scenario Planning. Helping risk leaders turn uncertainty into action.",
   },
 ];
