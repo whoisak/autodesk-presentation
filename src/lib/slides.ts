@@ -26,7 +26,9 @@ export type SlideLayout =
   | "editorialPhoto"
   | "summation"
   | "caseStudyIntro"
-  | "heroQuote";
+  | "heroQuote"
+  | "overview";
+
 
 
 export type Slide = {
