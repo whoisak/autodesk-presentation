@@ -479,6 +479,16 @@ export const slides: Slide[] = [
       "Before I get into the leadership case study about a product that debuted last year called Scenario Planning, I want to define what scenario planning means in this context.\n\nOur customers are enterprise risk teams. Their job is to help their businesses understand what could go wrong, how severe the impact could be, and what actions the organization should take before those events happen.\n\nThe problem was that much of this work lived in qualitative risk conversations, spreadsheets, and disconnected planning artifacts. Teams could identify risks, but they struggled to model possible financial outcomes and turn that analysis into clear action.\n\nSo the product opportunity was to create a structured way for customers to build scenarios, estimate potential impact, understand a range of outcomes, and implement mitigation plans to reduce risk exposure.",
   },
   {
+    id: "scenario-market-signal",
+    section: "Scenario Planning for Enterprise Risk Teams",
+    layout: "highlight",
+    reversed: true,
+    title: "The market signal was ahead of customer maturity.",
+    body: "The market signal was ahead of customer maturity. Customers could articulate the need, but couldn't show us a workflow.",
+    notes:
+      "The opportunity looked clear at first. Enterprise risk managers were asking for \"scenario planning\" by name.\n\nBut once we got into discovery, the challenge became obvious: None of our customers had a workflow we could observe, replicate, or validate against. The market signal was ahead of customer maturity. Customers could articulate the need, but they could not show us the workflow.\n\nThat ambiguity started to slow the project down. Product Management was hesitant to commit to a direction because the risk felt large. Engineering was frustrated because they were ready to build, but the definition was nebulous. Then our designer moved into a new role, which left a gap on a high-pressure project that needed to be backfilled and onboarded quickly.\n\nAnd the stakes were visible. This was already a commitment for Audit&Beyond, our yearly industry conference.\n\nSo the challenge was not just designing a feature. It was helping the team make sense of an immature market signal and move toward a decision we could build around.\n\nThat is where my role as a design leader became important.",
+  },
+  {
     id: "scenario-bowtie",
     section: "Scenario Planning for Enterprise Risk Teams",
     layout: "screenshot",
