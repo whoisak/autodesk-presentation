@@ -102,6 +102,8 @@ function SlideBody({ slide }: { slide: Slide }) {
       return <ScreenshotLayout slide={slide} />;
     case "titleImage":
       return <TitleImageLayout slide={slide} />;
+    case "sideBySide":
+      return <SideBySideLayout slide={slide} />;
     default:
       return null;
   }
