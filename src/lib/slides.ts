@@ -449,7 +449,7 @@ export const slides: Slide[] = [
     id: "ai-conclusion",
     section: "Rebuilding the Design Process for AI",
     layout: "title",
-    variant: "wine",
+    variant: "cream",
     title: "Shared design infrastructure for an AI-enabled organization",
     subtitle: "What began as an attempt to move designers into the engineering codebase became a reusable foundation that brought our design system into the AI tools our teams already use.",
     footer: "40+ hours → ~1 hour",
