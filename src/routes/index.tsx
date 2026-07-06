@@ -340,6 +340,11 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
   const upcoming = slides[index + 1];
   const startRef = useRef<number>(Date.now());
   const [elapsed, setElapsed] = useState("0:00");
+  const scriptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scriptRef.current) scriptRef.current.scrollTop = 0;
+  }, [index]);
 
   useEffect(() => {
     startRef.current = Date.now();
@@ -455,7 +460,7 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
               {current.title.split("\n")[0]}
             </h3>
           </div>
-          <div className="px-6 pb-6 overflow-y-auto flex-1">
+          <div ref={scriptRef} className="px-6 pb-6 overflow-y-auto flex-1">
             <div style={{ whiteSpace: "pre-wrap", fontSize: 18, lineHeight: 1.7, color: "var(--ink)" }}>
               {current.notes}
             </div>
