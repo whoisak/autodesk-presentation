@@ -1511,6 +1511,82 @@ function BeforeAfterLayout({ slide }: { slide: Slide }) {
   );
 }
 
+function InfluenceLayout({ slide }: { slide: Slide }) {
+  const constituents = slide.constituents ?? [];
+
+  return (
+    <div className="absolute" style={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+      <div
+        className="absolute flex flex-col"
+        style={{ left: 140, right: 140, top: 180, bottom: 140, justifyContent: "center" }}
+      >
+        <h2 className="slide-title" style={{ maxWidth: 1500, marginBottom: 96 }}>
+          {slide.title}
+        </h2>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "48px 56px",
+          }}
+        >
+          {constituents.map((name, i) => (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 32,
+                padding: "40px 48px",
+                background: "color-mix(in oklch, var(--wine) 4%, var(--cream))",
+                border: "1px solid color-mix(in oklch, var(--wine) 12%, transparent)",
+                borderRadius: 20,
+              }}
+            >
+              <div
+                className="font-mono"
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "var(--wine)",
+                  color: "var(--cream)",
+                  fontSize: 24,
+                  letterSpacing: "0.04em",
+                  flexShrink: 0,
+                }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 40,
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.02em",
+                  fontWeight: 500,
+                  color: "var(--ink)",
+                }}
+              >
+                {name}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
 
 
 
