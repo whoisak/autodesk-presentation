@@ -533,7 +533,7 @@ export const slides: Slide[] = [
     title: "Monte Carlo analysis",
     images: [{ src: scenarioResponsePlan34Asset.url, alt: "Response action plan showing remediation tasks, owners, due dates, and costs for a tariff scenario" }],
     notes:
-      "Once users understand their exposure, they can create a mitigation plan to reduce the likelihood or impact of the scenario. This is where the workflow shifts from analysis to decision-making: what should we do, how much will it cost, and how much risk remains?",
+      "Once users understand their exposure, they can create a mitigation plan to reduce the likelihood or impact of the scenario. This is where the workflow shifts from analysis to decision-making, which is the real value. It answers the questions: what should we do, how much will it cost, and how much risk remains?",
   },
   {
     id: "scenario-market-signal",
