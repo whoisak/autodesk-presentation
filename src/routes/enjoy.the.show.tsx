@@ -6,7 +6,7 @@ import { useDeckSync } from "@/lib/useDeckSync";
 import { usePointerSync } from "@/lib/usePointerSync";
 import { PointerPings } from "@/components/PointerPings";
 
-export const Route = createFileRoute("/present/audience")({
+export const Route = createFileRoute("/enjoy/the/show")({
   component: AudienceView,
 });
 
