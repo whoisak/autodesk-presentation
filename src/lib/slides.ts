@@ -670,7 +670,7 @@ The work succeeded because design helped the team align, not after the strategy 
     subtitle: "Leading from the intersection of customer need, product strategy, technical architecture, and design quality.",
     notes: `This presentation, at the end of the day, is meant to answer the question “Why am I the best candidate for AutoDesk?” so I’ll close by connecting this story directly to platform leadership.
 
-I have led teams through real customer ambiguity, real delivery pressure, and real technical constraints. That has shaped how I think about platform leadership. To me, platform is not separate from product work. It shows up in the decisions that make product experiences more connected, reusable, and scalable over time.
+I have led teams through customer ambiguity, delivery pressure, and technical constraints. That has shaped how I think about platform leadership. To me, platform is not separate from product work. It shows up in the decisions that make product experiences more connected, reusable, and scalable over time.
 
 Scenario Planning is a good example. On the surface, this was a product launch. But underneath it, we were making platform decisions: how teams should reference shared data, how product-specific context should be layered without polluting core objects, and how a Monte Carlo engine could support future financial analysis beyond one workflow.
 
