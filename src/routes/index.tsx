@@ -401,6 +401,14 @@ function PresenterMode({ onExit, openPopout, popoutOpen }: {
         <div className="flex items-center gap-3">
           <span className="font-mono text-lg" style={{ color: timerColor }}>⏱ {elapsed}</span>
           <button
+            onClick={() => { startRef.current = Date.now(); setElapsed("0:00"); }}
+            title="Reset timer"
+            className="font-mono text-xs px-2 py-1 rounded"
+            style={{ border: "1px solid var(--border)", color: "var(--muted-foreground)", background: "transparent" }}
+          >
+            ↺
+          </button>
+          <button
             onClick={openPopout}
             className="font-mono text-xs px-3 py-1.5 rounded"
             style={{
