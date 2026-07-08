@@ -63,7 +63,7 @@ function DeckPage() {
     const left = Math.round((window.screen.availWidth - width) / 2);
     const top = Math.round((window.screen.availHeight - height) / 2);
     const w = window.open(
-      "/present/audience",
+      "/enjoy/the/show",
       "akf-audience",
       `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=no,status=no,toolbar=no,menubar=no,location=no`
     );

@@ -10,43 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PresentAudienceRouteImport } from './routes/present.audience'
+import { Route as EnjoyTheShowRouteImport } from './routes/enjoy.the.show'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PresentAudienceRoute = PresentAudienceRouteImport.update({
-  id: '/present/audience',
-  path: '/present/audience',
+const EnjoyTheShowRoute = EnjoyTheShowRouteImport.update({
+  id: '/enjoy/the/show',
+  path: '/enjoy/the/show',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/present/audience': typeof PresentAudienceRoute
+  '/enjoy/the/show': typeof EnjoyTheShowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/present/audience': typeof PresentAudienceRoute
+  '/enjoy/the/show': typeof EnjoyTheShowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/present/audience': typeof PresentAudienceRoute
+  '/enjoy/the/show': typeof EnjoyTheShowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/present/audience'
+  fullPaths: '/' | '/enjoy/the/show'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/present/audience'
-  id: '__root__' | '/' | '/present/audience'
+  to: '/' | '/enjoy/the/show'
+  id: '__root__' | '/' | '/enjoy/the/show'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  PresentAudienceRoute: typeof PresentAudienceRoute
+  EnjoyTheShowRoute: typeof EnjoyTheShowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/present/audience': {
-      id: '/present/audience'
-      path: '/present/audience'
-      fullPath: '/present/audience'
-      preLoaderRoute: typeof PresentAudienceRouteImport
+    '/enjoy/the/show': {
+      id: '/enjoy/the/show'
+      path: '/enjoy/the/show'
+      fullPath: '/enjoy/the/show'
+      preLoaderRoute: typeof EnjoyTheShowRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  PresentAudienceRoute: PresentAudienceRoute,
+  EnjoyTheShowRoute: EnjoyTheShowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
