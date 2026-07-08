@@ -130,7 +130,7 @@ export const slides: Slide[] = [
       { label: "04", title: "Q&A", body: "I'm an open book, ask away!" },
     ],
     notes:
-      "I start the hour with a bit about me, followed by two recent cases that demosntrate how I lead. How would we like to handle questions? Would you like to ask along the way, or do we want to hold them until the end?\n",
+      "I start the hour with a bit about me, followed by two recent case studies that demonstrate how I lead. How would we like to handle questions? Would you like to ask along the way, or do we want to hold them until the end?\n",
   },
   {
     id: "draws-title",
