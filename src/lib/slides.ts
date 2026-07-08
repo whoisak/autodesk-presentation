@@ -643,7 +643,7 @@ Late in the project, we postponed AI feature work to protect the conference dead
 
 If AI is going to be transformational, it has to be part of the earliest product framing. If I had an AI-first mindset at the beginning of this project, my wireframes would have been totally different. By the time we were deep into Scenario Planning, we had already made foundational decisions about the bow-tie model, the data structure, the Monte Carlo workflow, and the release plan. Reopening the product around an AI-first approach at that stage would have meant reworking the foundation of the product at the exact moment when the team needed to converge and deliver.
 
-That is the lesson for me. AI-first product strategy cannot be treated as a finishing layer. If it is going to change the customer experience, it has to shape the product from the beginning. I carry that mindset into new product work today.`,
+That is the lesson for me. AI-first product strategy cannot be treated as a finishing layer. If AI has any hope of being feasible and valuable, it has to shape the product from the beginning - that's how impactful AI is on the jobs-to-be-done for the user. I carry that mindset into new product work today.`,
   },
   {
     id: "scenario-leadership-insight",
