@@ -641,7 +641,7 @@ We delivered a GA product launch on time while establishing patterns for shared 
 
 Late in the project, we postponed AI feature work to protect the conference deadline. I still think that was the right decision. The ideas came too late, and they were more additive than transformational. They might have added novelty, but they would not have meaningfully changed the customer outcome.
 
-If AI is going to be transformational, it has to be part of the earliest product framing. By the time we were deep into Scenario Planning, we had already made foundational decisions about the bow-tie model, the data structure, the Monte Carlo workflow, and the release plan. Reopening the product around an AI-first approach at that stage would have meant reworking the foundation of the product at the exact moment when the team needed to converge and deliver.
+If AI is going to be transformational, it has to be part of the earliest product framing. If I had an AI-first mindset at the beginning of this project, my wireframes would have been totally different. By the time we were deep into Scenario Planning, we had already made foundational decisions about the bow-tie model, the data structure, the Monte Carlo workflow, and the release plan. Reopening the product around an AI-first approach at that stage would have meant reworking the foundation of the product at the exact moment when the team needed to converge and deliver.
 
 That is the lesson for me. AI-first product strategy cannot be treated as a finishing layer. If it is going to change the customer experience, it has to shape the product from the beginning. I carry that mindset into new product work today.`,
   },
