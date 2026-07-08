@@ -278,7 +278,7 @@ export const slides: Slide[] = [
       { src: wingedVictoryAsset.url, alt: "The Winged Victory of Samothrace sculpture at the Louvre, viewed from below", caption: "TWENTY MINUTES IN FRONT OF STONE" },
     ],
     notes:
-      "It's all experience. Designers think about sequence, proportion, contrast, flow, and hierarchy. I notice those things constantly in my own life.\n\nThis is the Winged Victory of Samothrace at the Louvre. It is by far my absolute favorite sculpture I have ever experienced. I walked past many sculptures that day, but this one held me for twenty minutes. I could not fully explain why, but I could feel the wind that swept the fabric, and I could see the body taking the next step. It's amazing that an artist created this experience out of stone.",
+      "And to sum this up, It's all experience. Designers think about sequence, proportion, contrast, flow, and hierarchy. I notice those things constantly in my own life.\n\nThis is the Winged Victory of Samothrace at the Louvre. It is by far my absolute favorite sculpture I have ever experienced. I walked past many sculptures that day, but this one held me for twenty minutes. I could not fully explain why, but I could feel the wind that swept the fabric, and I could see the body taking the next step. It's amazing that an artist created this experience out of stone.",
   },
   {
     id: "meaning-sunrise",
