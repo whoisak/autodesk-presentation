@@ -609,7 +609,7 @@ And to drive that point home, I had him run a short workshop with his pod, inclu
 
 One example was an EMEA use case in which the analysis examined the entire risk register to estimate the overall residual risk. That is very different from a bow-tie model, which focuses on the impact of a single risk event. Another example was a scenario-planning method based on quadrants rather than on a central event.
 
-The workshop helped the team see the engine as a composable analytics capability, not a feature trapped within a single workflow. Engineering loved that we were thinking ahead, and these conversations helped clarify why extensibility mattered from a user experience and product ecosystem perspective.`,
+The workshop helped the team see the engine as a composable analytics capability, not a feature trapped within a single product. Engineering loved that we were thinking ahead, and these conversations helped clarify why extensibility mattered from a user experience and product ecosystem perspective.`,
   },
   {
     id: "scenario-impact",
