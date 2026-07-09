@@ -658,7 +658,7 @@ In this project, that meant stepping in when ambiguity was slowing everyone down
 
 It also meant knowing when to push and when to compromise. I pushed for connected customer data because the user experience required it. But I also listened when engineering showed me that full integration would create too much risk. The better answer came from reframing the problem together.
 
-That is how I try to lead: I reduce ambiguity through collaboration, protect the customer experience, respect technical reality, and keep the team moving.`,
+That is how I try to lead: I gain buy-in through collaboration, protect the customer experience, respect technical reality, and keep the team moving.`,
   },
   {
     id: "conclusion",
